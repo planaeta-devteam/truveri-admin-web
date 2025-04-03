@@ -1,56 +1,102 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { forwardRef, useState, useRef, useEffect } from "react";
 import S from "./styles.module.scss";
 import { SelectboxArrowIcon } from "@icons/index";
 
-/** CategoryType
- * id = data value
- * name = view value
- */
-export type CategoryType = {
-  id: number | string | null;
-  name: string;
-};
-interface Props {
-  options: CategoryType[] | undefined;
-  onClick: (cate: CategoryType) => void;
+interface SelectBoxProps<T> {
+  options: T[];
+  onChange: (selected: T) => void;
+  selected?: T;
+  labelKey?: keyof T;
+  valueKey?: keyof T;
   isDisabled?: boolean;
-  selectedCategory?: CategoryType;
-  customContainerClassName?: string;
-  customSelectClassName?: string;
-  customOptionClassName?: string;
   placeholder?: string;
   isError?: boolean;
+  width?: string;
+  customContainerClassName?: string;
+  customOptionClassName?: string;
 }
-const SelectBox = ({
-  isDisabled,
-  options,
-  selectedCategory,
-  onClick,
-  customContainerClassName,
-  customOptionClassName,
-  placeholder = "선택해 주세요",
-  isError,
-}: Props) => {
-  const [isOpen, setIsOpen] = useState(false);
 
-  return (
-    <>
-      <div className={S["select"]}>
+const SelectBox = forwardRef(
+  <T extends Record<string, any>>(
+    {
+      options,
+      onChange,
+      selected,
+      labelKey = "name",
+      valueKey = "id",
+      isDisabled = false,
+      placeholder = "선택해 주세요",
+      isError,
+      width,
+      customContainerClassName,
+      customOptionClassName,
+    }: SelectBoxProps<T>,
+    ref: React.Ref<HTMLInputElement>
+  ) => {
+    const [isOpen, setIsOpen] = useState(false);
+    const [openUpward, setOpenUpward] = useState(false);
+    const containerRef = useRef<HTMLDivElement>(null);
+
+    const getLabel = (item: T) => String(item[labelKey]);
+    const getValue = (item: T) => item[valueKey];
+    const isOptionDisabled = (item: T) => item.disabled === true;
+
+    const selectedLabel = selected ? getLabel(selected) : "";
+
+    const handleSelect = (item: T) => {
+      if (isDisabled || isOptionDisabled(item)) return;
+      onChange(item);
+      setIsOpen(false);
+    };
+
+    const toggleOpen = (optionCount: number) => {
+      if (!containerRef.current) return;
+
+      const rect = containerRef.current.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+      const optionHeight = 40 * (3 <= optionCount ? 3 : optionCount) + 24; // 옵션 최대 높이
+
+      const spaceBelow = viewportHeight - rect.bottom;
+      const spaceAbove = rect.top;
+
+      if (spaceBelow < optionHeight && spaceAbove > optionHeight) {
+        setOpenUpward(true);
+      } else {
+        setOpenUpward(false);
+      }
+
+      setIsOpen((prev) => !prev);
+    };
+
+    return (
+      <div className={S["select"]} style={{ width }} ref={containerRef}>
         <div
-          className={`${S["select-target"]} ${customContainerClassName}  ${
-            isError ? S["error"] : isOpen ? S["open"] : ""
-          }`}
+          className={`${S["select-target"]} ${customContainerClassName ?? ""}  
+          ${isError ? S["error"] : isOpen ? S["open"] : ""} 
+          ${isDisabled ? S["disabled"] : ""}`}
           onClick={(e) => {
             if (isDisabled) return;
             e.preventDefault();
-            setIsOpen((prev) => !prev);
+            toggleOpen(options.length);
           }}
         >
-          <p className={S["select-target-value"]}>
-            {selectedCategory?.name || placeholder}
-          </p>
+          <input
+            type="text"
+            className={`${S["select-target-value"]} ${
+              !selected ? S["placeholder"] : ""
+            }`}
+            readOnly
+            disabled={isDisabled}
+            value={selectedLabel}
+            placeholder={placeholder}
+            ref={ref}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") e.preventDefault();
+            }}
+          />
+
           {!isDisabled && (
             <SelectboxArrowIcon
               width={16}
@@ -59,44 +105,43 @@ const SelectBox = ({
             />
           )}
         </div>
+
         {isOpen && (
           <>
-            <div className={`${S["option"]} ${customOptionClassName || ""}`}>
-              <ul className={`${S["option-list"]} ${isOpen ? S.open : ""}`}>
-                {!!options &&
-                  options.map((item) => {
-                    const isSelected = selectedCategory?.id === item.id;
-                    return (
-                      <li
-                        className={`${S["option-list-item"]} ${
-                          isSelected ? S.selected : ""
-                        }`}
-                        key={item.id}
-                        data-id={item.id}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          setIsOpen(false);
-                          onClick(item);
-                        }}
-                      >
-                        <span>{item.name}</span>
-                      </li>
-                    );
-                  })}
-              </ul>
-            </div>
-            <div
-              className={S.dimm}
-              onClick={(e) => {
-                e.preventDefault();
-                setIsOpen(false);
-              }}
-            />
+            <ul
+              className={`${S["option"]} ${isOpen ? S.open : ""} ${
+                openUpward ? S.up : ""
+              } ${customOptionClassName ?? ""}`}
+            >
+              {options.map((item) => {
+                const isSelected =
+                  selected && getValue(selected) === getValue(item);
+                return (
+                  <li
+                    key={String(getValue(item))}
+                    className={`${S["option-item"]} 
+                      ${isSelected ? S["selected"] : ""} 
+                      ${isOptionDisabled(item) ? S["disabled"] : ""}`}
+                    data-id={String(getValue(item))}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      console.log("e");
+                      handleSelect(item);
+                    }}
+                  >
+                    <span>{getLabel(item)}</span>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className={S.dimm} onClick={() => setIsOpen(false)} />
           </>
         )}
       </div>
-    </>
-  );
-};
+    );
+  }
+);
 
+SelectBox.displayName = "SelectBox";
 export default SelectBox;

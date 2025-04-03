@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { MENU_LIST } from "./constants/menu";
 
 export async function middleware(request: NextRequest) {
   const auth = cookies().get("auth")?.value;
@@ -9,7 +10,8 @@ export async function middleware(request: NextRequest) {
     // 홈에서 auth가 있을 때에는 자동로그인처럼
     if (path === "/") {
       const url = request.nextUrl.clone();
-      url.pathname = "/sales";
+      const firstMenu = MENU_LIST[0].path;
+      url.pathname = firstMenu;
 
       return NextResponse.redirect(url);
     }

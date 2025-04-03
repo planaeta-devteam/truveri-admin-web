@@ -1,22 +1,18 @@
 .select {
-  // width: 100%;
+  position: relative;
   cursor: pointer;
 
   &-target {
     position: relative;
     @include flex($justify: stretch);
-    width: 100%;
     height: 40px;
     @include inputBox;
     overflow: hidden;
 
-    &.S {
-      width: 100%;
-      max-width: 300px;
-    }
-
     &.disabled {
-      border: 0;
+      cursor: default;
+      color: $--gray-01;
+      background-color: $--bg-gray;
     }
 
     &.open {
@@ -31,6 +27,15 @@
       flex: 1;
       @include ellipsis;
       z-index: 11;
+      font-size: inherit;
+      border: none;
+      background-color: inherit;
+      cursor: inherit;
+      color: inherit;
+
+      &::placeholder {
+        color: $--gray-04;
+      }
     }
 
     &-arrow {
@@ -46,46 +51,47 @@
 $--option-height: 40px;
 
 .option {
-  position: relative;
-  width: 100%;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
   z-index: 1001;
-  height: 100%;
+  width: 100%;
+  max-height: calc($--option-height * 3 + 24px);
+  overflow-y: auto;
+  background-color: #fff;
+  border: 1px solid $--border;
+  border-radius: 8px;
+  box-shadow: 0px 5px 24px 0px #0000001f;
 
-  font-size: inherit;
-  font-weight: inherit;
-  letter-spacing: inherit;
-  line-height: inherit;
+  &.up {
+    top: auto;
+    bottom: 100%;
+  }
 
-  &-list {
-    position: absolute;
-    z-index: 10;
-    width: 100%;
-    max-height: calc($--option-height * 3 + 24px);
-    overflow-y: auto;
-    background-color: #fff;
-    border: 1px solid $--border;
-    border-radius: 8px;
-    box-shadow: 0px 5px 24px 0px #0000001f;
+  &.open {
+    border-color: $--border;
+  }
 
-    &.open {
-      border-color: $--border;
+  &-item {
+    padding: 10px 16px;
+    @include flex($justify: space-between);
+    @include in-2-R;
+    color: $--gray-04;
+
+    &.selected {
+      color: $--point-02;
+      background-color: $--point-03;
+    }
+    &.disabled {
+      cursor: default;
+      text-decoration: line-through;
+      color: $--gray-05;
     }
 
-    &-item {
-      padding: 10px 16px;
-      @include flex($justify: space-between);
-      @include in-2-R;
-      color: $--gray-04;
-
-      &.selected {
-        color: $--point-02;
-        background-color: $--point-03;
-      }
-
-      &:hover {
-        color: $--point-02;
-        background-color: $--point-03;
-      }
+    &:hover {
+      color: $--point-02;
+      background-color: $--point-03;
     }
   }
 }

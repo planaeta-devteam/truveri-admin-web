@@ -1,12 +1,10 @@
 .page_wrap {
-  height: 100dvh;
-
   .content_wrap {
-    height: calc(100dvh - $--header-height);
     @include flex($justify: stretch, $align: stretch);
 
     > main {
       width: 100%;
+      height: 100dvh;
       padding: 30px 45px;
       background-color: $--bg-gray;
       overflow: auto;

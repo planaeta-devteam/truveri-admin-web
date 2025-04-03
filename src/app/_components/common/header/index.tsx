@@ -1,19 +1,16 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { LogoSm } from "public/assets/images";
 import S from "./styles.module.scss";
 import { Modal } from "../modal";
 import { deleteServerCookie } from "@/utils/serverCookie";
 import { useEffect, useState } from "react";
+import { MENU_LIST } from "@/constants/menu";
 
-const Header = () => {
-  const [email, setEmail] = useState<string | null>(null);
-
-  useEffect(() => {
-    setEmail(localStorage.getItem("LoginEmail"));
-  }, []);
-
+interface Props {
+  email?: string;
+}
+const Header = ({ email }: Props) => {
   const handleLogout = async () => {
     try {
       await deleteServerCookie("auth");
@@ -32,11 +29,11 @@ const Header = () => {
     <header className={S.header}>
       <div
         onClick={() => {
-          router.replace("/sales");
+          router.replace(MENU_LIST[0].path);
         }}
         className={S["logo-container"]}
       >
-        <LogoSm />
+        Planeta
       </div>
       <div className={S["login-info-container"]}>
         <span>{email}</span>

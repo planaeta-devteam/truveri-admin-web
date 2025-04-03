@@ -6,7 +6,8 @@
   border: 1px solid $--border;
   border-radius: 10px;
   position: relative;
-  overflow: scroll;
+  overflow: auto;
+  width: 100%;
 
   &.no-data-container {
     flex: 2;
@@ -18,17 +19,23 @@
     border-collapse: collapse;
     height: 100%;
     clip-path: inset(0 round 10px);
-    tr {
-      height: 50px;
-    }
     .thead {
       background-color: $--bg-gray;
       tr {
         margin: 0;
         color: $--gray-03;
         @include B_3_M;
+        height: 50px;
         th {
           padding: 10px;
+        }
+        .right {
+          text-align: right;
+          padding-right: 30px;
+        }
+        .left {
+          text-align: left;
+          padding-left: 30px;
         }
       }
     }
@@ -37,10 +44,22 @@
       background-color: $--white;
       tr {
         margin: 0;
+        border-bottom: 1px solid $--border;
         color: $--gray-02;
         @include B_3_M;
         &:hover {
           background-color: $--point-03;
+        }
+
+        &:last-child,
+        &.no-data {
+          border: none;
+        }
+
+        &.no-data:hover {
+          background-color: $--white;
+          cursor: auto;
+          user-select: none;
         }
 
         td {

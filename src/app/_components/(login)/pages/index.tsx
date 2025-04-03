@@ -1,7 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
-import { Logo } from "public/assets/images";
 import axios from "axios";
 import S from "./styles.module.scss";
 import { useRouter } from "next/navigation";
@@ -10,6 +9,7 @@ import Button from "../../common/button";
 import CheckBox from "../../common/checkBox";
 import { Modal } from "../../common/modal";
 import LoginInput from "../common/loginInput";
+import { MENU_LIST } from "@/constants/menu";
 
 export interface Login {
   email: string;
@@ -61,30 +61,31 @@ const LoginPage = ({ hasAuth }: { hasAuth: boolean }) => {
   const onSubmit: SubmitHandler<Login> = async (data) => {
     const { email, password } = data;
     try {
-      const response = await axios({
-        url: `${process.env.NEXT_PUBLIC_KIFFO_KIOSK_ADMIN_SERVER_URL}/v1/auth/login`,
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        data: JSON.stringify({
-          email,
-          password,
-        }),
-      });
+      // const response = await axios({
+      //   url: `${process.env.NEXT_PUBLIC_KIFFO_KIOSK_ADMIN_SERVER_URL}/v1/auth/login`,
+      //   method: "POST",
+      //   headers: {
+      //     "Content-Type": "application/json",
+      //   },
+      //   data: JSON.stringify({
+      //     email,
+      //     password,
+      //   }),
+      // });
 
-      if (response.status === 200) {
-        const json = JSON.stringify(response.data);
-        await setServerCookie("auth", JSON.stringify(response.data));
-        await setServerCookie("type", JSON.parse(json).type || "");
-        if (isSaveEmail) {
-          localStorage?.setItem("savedEmail", data.email);
-        } else {
-          localStorage?.removeItem("savedEmail");
-        }
+      // if (response.status === 200) {
+      //   const json = JSON.stringify(response.data);
+      //   await setServerCookie("auth", JSON.stringify(response.data));
+      //   await setServerCookie("type", JSON.parse(json).type || "");
+      //   if (isSaveEmail) {
+      //     localStorage?.setItem("savedEmail", data.email);
+      //   } else {
+      //     localStorage?.removeItem("savedEmail");
+      //   }
+      await setServerCookie("auth", JSON.stringify({ email }));
 
-        router.push("/sales");
-      }
+      router.push(MENU_LIST[0].path);
+      // }
     } catch {
       Modal.alert({ title: "계정을 확인해 주세요." });
     }
@@ -105,7 +106,6 @@ const LoginPage = ({ hasAuth }: { hasAuth: boolean }) => {
   return (
     <div className={S["login-container"]}>
       <div className={S["login-wrapper"]}>
-        <Logo />
         <form onSubmit={handleSubmit(onSubmit)} className={S["form-wrapper"]}>
           <LoginInput
             {...emailRegister}

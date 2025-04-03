@@ -19,7 +19,7 @@ export const MENU_LIST: MENU_ITEM[] = [
   },
   {
     id: "scan",
-    title: "인증내역",
+    title: "스캔내역",
     path: "/scan",
   },
   {

@@ -1,67 +1,93 @@
-.nav {
+.menu {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   min-width: $--menu-width;
-  padding: 20px 12px;
-  height: 100%;
-  box-shadow: 4px 0px 10px 0px #0000000d;
   z-index: 999;
 
-  .menuContainer {
-    width: 100%;
-    height: 100%;
-    @include flex(
-      $direction: column,
-      $justify: flex-start,
-      $align: space-between
-    );
+  .user {
+    padding: 30px;
+    box-shadow: 4px 0px 10px 0px #0000000d;
 
-    .title {
-      width: 100%;
-      padding: 21px 24px;
-      @include flex($justify: space-between);
-      cursor: pointer;
-      @include B_2_M();
-      color: $--gray-01;
-
-      &.open > svg {
-        transform: scale(-1);
-      }
-
-      &.active {
-        @include B_2_B();
-        color: $--point-02;
-        background-color: $--point-03;
-        border-radius: 6px;
-      }
+    .email {
+      @include B_1_M;
     }
 
-    .mainMenu {
-      .subMenuList {
-        padding: 0 24px;
-        flex-grow: 0;
-        height: 0;
-        overflow: hidden;
-        transition: height 0.3s ease;
+    .logout {
+      margin-top: 30px;
+      width: 100%;
+      padding: 10px;
+      border: 1px solid $--border;
+      border-radius: 6px;
+      cursor: pointer;
+      &:hover {
+        background-color: $--bg-gray;
+      }
+    }
+  }
 
-        .subMenu {
-          padding: 17px 10px;
+  .nav {
+    height: 100%;
+    padding: 20px 12px;
+
+    .menuContainer {
+      width: 100%;
+      height: 100%;
+      @include flex(
+        $direction: column,
+        $justify: flex-start,
+        $align: space-between
+      );
+
+      .title {
+        width: 100%;
+        padding: 21px 24px;
+        @include flex($justify: space-between);
+        cursor: pointer;
+        @include B_2_M();
+        color: $--gray-01;
+
+        &.open > svg {
+          transform: scale(-1);
+        }
+
+        &.active {
+          @include B_2_B();
+          color: $--point-02;
+          background-color: $--point-03;
           border-radius: 6px;
-          @include flex($direction: column);
-          @include B_3_M;
-          color: $--gray-04;
+        }
+      }
 
-          &.active {
-            color: $--point-02;
-          }
+      .mainMenu {
+        .subMenuList {
+          padding: 0 24px;
+          flex-grow: 0;
+          height: 0;
+          overflow: hidden;
+          transition: height 0.3s ease;
 
-          > .subTitle {
-            display: inline-block;
-            width: 100%;
-            text-align: left;
-            font-size: inherit;
-            font-weight: inherit;
-            line-height: inherit;
-            margin: 0;
-            border: 0;
+          .subMenu {
+            padding: 17px 10px;
+            border-radius: 6px;
+            @include flex($direction: column);
+            @include B_3_M;
+            color: $--gray-04;
+
+            &.active {
+              color: $--point-02;
+            }
+
+            > .subTitle {
+              display: inline-block;
+              width: 100%;
+              text-align: left;
+              font-size: inherit;
+              font-weight: inherit;
+              line-height: inherit;
+              margin: 0;
+              border: 0;
+            }
           }
         }
       }
