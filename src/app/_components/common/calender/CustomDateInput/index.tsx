@@ -12,16 +12,8 @@ export interface CustomDateInputProps {
   placeholder?: string;
   hasTime?: boolean;
 }
-const CustomDateInput = forwardRef(
-  ({
-    onClick,
-    value,
-    error,
-    isOpen,
-    size,
-    placeholder,
-    hasTime,
-  }: CustomDateInputProps) =>
+const CustomDateInput = forwardRef<HTMLInputElement, CustomDateInputProps>(
+  ({ onClick, value, error, isOpen, size, placeholder, hasTime }, ref) =>
     // ref: any
     {
       return (

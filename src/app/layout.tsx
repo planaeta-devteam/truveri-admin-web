@@ -38,8 +38,8 @@ const pretendard = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Planeta | Admin",
-  description: "Planeta Admin",
+  title: "Truveri | Admin",
+  description: "Truveri Admin",
 };
 
 export default function RootLayout({

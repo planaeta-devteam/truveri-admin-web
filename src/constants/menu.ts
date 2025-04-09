@@ -33,3 +33,9 @@ export const MENU_LIST: MENU_ITEM[] = [
     path: "/user",
   },
 ];
+
+export enum USER_DETAIL_TAB {
+  SCAN = "스캔 내역",
+  CREATED_CARDS = "카드 생성 내역",
+  REQUEST_INFORMATION = "정보 열람 요청 내역",
+}

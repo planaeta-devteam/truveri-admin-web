@@ -5,7 +5,7 @@ import Table from "../../common/table";
 import Pagination from "../../common/pagination";
 import { usePathname, useRouter } from "next/navigation";
 import S from "./styles.module.scss";
-import { formatNumber } from "@/utils/format";
+import ListTotal from "../../common/listTotal";
 
 interface Props {
   page: string;
@@ -70,9 +70,7 @@ const ScanPage = ({ page }: Props) => {
 
   return (
     <div className={S["wrap"]}>
-      <p className={S["total"]}>
-        총 <span>{formatNumber(totalCount)}</span>건
-      </p>
+      <ListTotal total={totalCount} />
       <Table columns={columns} fixedRowCount={10} data={scanList} />
       <Pagination
         count={totalCount || 1}

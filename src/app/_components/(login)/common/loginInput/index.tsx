@@ -33,6 +33,7 @@ const LoginInput = forwardRef<HTMLInputElement, Props>(
             type={getInputType()}
             placeholder={placeholder}
             onChange={onChange}
+            autoComplete="new-password"
             {...rest}
           />
           {option === "password" && (

@@ -34,27 +34,26 @@ const LoginPage = ({ hasAuth }: { hasAuth: boolean }) => {
   });
 
   const emailRegister = register("email", {
-    required: { value: true, message: "이메일을 입력해 주세요" },
+    required: { value: true, message: "ID를 확인해 주세요." },
     pattern: {
       value: /\S+@\S+\.\S+/,
-      message: "이메일 형식에 맞지 않습니다.",
+      message: "ID를 확인해 주세요.",
     },
   });
 
   const passwordRegister = register("password", {
     required: "비밀번호를 입력해 주세요.",
     minLength: {
-      value: 10,
-      message: "대소문자, 숫자, 특수문자를 포함한 10자~16자를 입력해 주세요.",
+      value: 8,
+      message: "password를 확인해 주세요.",
     },
     maxLength: {
       value: 16,
-      message: "대소문자, 숫자, 특수문자를 포함한 10자~16자를 입력해 주세요.",
+      message: "password를 확인해 주세요.",
     },
     validate: {
       pattern: (value) =>
-        /(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])/.test(value) ||
-        "비밀번호는 대소문자, 숫자, 특수문자를 포함해야 합니다.",
+        /^[a-zA-Z0-9!@#$%^&*]+$/.test(value) || "password를 확인해 주세요.",
     },
   });
 
@@ -77,11 +76,11 @@ const LoginPage = ({ hasAuth }: { hasAuth: boolean }) => {
       //   const json = JSON.stringify(response.data);
       //   await setServerCookie("auth", JSON.stringify(response.data));
       //   await setServerCookie("type", JSON.parse(json).type || "");
-      //   if (isSaveEmail) {
-      //     localStorage?.setItem("savedEmail", data.email);
-      //   } else {
-      //     localStorage?.removeItem("savedEmail");
-      //   }
+      if (isSaveEmail) {
+        localStorage?.setItem("savedEmail", data.email);
+      } else {
+        localStorage?.removeItem("savedEmail");
+      }
       await setServerCookie("auth", JSON.stringify({ email }));
 
       router.push(MENU_LIST[0].path);
@@ -104,33 +103,31 @@ const LoginPage = ({ hasAuth }: { hasAuth: boolean }) => {
   }, [hasAuth, setValue]);
 
   return (
-    <div className={S["login-container"]}>
-      <div className={S["login-wrapper"]}>
-        <form onSubmit={handleSubmit(onSubmit)} className={S["form-wrapper"]}>
-          <LoginInput
-            {...emailRegister}
-            option={"email"}
-            placeholder="이메일"
-            error={!!errors.email}
-            errorMessage={errors.email?.message}
-          />
-          <LoginInput
-            {...passwordRegister}
-            option={"password"}
-            placeholder="비밀번호"
-            error={!!errors.password}
-            errorMessage={errors.password?.message}
-          />
-          <CheckBox
-            checked={isSaveEmail}
-            onChange={handleSaveEmail}
-            label="이메일 기억하기"
-          />
-          <div className={S["button-container"]}>
-            <Button text="로그인" size="L" submit />
-          </div>
-        </form>
-      </div>
+    <div className={S["login"]}>
+      <div className={S["logo"]}>로고자리</div>
+      <form onSubmit={handleSubmit(onSubmit)} className={S["form"]}>
+        <LoginInput
+          {...emailRegister}
+          option={"email"}
+          placeholder="ID를 입력해 주세요."
+          error={!!errors.email}
+          errorMessage={errors.email?.message}
+        />
+        <LoginInput
+          {...passwordRegister}
+          option={"password"}
+          placeholder="password를 입력해 주세요."
+          error={!!errors.password}
+          errorMessage={errors.password?.message}
+        />
+        <CheckBox
+          checked={isSaveEmail}
+          onChange={handleSaveEmail}
+          label="이메일 기억하기"
+        />
+
+        <Button text="로그인" size="L" submit customClass={S["form-submit"]} />
+      </form>
     </div>
   );
 };

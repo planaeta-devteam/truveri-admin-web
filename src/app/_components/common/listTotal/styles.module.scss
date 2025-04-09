@@ -1,0 +1,8 @@
+.total {
+  margin-bottom: 10px;
+  @include B_1_M;
+
+  > span {
+    color: $--point-02;
+  }
+}

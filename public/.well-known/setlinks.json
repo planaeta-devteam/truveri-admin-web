@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.snaptag.truveri",
+      "sha256_cert_fingerprints": [
+        "FE:4C:BE:96:F2:24:AF:6D:45:DA:3C:74:AD:81:90:7C:4D:4C:75:A8:74:D0:98:B8:C2:A6:24:F7:B3:BE:15:0C"
+      ]
+    }
+  }
+]

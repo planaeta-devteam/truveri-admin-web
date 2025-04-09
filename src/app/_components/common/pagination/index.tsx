@@ -28,8 +28,8 @@ const Pagination = ({ count, pageHandler, page, LISTCOUNT }: Props) => {
         breakLabel={""}
         previousLabel={<PreviousPageIcon />}
         nextLabel={<PreviousPageIcon />}
-        pageClassName={S.pageClassName}
-        activeClassName={S.activeClassName}
+        pageLinkClassName={S.pageClassName}
+        activeLinkClassName={S.activeClassName}
         nextClassName={S.nextClassName}
         previousClassName={S.previousClassName}
         onPageChange={pageHandler}

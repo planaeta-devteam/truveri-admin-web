@@ -1,0 +1,9 @@
+.wrap {
+  padding-top: 30px;
+  @include flex($gap: 10px);
+
+  > a {
+    padding: 10px;
+    border: 1px solid gray;
+  }
+}

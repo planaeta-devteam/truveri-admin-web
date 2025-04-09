@@ -12,15 +12,17 @@
   }
 
   .containerClassName {
-    @include flex(_, center, center, 10px);
+    @include flex($gap: 10px);
     @include B_3_R;
+
     .pageClassName {
       width: 28px;
       height: 28px;
       color: $--gray-04;
-      height: 100%;
-      @include flex(center, center);
+      @include flex();
       cursor: pointer;
+      border-radius: 4px;
+
       &:hover {
         color: $--point-02;
       }
@@ -29,8 +31,6 @@
     .activeClassName {
       color: $--white;
       background-color: $--point-02;
-      border-radius: 4px;
-      height: 28px;
       &:hover {
         color: $--white;
       }

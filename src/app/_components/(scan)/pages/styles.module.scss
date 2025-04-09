@@ -1,15 +1,6 @@
 .wrap {
   margin-top: 60px;
 
-  .total {
-    margin-bottom: 10px;
-    @include B_1_M;
-
-    > span {
-      color: $--point-02;
-    }
-  }
-
   .dimm {
     color: $--gray-05;
   }

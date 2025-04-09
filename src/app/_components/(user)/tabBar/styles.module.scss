@@ -1,0 +1,22 @@
+.tabbar {
+  margin-top: 60px;
+  @include flex($justify: flex-start);
+  border-bottom: 1px solid $--border;
+
+  .tab {
+    padding: 8px 20px;
+    border: 1px solid $--border;
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+    color: $--gray-04;
+    background-color: $--white;
+    @include B_3_R;
+
+    &.active {
+      @include B_3_B;
+      color: $--white;
+      background-color: $--point-02;
+      border-color: transparent;
+    }
+  }
+}

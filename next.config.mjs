@@ -10,7 +10,7 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "s3.ap-northeast-2.amazonaws.com", // s3 주소 바꾸기
+        hostname: "kiosk-dev-s3.s3.ap-northeast-2.amazonaws.com", // s3 주소 바꾸기
       },
     ],
   },

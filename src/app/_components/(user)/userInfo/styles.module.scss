@@ -1,0 +1,38 @@
+.info {
+  margin-top: 60px;
+  padding: 20px 30px;
+  border: 1px solid $--point-02;
+  border-radius: 10px;
+  background-color: $--white;
+
+  .title {
+    @include H_3_M;
+  }
+
+  &-list {
+    margin-top: 20px;
+    @include flex($justify: flex-start, $gap: 40px);
+
+    .detail {
+      position: relative;
+
+      > span {
+        color: $--gray-04;
+      }
+      > p {
+        margin-top: 10px;
+        @include B_2_R;
+      }
+
+      &:not(:first-child)::before {
+        position: absolute;
+        left: -20px;
+        top: 0px;
+        content: "";
+        width: 1px;
+        height: 46px;
+        background-color: $--border;
+      }
+    }
+  }
+}

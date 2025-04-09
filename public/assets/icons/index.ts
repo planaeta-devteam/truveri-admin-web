@@ -18,3 +18,4 @@ export { default as ToastCheckIcon } from "./toast_check.svg";
 
 export { default as LoadingSpinner } from "./loading.svg";
 export { default as ReadyServiceIcon } from "./readyService.svg";
+export { default as SearchIcon } from "./search.svg";

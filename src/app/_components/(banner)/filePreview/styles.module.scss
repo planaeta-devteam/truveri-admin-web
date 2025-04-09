@@ -1,0 +1,20 @@
+.preview {
+  position: relative;
+  background-color: $--white;
+  border: 1px solid $--border;
+
+  .delete {
+    @include flex;
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 28px;
+    height: 28px;
+    border-radius: 3px;
+    background-color: $--black;
+    opacity: 0.7;
+    color: $--white;
+    z-index: 1;
+    cursor: pointer;
+  }
+}
