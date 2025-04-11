@@ -23,7 +23,7 @@
       background-color: $--bg-gray;
       tr {
         margin: 0;
-        color: $--gray-03;
+        color: $--neutral-900;
         @include B_3_M;
         height: 50px;
         th {
@@ -41,14 +41,14 @@
     }
 
     .tbody {
-      background-color: $--white;
+      background-color: $--base-white;
       tr {
         margin: 0;
         border-bottom: 1px solid $--border;
-        color: $--gray-02;
+        color: $--neutral-900;
         @include B_3_M;
         &:hover {
-          background-color: $--point-03;
+          background-color: $--primary-100;
         }
 
         &:last-child,
@@ -57,7 +57,7 @@
         }
 
         &.no-data:hover {
-          background-color: $--white;
+          background-color: $--base-white;
           cursor: auto;
           user-select: none;
         }

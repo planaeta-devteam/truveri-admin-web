@@ -1,0 +1,11 @@
+.filterContainer {
+  margin-top: 60px;
+
+  .row {
+    @include flex($justify: stretch, $gap: 10px);
+  }
+
+  .handlerWrap {
+    @include flex($gap: 10px);
+  }
+}

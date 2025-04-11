@@ -5,11 +5,11 @@
 
   &-month {
     @include B-2-B;
-    color: $--gray-01;
+    color: $--neutral-900;
   }
 
   &-arrow {
-    color: $--gray-04;
+    color: $--neutral-600;
     cursor: pointer;
 
     &-prev {
@@ -21,7 +21,7 @@
     }
 
     &:hover {
-      color: $--point-02;
+      color: $--primary-600;
     }
 
     &.disabled {

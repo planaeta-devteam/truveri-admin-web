@@ -15,18 +15,13 @@ export const bannerFormSchema = z
     endDate: z.date().nullable(),
     bannerTitle: z.string().min(1, "배너명을 입력해 주세요."),
     file: z
-      .any()
-      .refine((file) => file instanceof File, {
+      .custom<File>((file) => file instanceof File, {
         message: "파일을 업로드해주세요.",
       })
       .refine(
-        (file) => {
-          if (!file) return false;
-          return (
-            ACCEPTED_IMAGE_TYPES.includes(file.type) ||
-            file.type.startsWith("video/")
-          );
-        },
+        (file) =>
+          ACCEPTED_IMAGE_TYPES.includes(file.type) ||
+          file.type.startsWith("video/"),
         {
           message: "이미지 또는 영상 파일만 업로드 가능합니다.",
         }
@@ -68,6 +63,7 @@ export interface HasWatchInputProps<T = string> {
     name: string;
     ref?: React.Ref<any>;
   };
+  type?: "start" | "end";
   error?: string;
   customClass?: string;
 }

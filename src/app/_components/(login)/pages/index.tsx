@@ -35,10 +35,6 @@ const LoginPage = ({ hasAuth }: { hasAuth: boolean }) => {
 
   const emailRegister = register("email", {
     required: { value: true, message: "ID를 확인해 주세요." },
-    pattern: {
-      value: /\S+@\S+\.\S+/,
-      message: "ID를 확인해 주세요.",
-    },
   });
 
   const passwordRegister = register("password", {

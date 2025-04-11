@@ -8,14 +8,14 @@
     border: 1px solid $--border;
     border-bottom: 0;
     border-radius: 10px 10px 0 0;
-    color: $--gray-04;
-    background-color: $--white;
+    color: $--neutral-600;
+    background-color: $--base-white;
     @include B_3_R;
 
     &.active {
       @include B_3_B;
-      color: $--white;
-      background-color: $--point-02;
+      color: $--base-white;
+      background-color: $--primary-600;
       border-color: transparent;
     }
   }

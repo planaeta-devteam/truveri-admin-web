@@ -8,7 +8,6 @@ interface MENU_ITEM {
   id: string;
   title: string;
   path: string;
-  submenu?: SUB_MENU[];
 }
 
 export const MENU_LIST: MENU_ITEM[] = [

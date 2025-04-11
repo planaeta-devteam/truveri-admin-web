@@ -1,96 +1,88 @@
-.menu {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+.menuContainer {
+  @include flex($direction: column, $justify: stretch, $align: stretch);
   min-width: $--menu-width;
+  height: 100dvh;
   z-index: 999;
+  background-color: $--primary-900;
+  overflow: hidden;
 
-  .user {
-    padding: 30px;
-    box-shadow: 4px 0px 10px 0px #0000000d;
+  .top {
+    @include flex($justify: flex-start, $gap: 10px);
+    padding: 24px;
+    color: $--base-white;
 
-    .email {
-      @include B_1_M;
+    > .bi {
+      width: 42px;
+      height: 42px;
+      background-color: $--base-white;
+      clip-path: inset(0 round 12px);
+    }
+  }
+
+  .center {
+    flex: 1;
+    padding: 0 16px;
+    .user {
+      padding: 32px 24px;
+      border-width: 1px 0px 1px 0px;
+      border-style: solid;
+      border-color: $--primary-800;
+
+      .email {
+        @include H_2_B;
+        color: $--base-white;
+      }
+
+      .logout {
+        margin-top: 16px;
+        @include flex($gap: 8px);
+        padding: 6px 8px 6px 0;
+        color: $--aplha-white-50;
+        cursor: pointer;
+        font-size: 14px;
+        line-height: 100%;
+        font-weight: 500;
+      }
     }
 
-    .logout {
-      margin-top: 30px;
-      width: 100%;
-      padding: 10px;
-      border: 1px solid $--border;
-      border-radius: 6px;
-      cursor: pointer;
-      &:hover {
-        background-color: $--bg-gray;
+    .nav {
+      margin-top: 32px;
+
+      &-list {
+        width: 100%;
+        height: 100%;
+        @include flex(
+          $direction: column,
+          $justify: flex-start,
+          $align: space-between,
+          $gap: 4px
+        );
+      }
+
+      &-menu {
+        @include flex($justify: space-between);
+        padding: 16px 24px;
+        border-radius: 4px;
+        @include B_1_M;
+        color: #ffffff99;
+        cursor: pointer;
+
+        &:hover {
+          background-color: $--primary-800;
+        }
+
+        &.active {
+          @include B_1_M();
+          color: $--base-white;
+          background-color: $--primary-600;
+        }
       }
     }
   }
 
-  .nav {
-    height: 100%;
-    padding: 20px 12px;
-
-    .menuContainer {
-      width: 100%;
-      height: 100%;
-      @include flex(
-        $direction: column,
-        $justify: flex-start,
-        $align: space-between
-      );
-
-      .title {
-        width: 100%;
-        padding: 21px 24px;
-        @include flex($justify: space-between);
-        cursor: pointer;
-        @include B_2_M();
-        color: $--gray-01;
-
-        &.open > svg {
-          transform: scale(-1);
-        }
-
-        &.active {
-          @include B_2_B();
-          color: $--point-02;
-          background-color: $--point-03;
-          border-radius: 6px;
-        }
-      }
-
-      .mainMenu {
-        .subMenuList {
-          padding: 0 24px;
-          flex-grow: 0;
-          height: 0;
-          overflow: hidden;
-          transition: height 0.3s ease;
-
-          .subMenu {
-            padding: 17px 10px;
-            border-radius: 6px;
-            @include flex($direction: column);
-            @include B_3_M;
-            color: $--gray-04;
-
-            &.active {
-              color: $--point-02;
-            }
-
-            > .subTitle {
-              display: inline-block;
-              width: 100%;
-              text-align: left;
-              font-size: inherit;
-              font-weight: inherit;
-              line-height: inherit;
-              margin: 0;
-              border: 0;
-            }
-          }
-        }
-      }
-    }
+  .bottom {
+    padding-bottom: 20px;
+    text-align: center;
+    color: $--primary-800;
   }
 }

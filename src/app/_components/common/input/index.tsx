@@ -1,4 +1,9 @@
-import { BaseInputProps, RadioInputProps, TextareaProps } from "@/types/props";
+import {
+  BaseInputProps,
+  CalendarInputProps,
+  RadioInputProps,
+  TextareaProps,
+} from "@/types/props";
 import S from "./styles.module.scss";
 import { forwardRef, useRef } from "react";
 import Calendar from "../calender";
@@ -80,10 +85,12 @@ export const RadioBtn = forwardRef<HTMLInputElement, RadioInputProps>(
 
 export const CalenderInput = forwardRef<
   HTMLInputElement,
-  BaseInputProps<Date | null>
->(({ value, onChange, error, disabled }, ref) => (
+  CalendarInputProps<Date | null>
+>(({ value, onChange, error, startDate, endDate, disabled }, ref) => (
   <Calendar
     date={value}
+    minDate={startDate}
+    maxDate={endDate}
     setDate={(v) => onChange(v)}
     error={!!error}
     disabled={disabled}

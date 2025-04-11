@@ -1,14 +1,7 @@
 "use client";
 
-import Image from "next/image";
-import { Children, PropsWithChildren, useRef, useState } from "react";
 import S from "./styles.module.scss";
-import {
-  CalenderInput,
-  FileInput,
-  RadioBtn,
-  TextInput,
-} from "@/app/_components/common/input";
+import { FileInput, RadioBtn, TextInput } from "@/app/_components/common/input";
 import {
   Controller,
   FormProvider,
@@ -26,6 +19,7 @@ import DateInput from "../../dateInput";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { BannerFormType, bannerFormSchema } from "@/types/form";
 import { FilePreview } from "../../filePreview";
+import LabelWrap from "@/app/_components/common/labelWrap";
 
 interface VideoThumbnailResult {
   url: string;
@@ -70,24 +64,10 @@ const getVideoThumbnail = (
   });
 };
 
-interface LabelInputProps extends PropsWithChildren {
-  label: string;
-  full?: boolean;
-}
-const LabelInput = ({ label, full, children }: LabelInputProps) => (
-  <div className={S.formItem} style={{ width: full ? "100%" : undefined }}>
-    <label className={S.formLabel}>{label}</label>
-    {children}
-  </div>
-);
-
 interface Props {
   bannerId?: number;
 }
 const BannerRegist = ({ bannerId }: Props) => {
-  const [file, setFile] = useState<File | null>(null);
-  const [thumbnail, setThumbnail] = useState<VideoThumbnailResult | null>(null);
-
   const methods = useForm<BannerFormType>({
     mode: "onChange",
     resolver: zodResolver(bannerFormSchema),
@@ -97,15 +77,15 @@ const BannerRegist = ({ bannerId }: Props) => {
 
   const { handleSubmit, control, setValue, clearErrors } = methods;
 
-  const handleThumbnail = async () => {
-    if (!file) return;
-    try {
-      const result = await getVideoThumbnail(file);
-      setThumbnail(result);
-    } catch (err) {
-      console.error("썸네일 생성 실패", err);
-    }
-  };
+  // const handleThumbnail = async () => {
+  //   if (!file) return;
+  //   try {
+  //     const result = await getVideoThumbnail(file);
+  //     setThumbnail(result);
+  //   } catch (err) {
+  //     console.error("썸네일 생성 실패", err);
+  //   }
+  // };
 
   const onSubmit: SubmitHandler<BannerFormType> = (data) => {
     console.log("---data::", data);
@@ -115,7 +95,7 @@ const BannerRegist = ({ bannerId }: Props) => {
     <FormProvider {...methods}>
       <form className={S.form} onSubmit={handleSubmit(onSubmit)}>
         <div className={S.row}>
-          <LabelInput label="노출">
+          <LabelWrap label="노출">
             <div className={S.visibleInput}>
               {BANNER_VISIBLE.map((item, index) => (
                 <Controller
@@ -135,8 +115,8 @@ const BannerRegist = ({ bannerId }: Props) => {
                 />
               ))}
             </div>
-          </LabelInput>
-          <LabelInput label="노출기간">
+          </LabelWrap>
+          <LabelWrap label="노출기간">
             <div className={S.periodInput}>
               {BANNER_PERIOD.map((item, index) => (
                 <Controller
@@ -167,7 +147,11 @@ const BannerRegist = ({ bannerId }: Props) => {
               name="startDate"
               control={control}
               render={({ field, fieldState }) => (
-                <DateInput field={field} error={fieldState.error?.message} />
+                <DateInput
+                  field={field}
+                  type="start"
+                  error={fieldState.error?.message}
+                />
               )}
             />
             ~
@@ -175,13 +159,17 @@ const BannerRegist = ({ bannerId }: Props) => {
               name="endDate"
               control={control}
               render={({ field, fieldState }) => (
-                <DateInput field={field} error={fieldState.error?.message} />
+                <DateInput
+                  field={field}
+                  type="end"
+                  error={fieldState.error?.message}
+                />
               )}
             />
-          </LabelInput>
+          </LabelWrap>
         </div>
         <div className={S.row}>
-          <LabelInput label="배너명" full>
+          <LabelWrap label="배너명" full>
             <Controller
               name="bannerTitle"
               control={control}
@@ -194,10 +182,10 @@ const BannerRegist = ({ bannerId }: Props) => {
                 />
               )}
             />
-          </LabelInput>
+          </LabelWrap>
         </div>
         <div className={S.row}>
-          <LabelInput label="이미지/영상" full>
+          <LabelWrap label="이미지/영상" full>
             <Controller
               name="file"
               control={control}
@@ -211,15 +199,15 @@ const BannerRegist = ({ bannerId }: Props) => {
                 />
               )}
             />
-          </LabelInput>
+          </LabelWrap>
         </div>
         <div className={S.row}>
-          <LabelInput label="">
+          <LabelWrap label="">
             <FilePreview />
-          </LabelInput>
+          </LabelWrap>
         </div>
         <div className={S.row}>
-          <LabelInput label="링크">
+          <LabelWrap label="링크">
             <div className={S.periodInput}>
               {BANNER_LINK.map((item, index) => (
                 <Controller
@@ -245,10 +233,10 @@ const BannerRegist = ({ bannerId }: Props) => {
                 />
               ))}
             </div>
-          </LabelInput>
+          </LabelWrap>
         </div>
         <div className={S.row}>
-          <LabelInput label="" full>
+          <LabelWrap label="" full>
             <Controller
               name="link"
               control={control}
@@ -260,10 +248,10 @@ const BannerRegist = ({ bannerId }: Props) => {
                 />
               )}
             />
-          </LabelInput>
+          </LabelWrap>
         </div>
 
-        {thumbnail && (
+        {/* {thumbnail && (
           <Image
             className={S["thumbnail"]}
             src={thumbnail.url}
@@ -287,7 +275,7 @@ const BannerRegist = ({ bannerId }: Props) => {
           <button onClick={handleThumbnail} style={{ marginTop: 12 }}>
             썸네일 생성
           </button>
-        )}
+        )} */}
         <button type="submit">등록</button>
       </form>
     </FormProvider>

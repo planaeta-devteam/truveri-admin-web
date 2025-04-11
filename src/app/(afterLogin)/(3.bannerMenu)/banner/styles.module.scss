@@ -1,0 +1,14 @@
+.create {
+  padding: 10px 23px;
+  border: 1px solid $--primary-600;
+  border-radius: 8px;
+  @include btn_3_M;
+  color: $--primary-600;
+  background-color: #fff;
+  transition: all 0.3s ease;
+
+  &:hover {
+    color: $--base-white;
+    background-color: $--primary-800;
+  }
+}

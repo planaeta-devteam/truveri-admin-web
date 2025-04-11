@@ -1,3 +1,6 @@
+export { default as LogoIcon } from "./logo.svg";
+
+export { default as LogoutIcon } from "./logout.svg";
 export { default as SelectboxArrowIcon } from "./selectbox_arrow.icon.svg";
 export { default as PasswordIcon } from "./password.icon.svg";
 export { default as EmailIcon } from "./email.icon.svg";

@@ -11,12 +11,12 @@
 
     &.disabled {
       cursor: default;
-      color: $--gray-01;
+      color: $--neutral-900;
       background-color: $--bg-gray;
     }
 
     &.open {
-      border-color: $--point-02;
+      border-color: $--primary-600;
     }
 
     &.error {
@@ -34,7 +34,7 @@
       color: inherit;
 
       &::placeholder {
-        color: $--gray-04;
+        color: $--neutral-600;
       }
     }
 
@@ -77,21 +77,20 @@ $--option-height: 40px;
     padding: 10px 16px;
     @include flex($justify: space-between);
     @include in-2-R;
-    color: $--gray-04;
+    color: $--neutral-600;
 
     &.selected {
-      color: $--point-02;
-      background-color: $--point-03;
+      color: $--base-white;
+      background-color: $--primary-600;
     }
     &.disabled {
       cursor: default;
       text-decoration: line-through;
-      color: $--gray-05;
+      color: $--neutral-600;
     }
 
-    &:hover {
-      color: $--point-02;
-      background-color: $--point-03;
+    &:not(&.selected):hover {
+      background-color: $--primary-100;
     }
   }
 }

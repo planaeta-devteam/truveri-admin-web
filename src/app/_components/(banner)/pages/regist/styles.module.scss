@@ -6,15 +6,6 @@
     margin-bottom: 20px;
     @include flex($justify: flex-start, $align: stretch, $gap: 80px);
   }
-  .formItem {
-    @include flex($justify: flex-start, $gap: 20px);
-  }
-
-  .formLabel {
-    min-width: 80px;
-    @include B_2_B;
-    word-break: keep-all;
-  }
 
   .visibleInput,
   .periodInput {

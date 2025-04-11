@@ -89,12 +89,12 @@
       }
 
       &--selected {
-        background-color: $--point-02;
+        background-color: $--primary-600;
         color: #fff;
       }
 
-      &:hover {
-        background-color: $--point-03;
+      &:not(&--selected):hover {
+        background-color: $--primary-100;
       }
     }
 
@@ -106,7 +106,7 @@
 
     &__time-container {
       padding: 20px 0;
-      background-color: $--point-03;
+      background-color: $--primary-600;
     }
 
     &__time {

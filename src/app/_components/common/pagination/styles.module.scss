@@ -5,9 +5,9 @@
   .firstPageBtn {
     cursor: pointer;
     @include flex(_, center, center);
-    color: $--gray-04;
+    color: $--neutral-600;
     &:hover {
-      color: $--point-02;
+      color: $--primary-600;
     }
   }
 
@@ -18,21 +18,21 @@
     .pageClassName {
       width: 28px;
       height: 28px;
-      color: $--gray-04;
+      color: $--neutral-600;
       @include flex();
       cursor: pointer;
       border-radius: 4px;
 
       &:hover {
-        color: $--point-02;
+        color: $--primary-600;
       }
     }
 
     .activeClassName {
-      color: $--white;
-      background-color: $--point-02;
+      color: $--base-white;
+      background-color: $--primary-600;
       &:hover {
-        color: $--white;
+        color: $--base-white;
       }
     }
 
@@ -41,9 +41,9 @@
       height: 28px;
       rotate: 180deg;
       cursor: pointer;
-      color: $--gray-04;
+      color: $--neutral-600;
       &:hover {
-        color: $--point-02;
+        color: $--primary-600;
       }
     }
 
@@ -51,9 +51,9 @@
       width: 28px;
       height: 28px;
       cursor: pointer;
-      color: $--gray-04;
+      color: $--neutral-600;
       &:hover {
-        color: $--point-02;
+        color: $--primary-600;
       }
     }
   }
@@ -63,9 +63,9 @@
     rotate: 180deg;
     height: 100%;
     @include flex(_, center, center);
-    color: $--gray-04;
+    color: $--neutral-600;
     &:hover {
-      color: $--point-02;
+      color: $--primary-600;
     }
   }
 }

@@ -1,9 +1,9 @@
 .info {
   margin-top: 60px;
   padding: 20px 30px;
-  border: 1px solid $--point-02;
+  border: 1px solid $--primary-600;
   border-radius: 10px;
-  background-color: $--white;
+  background-color: $--base-white;
 
   .title {
     @include H_3_M;
@@ -17,7 +17,7 @@
       position: relative;
 
       > span {
-        color: $--gray-04;
+        color: $--neutral-600;
       }
       > p {
         margin-top: 10px;

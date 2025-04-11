@@ -16,10 +16,10 @@ export const BANNER_LINK = [
 export const BANNER_FORM_DEFAULT_VALUE = {
   visible: true,
   period: false,
-  startDate: null,
-  endDate: null,
+  startDate: undefined,
+  endDate: undefined,
   bannerTitle: "",
-  file: null,
+  file: undefined,
   hasLink: false,
   link: "",
 };

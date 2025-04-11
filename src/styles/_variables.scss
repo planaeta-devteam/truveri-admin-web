@@ -1,26 +1,64 @@
-/** color **/
-$--gray-01: #1d1e20;
-$--gray-02: #414448;
-$--gray-03: #757575;
-$--gray-04: #9d9d9d;
-$--gray-05: #c6c6c6;
-$--white: #ffffff;
-$--black: #000000;
+// Neutal
+$--neutral-900: #1c1c1e;
+$--neutral-800: #2c2c2e;
+$--neutral-700: #3a3a3c;
+$--neutral-600: #505052;
+$--neutral-500: #6c6c6e;
+$--neutral-400: #8e8e93;
+$--neutral-300: #aeaeb2;
+$--neutral-200: #c7c7cc;
+$--neutral-100: #e5e5ea;
 
+// Primary
+$--primary-900: #12374f;
+$--primary-800: #1b4e6a;
+$--primary-700: #235d7b;
+$--primary-600: #28678f;
+$--primary-500: #3682a5;
+$--primary-400: #56a1be;
+$--primary-300: #7ebed6;
+$--primary-200: #aedae7;
+$--primary-100: #e3f3f9;
+
+// Secondary
+$--secondary-700: #b68526;
+$--secondary-500: #e3a72f;
+$--secondary-300: #f7d063;
+$--secondary-100: #fceeb7;
+
+// Base
+$--base-white: #ffffff;
+$--base-black: #000000;
+
+// Alpha
+$--aplha-white-50: #ffffff80;
+
+// Border
+$--border-700: #d1d1d1;
+$--border-500: #e0e0e0;
+$--border-300: #f0f0f0;
+
+// Modal
+$--modal-50: #00000080;
+
+// Error
+$--error-700: #b71c1c;
+$--error-500: #f44336;
+$--error-100: #f4a3a3;
+$--error-50: #ffebee;
+
+// Success
+$--success-700: #388e3c;
+$--success-500: #4caf50;
+$--success-100: #c8e6c9;
+$--success-50: #e8f5e9;
+
+// Tertiary (값이 이미지에 없음)
+$--tertiary-900: #000000; // placeholder (이미지 상 색상 미표시)
+
+$--status-error: $--error-700;
 $--bg-gray: #f6f7f8;
-$--bg-white: #ffffff;
-
 $--border: #e6e8eb;
-
-$--point-01: #471785;
-$--point-02: #a671ea;
-$--point-03: #f8f4fd;
-
-$--red-01: #ff333f;
-$--red-02: #fff3f4;
-
-$--status-error: $--red-01;
-$--modal-dimm: #000000b2;
 
 /** size **/
 $--menu-width: 280px;

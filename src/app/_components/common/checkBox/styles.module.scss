@@ -7,7 +7,8 @@
     width: 18px;
     height: 18px;
     border-radius: 2px;
-    background-color: $--white;
+    color: $--primary-600;
+    background-color: $--base-white;
 
     &.is-not-check {
       border: 1px solid $--border;
@@ -27,6 +28,6 @@
 
   .label {
     @include B_3_M;
-    color: $--gray-01;
+    color: $--neutral-900;
   }
 }

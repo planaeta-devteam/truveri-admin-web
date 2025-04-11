@@ -72,8 +72,6 @@ const DndList = () => {
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event;
 
-    console.log("event::", event);
-
     if (active.id !== over?.id) {
       setItems((items) => {
         const oldIndex = items.findIndex((item) => item.id === active.id);
@@ -88,18 +86,21 @@ const DndList = () => {
     {
       header: "노출",
       key: "id",
+      width: "80px",
       render: (_row, index) => <span style={{ fontSize: "30px" }}>≣</span>,
     },
     {
       header: "썸네일",
       key: "thumbnail",
+      width: "120px",
       render: (_row, index) => (
         <div
           style={{
             position: "relative",
+            width: "80px",
             aspectRatio: "3/4",
-            width: "70px",
             height: "auto",
+            margin: "auto",
           }}
         >
           <Image
@@ -120,14 +121,25 @@ const DndList = () => {
     {
       header: "배너링크",
       key: "link",
-      // width: "200px",
-      render: (_row, index) =>
-        !!_row.link ? <Link href={_row.link}>{_row.link}</Link> : "-",
+      width: "200px",
+      render: (_row, index) => {
+        const urlRegex = /^https?:\/\//;
+        const href = _row.link;
+        const finalLink = urlRegex.test(href) ? href : `https://${href}`;
+        return !!_row.link ? (
+          <button onClick={() => window.open(href, "_blank")}>{href}</button>
+        ) : (
+          // <Link href={finalLink} target="_blank">
+          //   {finalLink}
+          // </Link>
+          "-"
+        );
+      },
     },
     {
       header: "관리",
       key: "id",
-      width: "200px",
+      width: "140px",
       render: (_row, index) => (
         <>
           <Link href={`/banner/modify/${_row.id}`}>수정</Link>|

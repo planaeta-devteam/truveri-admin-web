@@ -23,23 +23,23 @@
   }
 
   &.FILL {
-    color: $--white;
-    background-color: $--point-02;
+    color: $--base-white;
+    background-color: $--primary-600;
 
     &:hover {
-      background-color: $--point-01;
+      background-color: $--primary-800;
     }
   }
 
   &.LINE,
   &.ICON {
-    border: 1px solid $--point-02;
-    color: $--point-02;
-    background-color: $--white;
+    border: 1px solid $--primary-600;
+    color: $--primary-600;
+    background-color: $--base-white;
 
     &:hover {
-      color: $--white;
-      background-color: $--point-02;
+      color: $--base-white;
+      background-color: $--primary-600;
     }
   }
 }

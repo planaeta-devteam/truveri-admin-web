@@ -10,7 +10,7 @@
 .dimm {
   position: fixed;
   inset: 0;
-  background-color: $--modal-dimm;
+  background-color: $--modal-50;
   z-index: 999;
 }
 
@@ -29,7 +29,7 @@
       margin: 0;
       padding: 30px 0;
       @include pop-1-B;
-      color: $--gray-01;
+      color: $--neutral-900;
 
       &.hasContent {
         padding: 30px 0 0;
@@ -42,7 +42,7 @@
       padding: 0 0 30px;
       white-space: pre-line;
       @include pop-2-R;
-      color: $--gray-04;
+      color: $--neutral-600;
     }
 
     .btnWrap {
@@ -65,21 +65,21 @@
 
       .confirmBtn {
         order: 2;
-        color: $--point-02;
+        color: $--primary-800;
 
         &:focus {
           box-shadow: none;
         }
 
         &:hover {
-          color: $--white;
-          background-color: $--point-02;
+          color: $--base-white;
+          background-color: $--primary-800;
         }
       }
 
       .cancelBtn {
         order: 1;
-        color: $--gray-04;
+        color: $--neutral-300;
         border-right: 1px solid $--border;
 
         &:focus {
@@ -87,8 +87,8 @@
         }
 
         &:hover {
-          color: $--white;
-          background-color: $--gray-04;
+          color: $--base-white;
+          background-color: $--neutral-300;
         }
       }
     }

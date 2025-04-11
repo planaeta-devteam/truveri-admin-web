@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { MENU_LIST } from "../../../../constants/menu";
 import { usePathname, useRouter } from "next/navigation";
-import { MenuArrowIcon } from "@icons/index";
+import { LogoIcon, LogoutIcon, MenuArrowIcon } from "@icons/index";
 import { useEffect, useState, useRef } from "react";
 import S from "./styles.module.scss";
 import { deleteServerCookie } from "@/utils/serverCookie";
@@ -67,11 +67,7 @@ const Menu = ({ email }: Props) => {
   };
 
   useEffect(() => {
-    const activeMenu = MENU.find((menu) =>
-      !!menu.submenu
-        ? !!menu.submenu.find(({ path }) => path === pathname)
-        : menu.path === pathname
-    );
+    const activeMenu = MENU.find((menu) => menu.path === pathname);
     const activeTitle = activeMenu?.title || "";
     setOpen(activeTitle);
 
@@ -84,78 +80,51 @@ const Menu = ({ email }: Props) => {
   }, []);
 
   return (
-    <div className={S["menu"]}>
-      <div className={S["user"]}>
-        <p className={S["email"]}>{email}</p>
-        <button
-          className={S["logout"]}
-          onClick={() =>
-            Modal.confirm({
-              title: "로그아웃",
-              content: "로그아웃하시겠습니까?",
-              onConfirm: () => {
-                handleLogout();
-              },
-            })
-          }
-        >
-          로그아웃
-        </button>
+    <div className={S["menuContainer"]}>
+      <div className={S["top"]}>
+        <div className={S["bi"]}></div>
+        <LogoIcon height="14px" />
       </div>
-      <nav className={S["nav"]}>
-        <ul className={S.menuContainer}>
-          {MENU.map(({ title, path, submenu }) => {
-            const isActive =
-              pathname.startsWith(path) || pathname.includes(path);
-            return (
-              <li className={S.mainMenu} key={title}>
-                {submenu ? (
-                  <span
-                    className={`${S.title} ${open === title ? S.open : ""} ${
-                      isActive ? S.active : ""
-                    }`}
-                    onClick={() => handleMenu(title)}
-                  >
-                    {title}
-                    <MenuArrowIcon width={20} />
-                  </span>
-                ) : (
+      <div className={S["center"]}>
+        <div className={S["user"]}>
+          <p className={S["email"]}>{email}</p>
+          <button
+            className={S["logout"]}
+            onClick={() =>
+              Modal.confirm({
+                title: "로그아웃",
+                content: "로그아웃하시겠습니까?",
+                onConfirm: () => {
+                  handleLogout();
+                },
+              })
+            }
+          >
+            로그아웃 <LogoutIcon />
+          </button>
+        </div>
+        <nav className={S["nav"]}>
+          <ul className={S["nav-list"]}>
+            {MENU.map(({ title, path }) => {
+              const isActive =
+                pathname.startsWith(path) || pathname.includes(path);
+              return (
+                <li key={title}>
                   <Link
-                    className={`${S.title} ${isActive ? S.active : ""}`}
+                    className={`${S["nav-menu"]} ${isActive ? S.active : ""}`}
                     href={path}
                   >
                     {title}
                   </Link>
-                )}
-                {submenu && (
-                  <ul
-                    className={`${S.subMenuList} ${open ? S.open : ""}`}
-                    ref={(el) => {
-                      if (el) subMenuRefs.current[title] = el;
-                    }}
-                  >
-                    {submenu.map(({ title, path }) => {
-                      let isActive = false;
-                      isActive = pathname.startsWith(path);
-
-                      return (
-                        <li
-                          className={`${S.subMenu} ${isActive ? S.active : ""}`}
-                          key={title}
-                        >
-                          <Link className={S.subTitle} href={path} prefetch>
-                            {title}
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
+      <div className={S["bottom"]}>
+        <LogoIcon height="33px" />
+      </div>
     </div>
   );
 };

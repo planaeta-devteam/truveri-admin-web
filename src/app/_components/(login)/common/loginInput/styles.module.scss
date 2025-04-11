@@ -10,17 +10,17 @@
   align-items: center;
   width: 360px;
   height: 54px;
-  color: $--gray-04;
+  color: $--neutral-600;
 
   &.error {
     color: $--status-error !important;
   }
   &:focus-within {
-    border-color: $--point-02;
-    color: $--point-02;
+    border-color: $--primary-600;
+    color: $--primary-600;
 
     .toggle-visibility {
-      color: $--point-02;
+      color: $--primary-600;
     }
   }
 }
@@ -32,10 +32,10 @@
   padding-left: 45px;
   border-radius: 8px;
   border: 1px solid $--border;
-  color: $--gray-01;
+  color: $--neutral-900;
   @include in_1_R;
   &:focus {
-    border: 1px solid $--point-02;
+    border: 1px solid $--primary-600;
   }
 }
 .input-error {
@@ -54,8 +54,8 @@
   position: absolute;
   right: 15px;
   cursor: pointer;
-  color: $--gray-04;
-  background-color: $--white;
+  color: $--neutral-600;
+  background-color: $--base-white;
   width: 30px;
   &.error {
     color: $--status-error !important;

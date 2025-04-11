@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import S from "./styles.module.scss";
 import { TableColumnsType } from "@/types/table";
 import {
@@ -44,6 +44,7 @@ const DndTable = <T extends Identifiable>({
   tdPadding,
   handleDragEnd,
 }: TableProps<T>) => {
+  const id = useId();
   const [rowHeight, setRowHeight] = useState<number>(0);
 
   useEffect(() => {
@@ -126,6 +127,7 @@ const DndTable = <T extends Identifiable>({
       }`}
     >
       <DndContext
+        id={id}
         sensors={sensors}
         collisionDetection={closestCenter}
         onDragEnd={handleDragEnd}

@@ -1,13 +1,13 @@
 .toastContainer {
   width: 300px !important;
   padding: 10px 12px !important;
-  background-color: $--modal-dimm !important;
+  background-color: $--modal-50 !important;
   @include flex($justify: flex-start);
 
   .toastTitle {
     margin: 0 !important;
     @include pop-2-R;
-    color: $--white;
+    color: $--base-white;
   }
 
   .toastIcon {
@@ -18,7 +18,7 @@
   }
 
   .progressBar {
-    background-color: $--point-02;
+    background-color: $--primary-600;
   }
 }
 
