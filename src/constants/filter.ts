@@ -1,6 +1,14 @@
+enum DIGiTALCARD_SEARCH_TYPE {
+  DIGITAL_CARD,
+  CREATE_USER,
+}
+
 export const DIGITALCARD_SEARCH_TYPE_FILTER = [
-  { id: 1, type: "디지털카드명" },
-  { id: 2, type: "생성회원" },
+  {
+    id: DIGiTALCARD_SEARCH_TYPE[0],
+    name: "디지털카드명",
+  },
+  { id: DIGiTALCARD_SEARCH_TYPE[1], name: "생성회원" },
 ];
 
 export const DIGITALCARD_FILTER_DEFAULT_VALUE = {
@@ -9,3 +17,18 @@ export const DIGITALCARD_FILTER_DEFAULT_VALUE = {
   startDate: null,
   endDate: null,
 };
+
+export const DIGITALCARD_DETAIL_TAB = [
+  {
+    id: "added",
+    name: "카드 추가 정보",
+  },
+  {
+    id: "history",
+    name: "수정 히스토리",
+  },
+  {
+    id: "request",
+    name: "정보 열람 요청 현황",
+  },
+];

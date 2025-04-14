@@ -1,0 +1,32 @@
+.container {
+  flex: 1;
+  @include flex($justify: space-between, $align: stretch);
+  padding-top: 60px;
+  min-height: calc(100% - 30px);
+}
+
+.right {
+  width: 100%;
+  border-left: 1px solid $--neutral-300;
+
+  .tabbar {
+    @include flex($justify: flex-start, $align: flex-end, $gap: 3px);
+    padding: 10px 10px 0;
+    border-bottom: 1px solid $--neutral-300;
+
+    .tab {
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 10px 10px 0 0;
+      background-color: $--neutral-100;
+      color: $--neutral-300;
+      @include B_3_R;
+
+      &.active {
+        background-color: $--primary-600;
+        color: $--base-white;
+        @include B_3_M;
+      }
+    }
+  }
+}

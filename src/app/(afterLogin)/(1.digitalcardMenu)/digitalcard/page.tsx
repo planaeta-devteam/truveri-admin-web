@@ -1,20 +1,22 @@
-import DigitalcardPage from "@/app/_components/(digitalcard)/pages";
+import DigitalCardFilter from "@/app/_components/(digitalcard)/filter";
+import DigitalCardList from "@/app/_components/(digitalcard)/list";
 import PageContainer from "@/app/_components/common/pageContainer";
 import PageTitle from "@/app/_components/common/pageTitle";
-import { ListPageSearchParams } from "@/types/params";
+import { PageSearchParams } from "@/types/params";
 import { RedirectType, redirect } from "next/navigation";
 
 interface Props {
-  searchParams?: ListPageSearchParams;
+  searchParams?: PageSearchParams;
 }
 const Digitalcard = (params: Props) => {
-  if (!params.searchParams?.page)
-    redirect("/digitalcard?page=1", "replace" as RedirectType);
+  const page = params.searchParams?.page;
+  if (!page) redirect("/digitalcard?page=1", "replace" as RedirectType);
 
   return (
     <PageContainer>
       <PageTitle title="디지털카드 현황" />
-      <DigitalcardPage />
+      <DigitalCardFilter searchParams={params.searchParams} />
+      <DigitalCardList searchParams={params.searchParams} page={page} />
     </PageContainer>
   );
 };

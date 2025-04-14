@@ -1,0 +1,26 @@
+.container {
+  width: 100%;
+
+  .title {
+    @include H_3_M;
+  }
+
+  .info {
+    margin-top: 30px;
+
+    @include flex($direction: column, $align: flex-start, $gap: 10px);
+
+    > li {
+      @include flex($gap: 10px);
+
+      > label {
+        min-width: 100px;
+        @include B_2_M;
+      }
+
+      > p {
+        @include B_2_R;
+      }
+    }
+  }
+}

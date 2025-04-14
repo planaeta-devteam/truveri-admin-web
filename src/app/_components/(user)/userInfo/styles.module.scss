@@ -1,38 +1,30 @@
 .info {
   margin-top: 60px;
   padding: 20px 30px;
+  @include flex($justify: flex-start, $gap: 40px);
   border: 1px solid $--primary-600;
   border-radius: 10px;
   background-color: $--base-white;
 
-  .title {
-    @include H_3_M;
-  }
+  .detail {
+    position: relative;
 
-  &-list {
-    margin-top: 20px;
-    @include flex($justify: flex-start, $gap: 40px);
+    > span {
+      color: $--neutral-300;
+    }
+    > p {
+      margin-top: 10px;
+      @include B_2_R;
+    }
 
-    .detail {
-      position: relative;
-
-      > span {
-        color: $--neutral-600;
-      }
-      > p {
-        margin-top: 10px;
-        @include B_2_R;
-      }
-
-      &:not(:first-child)::before {
-        position: absolute;
-        left: -20px;
-        top: 0px;
-        content: "";
-        width: 1px;
-        height: 46px;
-        background-color: $--border;
-      }
+    &:not(:first-child)::before {
+      position: absolute;
+      left: -20px;
+      top: 0px;
+      content: "";
+      width: 1px;
+      height: 46px;
+      background-color: $--border;
     }
   }
 }

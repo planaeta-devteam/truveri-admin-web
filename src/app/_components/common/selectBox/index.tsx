@@ -125,7 +125,6 @@ const SelectBox = forwardRef(
                     data-id={String(getValue(item))}
                     onClick={(e) => {
                       e.preventDefault();
-                      console.log("e");
                       handleSelect(item);
                     }}
                   >

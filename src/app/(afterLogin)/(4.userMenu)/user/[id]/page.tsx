@@ -4,12 +4,12 @@ import UserInfo from "@/app/_components/(user)/userInfo";
 import PageContainer from "@/app/_components/common/pageContainer";
 import PageTitle from "@/app/_components/common/pageTitle";
 import { USER_DETAIL_TAB } from "@/constants/menu";
-import { ListPageSearchParams } from "@/types/params";
+import { IdParams, PageSearchParams } from "@/types/params";
 import { RedirectType, redirect } from "next/navigation";
 
 interface Props {
-  params: { id: string };
-  searchParams?: ListPageSearchParams;
+  params: IdParams;
+  searchParams?: PageSearchParams;
 }
 const UserDetail = (params: Props) => {
   const userId = params.params.id;

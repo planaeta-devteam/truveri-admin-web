@@ -6,7 +6,6 @@ import {
 } from "@/constants/filter";
 import SelectBox from "../../common/selectBox";
 import S from "./styles.module.scss";
-import { useState } from "react";
 import { TextInput } from "../../common/input";
 import LabelWrap from "../../common/labelWrap";
 import {
@@ -19,26 +18,55 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { DigitalcardFilterType, digitalcardFilterSchema } from "@/types/filter";
 import Button from "../../common/button";
 import DateInput from "../dateInput";
+import { PageSearchParams } from "@/types/params";
+import { usePathname, useRouter } from "next/navigation";
 
-type FilterState = {
-  type: (typeof DIGITALCARD_SEARCH_TYPE_FILTER)[0];
-  search: string;
-  startDate: Date | null;
-  endDate: Date | null;
-};
+interface Props {
+  searchParams?: PageSearchParams;
+}
+const DigitalCardFilter = ({ searchParams }: Props) => {
+  const router = useRouter();
+  const pathname = usePathname();
 
-const DigitalCardFilter = () => {
+  const setDefaultValue = () => {
+    const newVal = { ...DIGITALCARD_FILTER_DEFAULT_VALUE };
+    const query = new URLSearchParams(searchParams);
+    const search = query.get("search");
+    const searchType = query.get("searchType");
+    if (search && searchType) {
+      newVal.search = search;
+      // newVal.type = DIGITALCARD_SEARCH_TYPE_FILTER[searchType]
+    }
+
+    return newVal;
+  };
   const methods = useForm<DigitalcardFilterType>({
     mode: "onChange",
     resolver: zodResolver(digitalcardFilterSchema),
-    defaultValues: DIGITALCARD_FILTER_DEFAULT_VALUE,
+    defaultValues: setDefaultValue(),
     shouldFocusError: true,
   });
 
-  const { handleSubmit, control, setValue, clearErrors, reset } = methods;
+  const { handleSubmit, control, reset } = methods;
 
   const onSubmit: SubmitHandler<DigitalcardFilterType> = (data) => {
     console.log("---data::", data);
+    const searchParams = new URLSearchParams();
+    if (!!data.search) {
+      searchParams.set("searchType", String(data.type.id));
+      searchParams.set("search", data.search);
+    }
+
+    if (data.startDate) {
+      searchParams.set("startDate", String(+data.startDate));
+    }
+    if (data.endDate) {
+      searchParams.set("endDate", String(+data.endDate));
+    }
+
+    searchParams.set("page", String(1));
+
+    router.push(pathname + "?" + searchParams);
   };
 
   return (
@@ -51,8 +79,11 @@ const DigitalCardFilter = () => {
             render={({ field }) => (
               <SelectBox
                 options={DIGITALCARD_SEARCH_TYPE_FILTER}
-                selected={field.value}
-                labelKey="type"
+                selected={DIGITALCARD_SEARCH_TYPE_FILTER.find(
+                  (item) => item.id === field.value.id
+                )}
+                labelKey="name"
+                valueKey="id"
                 onChange={field.onChange}
                 width="300px"
               />

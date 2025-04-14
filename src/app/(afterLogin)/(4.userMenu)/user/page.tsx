@@ -1,11 +1,11 @@
 import UserPage from "@/app/_components/(user)/pages";
 import PageContainer from "@/app/_components/common/pageContainer";
 import PageTitle from "@/app/_components/common/pageTitle";
-import { ListPageSearchParams } from "@/types/params";
+import { PageSearchParams } from "@/types/params";
 import { RedirectType, redirect } from "next/navigation";
 
 interface Props {
-  searchParams?: ListPageSearchParams;
+  searchParams?: PageSearchParams;
 }
 
 const User = (params: Props) => {

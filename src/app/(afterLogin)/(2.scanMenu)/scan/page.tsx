@@ -1,11 +1,11 @@
 import ScanPage from "@/app/_components/(scan)/pages";
 import PageContainer from "@/app/_components/common/pageContainer";
 import PageTitle from "@/app/_components/common/pageTitle";
-import { ListPageSearchParams } from "@/types/params";
+import { PageSearchParams } from "@/types/params";
 import { RedirectType, redirect } from "next/navigation";
 
 interface Props {
-  searchParams?: ListPageSearchParams;
+  searchParams?: PageSearchParams;
 }
 const Scan = (params: Props) => {
   const page = params.searchParams?.page;

@@ -3,9 +3,14 @@
 
   .row {
     @include flex($justify: stretch, $gap: 10px);
+
+    &:not(:first-child) {
+      margin-top: 10px;
+    }
   }
 
   .handlerWrap {
+    margin-top: 30px;
     @include flex($gap: 10px);
   }
 }

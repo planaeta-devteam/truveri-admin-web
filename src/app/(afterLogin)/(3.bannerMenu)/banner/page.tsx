@@ -6,14 +6,16 @@ import S from "./styles.module.scss";
 
 const Banner = () => {
   return (
-    <PageContainer>
+    <>
       <PageTitle title="배너 관리">
         <Link href="/banner/create" className={S["create"]}>
           + 배너생성
         </Link>
       </PageTitle>
       <BannerPage />
-    </PageContainer>
+    </>
+    //     <PageContainer>
+    // </PageContainer>
   );
 };
 

@@ -9,7 +9,7 @@
   > .label {
     flex: 0;
     min-width: max-content;
-    @include B_2_B;
+    @include B_2_M;
     word-break: keep-all;
   }
 }

@@ -1,0 +1,28 @@
+.container {
+  padding: 30px;
+
+  .info {
+    @include flex(
+      $direction: column,
+      $justify: flex-start,
+      $align: flex-start,
+      $gap: 10px
+    );
+    > li {
+      @include flex($justify: flex-start, $gap: 10px);
+
+      > label {
+        display: inline-block;
+        min-width: 100px;
+      }
+
+      > .list {
+        @include flex($justify: flex-start, $gap: 20px);
+      }
+
+      a:hover {
+        color: $--primary-600;
+      }
+    }
+  }
+}
