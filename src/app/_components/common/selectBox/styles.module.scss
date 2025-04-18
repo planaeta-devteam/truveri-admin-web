@@ -11,7 +11,7 @@
 
     &.disabled {
       cursor: default;
-      color: $--neutral-900;
+      color: $--gray-900;
       background-color: $--bg-gray;
     }
 
@@ -34,7 +34,7 @@
       color: inherit;
 
       &::placeholder {
-        color: $--neutral-600;
+        color: $--gray-600;
       }
     }
 
@@ -77,7 +77,7 @@ $--option-height: 40px;
     padding: 10px 16px;
     @include flex($justify: space-between);
     @include in-2-R;
-    color: $--neutral-600;
+    color: $--gray-600;
 
     &.selected {
       color: $--base-white;
@@ -86,7 +86,7 @@ $--option-height: 40px;
     &.disabled {
       cursor: default;
       text-decoration: line-through;
-      color: $--neutral-600;
+      color: $--gray-600;
     }
 
     &:not(&.selected):hover {

@@ -23,7 +23,7 @@
       background-color: $--bg-gray;
       tr {
         margin: 0;
-        color: $--neutral-900;
+        color: $--gray-900;
         @include B_3_M;
         height: 50px;
         th {
@@ -45,7 +45,7 @@
       tr {
         margin: 0;
         border-bottom: 1px solid $--border;
-        color: $--neutral-900;
+        color: $--gray-900;
         @include B_3_M;
         &:hover {
           background-color: $--primary-100;

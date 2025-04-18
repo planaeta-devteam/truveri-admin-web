@@ -32,7 +32,7 @@ const BannerFilter = () => {
           </div>
         }
       />
-      <Button text="검색" submit />
+      <Button text="검색" width="120px" submit />
     </div>
   );
 };

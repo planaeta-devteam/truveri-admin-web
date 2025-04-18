@@ -1,5 +1,5 @@
 .page-container {
-  flex: 1;
   display: flex;
   flex-direction: column;
+  min-width: calc(1200px - $--menu-width);
 }

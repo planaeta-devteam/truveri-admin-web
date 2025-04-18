@@ -1,25 +1,23 @@
 .button {
+  width: 100%;
   @include flex($gap: 6px);
-  border-radius: 8px;
   cursor: pointer;
   transition: all 0.3s ease;
+  width: 100%;
 
   &.S {
-    width: 120px;
-    height: 40px;
-    @include btn-2-B;
+    height: 36px;
+    @include btn-3-M;
   }
 
   &.M {
-    width: 160px;
     height: 40px;
-    @include btn-2-B;
+    @include btn-3-M;
   }
 
   &.L {
-    width: 360px;
-    height: 52px;
-    @include btn-1-B;
+    height: 50px;
+    @include btn-2-B;
   }
 
   &.FILL {
@@ -27,7 +25,15 @@
     background-color: $--primary-600;
 
     &:hover {
-      background-color: $--primary-800;
+      background-color: $--primary-400;
+    }
+    &:active {
+      background-color: $--primary-700;
+    }
+
+    &:disabled {
+      opacity: 0.7;
+      background-color: $--primary-700;
     }
   }
 
@@ -41,5 +47,14 @@
       color: $--base-white;
       background-color: $--primary-600;
     }
+  }
+
+  // shape
+  &.ROUND {
+    border-radius: 8px;
+  }
+
+  &.PILL {
+    border-radius: 100px;
   }
 }

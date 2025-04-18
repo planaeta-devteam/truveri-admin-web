@@ -1,9 +1,10 @@
 export { default as LogoIcon } from "./logo.svg";
+export { default as LoginLogoIcon } from "./login_logo.svg";
+export { default as LoginGra1 } from "./login_gr1.svg";
+export { default as LoginGra2 } from "./login_gr2.svg";
 
 export { default as LogoutIcon } from "./logout.svg";
 export { default as SelectboxArrowIcon } from "./selectbox_arrow.icon.svg";
-export { default as PasswordIcon } from "./password.icon.svg";
-export { default as EmailIcon } from "./email.icon.svg";
 export { default as EyeIcon } from "./eye.icon.svg";
 export { default as EyeOffIcon } from "./eye_off.icon.svg";
 export { default as CheckBoxIcon } from "./checkbox.svg";

@@ -1,12 +1,13 @@
 .toastContainer {
   width: 300px !important;
+  margin-bottom: 80px;
   padding: 10px 12px !important;
   background-color: $--modal-50 !important;
   @include flex($justify: flex-start);
 
   .toastTitle {
     margin: 0 !important;
-    @include pop-2-R;
+    @include popup_2_R;
     color: $--base-white;
   }
 

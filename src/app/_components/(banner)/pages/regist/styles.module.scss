@@ -1,14 +1,25 @@
 .form {
   margin-top: 60px;
-  @include flex($direction: column, $align: stretch);
 
-  .row {
-    margin-bottom: 20px;
-    @include flex($justify: flex-start, $align: stretch, $gap: 80px);
+  &-wrap {
+    @include flex($direction: column, $align: stretch, $gap: 20px);
+
+    .row {
+      @include flex($justify: flex-start, $align: stretch, $gap: 120px);
+    }
+
+    .visibleInput,
+    .periodInput {
+      @include flex($gap: 10px);
+    }
+
+    .preview {
+      @include flex($direction: column);
+    }
   }
 
-  .visibleInput,
-  .periodInput {
+  .handler {
+    margin-top: 60px;
     @include flex($gap: 10px);
   }
 }

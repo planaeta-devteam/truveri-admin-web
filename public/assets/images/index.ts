@@ -1,1 +1,1 @@
-// export { default as Logo } from "./logo.svg";
+// export { default as LoginBg } from "./login_bg.jpeg";

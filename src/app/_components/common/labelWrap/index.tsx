@@ -2,17 +2,26 @@ import { PropsWithChildren } from "react";
 import S from "./styles.module.scss";
 
 interface Props extends PropsWithChildren {
-  label: string;
+  label?: string;
   full?: boolean;
   dir?: "row" | "column";
+  labelW?: string;
 }
-const LabelWrap = ({ label, dir = "row", full, children }: Props) => {
+const LabelWrap = ({
+  label = "",
+  full,
+  dir = "row",
+  labelW,
+  children,
+}: Props) => {
   return (
     <div
       className={`${S["wrapper"]} ${S[dir]}`}
       style={{ width: full ? "100%" : undefined }}
     >
-      <div className={S["label"]}>{label}</div>
+      <div className={S["label"]} style={{ minWidth: labelW || undefined }}>
+        {label}
+      </div>
       {children}
     </div>
   );

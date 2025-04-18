@@ -146,8 +146,13 @@ const DigitalCardFilter = ({ searchParams }: Props) => {
           </LabelWrap>
         </div>
         <div className={S.handlerWrap}>
-          <Button type="LINE" onClick={() => reset()} text="초기화" />
-          <Button type="FILL" submit text="검색" />
+          <Button
+            type="LINE"
+            width="120px"
+            onClick={() => reset()}
+            text="초기화"
+          />
+          <Button type="FILL" width="120px" submit text="검색" />
         </div>
       </form>
     </FormProvider>

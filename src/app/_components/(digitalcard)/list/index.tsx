@@ -25,7 +25,7 @@ const DigitalCardList = ({ page, searchParams }: Props) => {
         signout: false,
       },
       digitalcardName:
-        "디지털카드명 노출 영역입니다. 영역 초과시 말줄임 됩니다.",
+        "디지털카드명 노출 영역입니다. 영역 초과시 말줄임 됩니다.디지털카드명 노출 영역입니다. 영역 초과시 말줄임 됩니다.디지털카드명 노출 영역입니다. 영역 초과시 말줄임 됩니다.",
     },
     {
       id: 2,

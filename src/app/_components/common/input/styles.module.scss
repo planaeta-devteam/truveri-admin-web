@@ -7,11 +7,15 @@
     width: 100%;
     height: 40px;
     padding: 0px 16px;
-    color: $--neutral-900;
+    color: $--gray-900;
     border: 1px solid $--border;
     background-color: $--base-white;
     border-radius: 8px;
     @include in_2_R;
+
+    &:focus-within {
+      border-color: $--primary-600;
+    }
 
     > .icon {
       flex: none;
@@ -56,6 +60,7 @@
 }
 
 .fileWrap {
+  width: 100%;
   height: 40px;
   @include flex($align: stretch);
 
@@ -66,7 +71,7 @@
     padding: 0px 16px;
     border-radius: 8px 0 0 8px;
     border: 1px solid $--border;
-    color: $--neutral-900;
+    color: $--gray-900;
     @include in_2_R;
     background-color: $--base-white;
 

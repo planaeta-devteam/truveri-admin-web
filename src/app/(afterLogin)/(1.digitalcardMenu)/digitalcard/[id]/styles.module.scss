@@ -7,19 +7,19 @@
 
 .right {
   width: 100%;
-  border-left: 1px solid $--neutral-300;
+  border-left: 1px solid $--gray-300;
 
   .tabbar {
     @include flex($justify: flex-start, $align: flex-end, $gap: 3px);
     padding: 10px 10px 0;
-    border-bottom: 1px solid $--neutral-300;
+    border-bottom: 1px solid $--gray-300;
 
     .tab {
       display: inline-block;
       padding: 8px 20px;
       border-radius: 10px 10px 0 0;
-      background-color: $--neutral-100;
-      color: $--neutral-300;
+      background-color: $--gray-100;
+      color: $--gray-300;
       @include B_3_R;
 
       &.active {

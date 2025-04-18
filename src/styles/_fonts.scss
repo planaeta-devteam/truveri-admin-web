@@ -31,10 +31,10 @@ $--bold: 700;
 
 @mixin B_1_M {
   font-size: 18px;
-  line-height: 20px;
+  line-height: 100%;
   font-weight: $--medium;
-  letter-spacing: -0.2px;
 }
+
 @mixin B_2_B {
   font-size: 16px;
   line-height: 20px;
@@ -79,6 +79,7 @@ $--bold: 700;
   font-weight: $--bold;
   letter-spacing: -0.2px;
 }
+
 @mixin btn_3_M {
   font-size: 14px;
   line-height: 20px;
@@ -92,6 +93,7 @@ $--bold: 700;
   font-weight: $--regular;
   letter-spacing: -0.2px;
 }
+
 @mixin in_2_R {
   font-size: 13px;
   line-height: 20px;
@@ -99,15 +101,16 @@ $--bold: 700;
   letter-spacing: -0.2px;
 }
 
-@mixin pop_1_B {
+@mixin popup_1_B {
   font-size: 20px;
   line-height: 20px;
   font-weight: $--bold;
   letter-spacing: -0.2px;
 }
-@mixin pop_2_R {
+
+@mixin popup_2_R {
   font-size: 16px;
   line-height: 20px;
-  font-weight: $--regular;
+  font-weight: $--bold;
   letter-spacing: -0.2px;
 }

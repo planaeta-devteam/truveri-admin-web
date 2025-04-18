@@ -9,9 +9,9 @@ import S from "./styles.module.scss";
 import { deleteServerCookie } from "@/utils/serverCookie";
 import { Modal } from "../modal";
 interface Props {
-  email?: string;
+  id?: string;
 }
-const Menu = ({ email }: Props) => {
+const Menu = ({ id }: Props) => {
   const MENU = MENU_LIST;
 
   const pathname = usePathname();
@@ -87,13 +87,13 @@ const Menu = ({ email }: Props) => {
       </div>
       <div className={S["center"]}>
         <div className={S["user"]}>
-          <p className={S["email"]}>{email}</p>
+          <p className={S["email"]}>{id}</p>
           <button
             className={S["logout"]}
             onClick={() =>
               Modal.confirm({
-                title: "로그아웃",
-                content: "로그아웃하시겠습니까?",
+                title: "로그아웃 할까요?",
+                confirmBtn: "로그아웃",
                 onConfirm: () => {
                   handleLogout();
                 },

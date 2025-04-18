@@ -1,13 +1,13 @@
 // Neutal
-$--neutral-900: #1c1c1e;
-$--neutral-800: #2c2c2e;
-$--neutral-700: #3a3a3c;
-$--neutral-600: #505052;
-$--neutral-500: #6c6c6e;
-$--neutral-400: #8e8e93;
-$--neutral-300: #aeaeb2;
-$--neutral-200: #c7c7cc;
-$--neutral-100: #e5e5ea;
+$--gray-900: #1c1c1e;
+$--gray-800: #2c2c2e;
+$--gray-700: #3a3a3c;
+$--gray-600: #505052;
+$--gray-500: #6c6c6e;
+$--gray-400: #8e8e93;
+$--gray-300: #aeaeb2;
+$--gray-200: #c7c7cc;
+$--gray-100: #e5e5ea;
 
 // Primary
 $--primary-900: #12374f;
@@ -56,7 +56,7 @@ $--success-50: #e8f5e9;
 // Tertiary (값이 이미지에 없음)
 $--tertiary-900: #000000; // placeholder (이미지 상 색상 미표시)
 
-$--status-error: $--error-700;
+$--status-error: $--error-500;
 $--bg-gray: #f6f7f8;
 $--border: #e6e8eb;
 

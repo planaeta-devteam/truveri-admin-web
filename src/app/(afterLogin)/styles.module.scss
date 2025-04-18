@@ -4,8 +4,7 @@
 
     > main {
       position: relative;
-      width: 100%;
-      min-width: calc(1200px - $--menu-width);
+      width: calc(100dvw - $--menu-width);
       height: 100dvh;
       padding: 30px 45px;
       background-color: $--bg-gray;

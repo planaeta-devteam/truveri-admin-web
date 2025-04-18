@@ -8,7 +8,7 @@ type AuthCookie = {
 };
 
 const instance = axios.create({
-  baseURL: `${process.env.NEXT_PUBLIC_KIFFO_KIOSK_ADMIN_SERVER_URL}`,
+  baseURL: `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}`,
   withCredentials: true,
 });
 

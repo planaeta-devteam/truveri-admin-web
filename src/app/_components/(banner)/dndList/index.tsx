@@ -16,6 +16,7 @@ import DndTable from "../../common/dndTable";
 import { TableColumnsType } from "@/types/table";
 import Image from "next/image";
 import Link from "next/link";
+import { Modal } from "../../common/modal";
 
 const bannerList = [
   {
@@ -143,7 +144,19 @@ const DndList = () => {
       render: (_row, index) => (
         <>
           <Link href={`/banner/modify/${_row.id}`}>수정</Link>|
-          <button onClick={() => alert(`${_row.id} 삭제하시겠습니까?`)}>
+          <button
+            onClick={() =>
+              Modal.confirm({
+                title: "배너를 삭제합니다.",
+                confirmBtn: "삭제",
+                onConfirm: () => {
+                  // 1. 배너 삭제
+                  // 2. 리스트 mutation
+                  console.log("삭제 완료");
+                },
+              })
+            }
+          >
             삭제
           </button>
         </>

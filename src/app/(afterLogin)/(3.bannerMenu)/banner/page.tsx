@@ -14,8 +14,6 @@ const Banner = () => {
       </PageTitle>
       <BannerPage />
     </>
-    //     <PageContainer>
-    // </PageContainer>
   );
 };
 

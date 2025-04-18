@@ -1,6 +1,6 @@
 import React, { useState, forwardRef } from "react";
 import S from "./styles.module.scss";
-import { PasswordIcon, EyeIcon, EyeOffIcon, EmailIcon } from "@icons/index";
+import { EyeIcon, EyeOffIcon } from "@icons/index";
 
 interface Props {
   option: string;
@@ -23,19 +23,18 @@ const LoginInput = forwardRef<HTMLInputElement, Props>(
 
     return (
       <div className={S["input-container"]}>
+        <label>{option === "id" ? "관리자 ID" : "Password"}</label>
         <div className={`${S["input-wrapper"]} ${error ? S.error : ""}`}>
-          <div className={S["icon-wrapper"]}>
-            {option === "password" ? <PasswordIcon /> : <EmailIcon />}
-          </div>
           <input
             ref={ref}
-            className={`${S.input} ${error ? S["input-error"] : ""}`}
+            className={`${S["input"]} ${error ? S["input-error"] : ""}`}
             type={getInputType()}
             placeholder={placeholder}
             onChange={onChange}
             autoComplete="new-password"
             {...rest}
           />
+
           {option === "password" && (
             <button
               type="button"
@@ -47,7 +46,7 @@ const LoginInput = forwardRef<HTMLInputElement, Props>(
             </button>
           )}
         </div>
-        {error && <p className={S.errorMessage}>{errorMessage}</p>}
+        {error && <p className={S["errorMessage"]}>{errorMessage}</p>}
       </div>
     );
   }
