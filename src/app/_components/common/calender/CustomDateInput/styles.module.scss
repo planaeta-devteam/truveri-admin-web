@@ -4,6 +4,10 @@
     @include inputBox;
     height: 40px;
 
+    &.readOnly {
+      cursor: default;
+    }
+
     &.date-open {
       border-color: $--primary-600;
     }
@@ -15,7 +19,7 @@
       flex-grow: 0;
       flex-shrink: 1;
       @include in-2-R;
-      cursor: pointer;
+      cursor: inherit;
 
       &.time {
         min-width: 100px;

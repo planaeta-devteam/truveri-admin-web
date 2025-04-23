@@ -26,9 +26,9 @@ export const TextInput = forwardRef<HTMLInputElement, BaseInputProps>(
     <div className={S["textWrap"]}>
       {label && <label>{label}</label>}
       <div
-        className={`${S["input"]} ${disabled ? S["disabled"] : ""} ${
-          error ? S["error"] : ""
-        }`}
+        className={`${S["input"]} ${rest.readOnly ? S["readOnly"] : ""} ${
+          disabled ? S["disabled"] : ""
+        } ${error ? S["error"] : ""}`}
       >
         <input
           ref={ref}
@@ -66,14 +66,21 @@ export const TextAreaInput = ({
 
 export const RadioBtn = forwardRef<HTMLInputElement, RadioInputProps>(
   ({ id, label, selected, value, name, onChange, ...rest }, ref) => (
-    <div className={S["radioWrap"]}>
+    <div
+      className={`${S["radioWrap"]} ${rest.readOnly ? S["readOnly"] : ""} ${
+        rest.disabled ? S["disabled"] : ""
+      }`}
+    >
       <input
         type="radio"
         ref={ref}
         id={id}
         value={value}
         checked={selected === value}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={(e) => {
+          if (rest.readOnly) return;
+          onChange(e.target.value);
+        }}
         {...rest}
       />
       <label htmlFor={id} className={S["label"]}>
@@ -86,7 +93,7 @@ export const RadioBtn = forwardRef<HTMLInputElement, RadioInputProps>(
 export const CalenderInput = forwardRef<
   HTMLInputElement,
   CalendarInputProps<Date | null>
->(({ value, onChange, error, startDate, endDate, disabled }, ref) => (
+>(({ value, onChange, error, startDate, endDate, disabled, readOnly }, ref) => (
   <Calendar
     date={value}
     minDate={startDate}
@@ -94,12 +101,13 @@ export const CalenderInput = forwardRef<
     setDate={(v) => onChange(v)}
     error={!!error}
     disabled={disabled}
+    readOnly={readOnly}
   />
 ));
 
 export const FileInput = forwardRef<
   HTMLInputElement,
-  BaseInputProps<File | null>
+  BaseInputProps<File | string | null>
 >(({ onChange, onBlur, error, label, value, id, ...rest }, ref) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -114,16 +122,21 @@ export const FileInput = forwardRef<
     }
   };
 
+  const isFile = value instanceof File;
   return (
-    <label htmlFor={id} className={S["fileWrap"]}>
+    <label
+      htmlFor={id}
+      className={`${S["fileWrap"]} ${rest.disabled ? S["disabled"] : ""}`}
+      style={{ cursor: rest.readOnly || rest.disabled ? "default" : "pointer" }}
+    >
       <div
-        className={`${S["input"]} ${error ? S["error"] : ""}`}
+        className={`${S["input"]}  ${error ? S["error"] : ""}`}
         onClick={handleClickText}
       >
         <input
           type="text"
           className={S["defaultInput"]}
-          value={value?.name || ""}
+          value={(isFile ? value?.name : value) || ""}
           readOnly
           placeholder="파일을 선택해 주세요."
         />
@@ -134,7 +147,10 @@ export const FileInput = forwardRef<
         ref={fileInputRef}
         onChange={handleChange}
         onBlur={onBlur}
-        style={{ display: "none" }}
+        style={{
+          display: "none",
+        }}
+        disabled={rest.readOnly}
         {...rest}
       />
       <div className={S["btn"]}>파일업로드</div>

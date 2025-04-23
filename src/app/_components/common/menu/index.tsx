@@ -8,6 +8,7 @@ import { useEffect, useState, useRef } from "react";
 import S from "./styles.module.scss";
 import { deleteServerCookie } from "@/utils/serverCookie";
 import { Modal } from "../modal";
+import { tokenCheck } from "@/service/user";
 interface Props {
   id?: string;
 }
@@ -55,6 +56,7 @@ const Menu = ({ id }: Props) => {
 
   const handleLogout = async () => {
     try {
+      await deleteServerCookie("accessToken");
       await deleteServerCookie("auth");
       router.replace("/");
     } catch (error) {
@@ -102,6 +104,7 @@ const Menu = ({ id }: Props) => {
           >
             로그아웃 <LogoutIcon />
           </button>
+          <button onClick={() => tokenCheck()}>토큰테스트</button>
         </div>
         <nav className={S["nav"]}>
           <ul className={S["nav-list"]}>

@@ -1,0 +1,103 @@
+import {
+  IMAGE_EXTENSION_REGEX,
+  IMAGE_MIME_TYPE_REGEX,
+  VIDEO_EXTENSION_REGEX,
+  VIDEO_MIME_TYPE_REGEX,
+} from "@/constants/form";
+import { uploadBannerFile } from "@/service/banner";
+
+const dataURLToFile = (dataUrl: string, filename: string): File => {
+  const arr = dataUrl.split(",");
+  const mimeMatch = arr[0].match(/:(.*?);/);
+  const mime = mimeMatch ? mimeMatch[1] : "image/png";
+  const bstr = atob(arr[1]);
+  let n = bstr.length;
+  const u8arr = new Uint8Array(n);
+
+  while (n--) {
+    u8arr[n] = bstr.charCodeAt(n);
+  }
+
+  return new File([u8arr], filename, { type: mime });
+};
+
+interface VideoThumbnailResult {
+  file: File;
+  width: number;
+  height: number;
+}
+export const getVideoThumbnail = (
+  file: File,
+  captureTime = 0.5
+): Promise<VideoThumbnailResult> => {
+  return new Promise((resolve, reject) => {
+    const video = document.createElement("video");
+    video.src = URL.createObjectURL(file);
+    video.crossOrigin = "anonymous";
+    video.muted = true;
+    video.playsInline = true;
+
+    video.onloadedmetadata = () => {
+      video.currentTime = captureTime;
+    };
+
+    video.onseeked = () => {
+      try {
+        const width = video.videoWidth;
+        const height = video.videoHeight;
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return reject("Canvas context not found");
+
+        ctx.drawImage(video, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL("image/png");
+        const fileResult = dataURLToFile(dataUrl, "thumbnail.png");
+
+        resolve({ file: fileResult, width, height });
+      } catch (err) {
+        reject(err);
+      }
+    };
+
+    video.onerror = (err) => reject(err);
+  });
+};
+
+export const uploadImage = async (file: File) => {
+  const formData = new FormData();
+  formData.append("file", file);
+  const { url: fileUrl } = await uploadBannerFile(formData);
+  return fileUrl;
+};
+
+export const uploadVideoWithThumbnail = async (
+  file: File
+): Promise<[string, string]> => {
+  const { file: thumbnail } = await getVideoThumbnail(file);
+
+  const videoFormData = new FormData();
+  const thumbnailFormData = new FormData();
+  videoFormData.append("file", file);
+  thumbnailFormData.append("file", thumbnail);
+
+  const [{ url: videoUrl }, { url: thumbnailUrl }] = await Promise.all([
+    uploadBannerFile(videoFormData),
+    uploadBannerFile(thumbnailFormData),
+  ]);
+  return [videoUrl, thumbnailUrl];
+};
+
+export const isAcceptedImage = (value: File | string): boolean => {
+  return value instanceof File
+    ? IMAGE_MIME_TYPE_REGEX.test(value.type)
+    : IMAGE_EXTENSION_REGEX.test(value.split("?")[0]);
+};
+
+export const isAcceptedVideo = (value: File | string): boolean => {
+  return value instanceof File
+    ? VIDEO_MIME_TYPE_REGEX.test(value.type)
+    : VIDEO_EXTENSION_REGEX.test(value.split("?")[0]);
+};

@@ -25,6 +25,7 @@ const RegistCancelBtn = ({ control }: { control: Control<BannerFormType> }) => {
   return (
     <Button
       type="LINE"
+      width="120px"
       onClick={(e) => {
         e.preventDefault();
         handleCancel();

@@ -1,31 +1,15 @@
 "use client";
 
-import {
-  QueryClient,
-  QueryClientProvider,
-  isServer,
-} from "@tanstack/react-query";
+import getQueryClient from "@/utils/queryClient";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-import { type PropsWithChildren } from "react";
-import getQueryClient from "../../utils/queryClient";
-
-let browserQueryClient: QueryClient | undefined = undefined;
-
-function providerQueryClient() {
-  if (isServer) {
-    return getQueryClient();
-  } else {
-    if (!browserQueryClient) browserQueryClient = getQueryClient();
-
-    return browserQueryClient;
-  }
-}
+import { useState, type PropsWithChildren } from "react";
 
 export default function ReactQueryProvider({ children }: PropsWithChildren) {
-  const queryClient = providerQueryClient();
+  const [client] = useState(() => getQueryClient());
 
   return (
-    <QueryClientProvider client={queryClient}>
+    <QueryClientProvider client={client}>
       {children}
       <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>

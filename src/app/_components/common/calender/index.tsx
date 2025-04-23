@@ -17,6 +17,7 @@ interface Props {
   timeFormat?: string;
   timeIntervals?: number;
   disabled?: boolean;
+  readOnly?: boolean;
   error?: boolean;
   placeholder?: string;
 }
@@ -34,6 +35,7 @@ const Calendar = forwardRef<HTMLInputElement, Props>(
       timeFormat,
       timeIntervals = 30,
       disabled = false,
+      readOnly = false,
       error = false,
       placeholder,
     },
@@ -77,6 +79,7 @@ const Calendar = forwardRef<HTMLInputElement, Props>(
               hasTime={!!timeFormat}
               error={error}
               isOpen={open}
+              readOnly={readOnly}
               ref={ref}
             />
           }
@@ -88,6 +91,7 @@ const Calendar = forwardRef<HTMLInputElement, Props>(
           onCalendarClose={handleSetOpen}
           onCalendarOpen={handleSetOpen}
           renderCustomHeader={(props) => <CustomDatePickerHeader {...props} />}
+          readOnly={readOnly}
         />
       </div>
     );

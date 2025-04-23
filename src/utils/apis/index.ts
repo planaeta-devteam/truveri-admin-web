@@ -1,5 +1,47 @@
-const apiUrl = {
-  login: "/v1/auth/login",
+export type ApiConfig = {
+  endpoint: string;
+  queryKey?: string;
 };
 
-export default apiUrl;
+const QUERY_KEYS = {
+  BANNER_LIST: "bannerList",
+  BANNER_DETAIL: "bannerDetail",
+};
+
+const BANNER_APIS = {
+  BANNER_LIST: {
+    endpoint: "/v1/user/admin/banner-list",
+    queryKey: QUERY_KEYS.BANNER_LIST,
+  },
+  BANNER_DELETE: {
+    endpoint: "/v1/user/admin/delete-banner",
+  },
+  BANNER_REORDER: {
+    endpoint: "/v1/user/admin/reorder",
+  },
+  BANNER_CREATE: {
+    endpoint: "/v1/user/admin/create-banner",
+  },
+  BANNER_DETAIL: {
+    endpoint: "/v1/user/admin/get-banner-detail/",
+    queryKey: QUERY_KEYS.BANNER_DETAIL,
+  },
+  BANNER_UPDATE: {
+    endpoint: "/v1/user/admin/update-banner/",
+  },
+  BANNER_FILE_UPLOAD: {
+    endpoint: "/v1/user/upload/banner-media",
+  },
+} as const;
+
+const APIS: Record<string, ApiConfig> = {
+  LOGIN: {
+    endpoint: "/v1/user/admin/login",
+  },
+  TOKEN_CHECK: {
+    endpoint: "/v1/user/access-token",
+  },
+  ...BANNER_APIS,
+} as const;
+
+export default APIS;

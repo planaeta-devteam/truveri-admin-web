@@ -13,7 +13,7 @@
     border-radius: 8px;
     @include in_2_R;
 
-    &:focus-within {
+    &:not(.readOnly):focus-within {
       border-color: $--primary-600;
     }
 
@@ -34,6 +34,15 @@
 .radioWrap {
   width: 100%;
   @include flex($gap: 5px);
+  cursor: pointer;
+
+  &.readOnly {
+    cursor: default;
+  }
+
+  &.disabled {
+    opacity: 0.5;
+  }
 
   > input[type="radio"] {
     -webkit-appearance: none;
@@ -44,7 +53,7 @@
     border: 1px solid #ccc;
     border-radius: 50%;
     outline: none;
-    cursor: pointer;
+    cursor: inherit;
 
     &:checked {
       background-color: $--primary-600;
@@ -56,6 +65,7 @@
   > .label {
     @include B_3_R;
     word-break: keep-all;
+    cursor: inherit;
   }
 }
 
@@ -63,6 +73,10 @@
   width: 100%;
   height: 40px;
   @include flex($align: stretch);
+
+  &.disabled {
+    opacity: 0.5;
+  }
 
   .input {
     width: 100%;
@@ -96,4 +110,5 @@
   all: unset;
   width: 100%;
   height: 100%;
+  @include ellipsis;
 }

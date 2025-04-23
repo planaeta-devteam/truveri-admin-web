@@ -7,28 +7,36 @@ export interface CustomDateInputProps {
   onClick?: () => void;
   value?: string;
   error?: boolean;
+  readOnly?: boolean;
   isOpen?: boolean;
   size?: "S" | "M" | "L";
   placeholder?: string;
   hasTime?: boolean;
 }
 const CustomDateInput = forwardRef<HTMLInputElement, CustomDateInputProps>(
-  ({ onClick, value, error, isOpen, size, placeholder, hasTime }, ref) =>
+  (
+    { onClick, value, error, readOnly, isOpen, size, placeholder, hasTime },
+    ref
+  ) =>
     // ref: any
     {
       return (
         <div
-          className={`${S["date-target"]} ${size && S[size]} ${
-            error && S["date-error"]
-          } ${isOpen ? S["date-open"] : ""}`}
+          className={`${S["date-target"]} ${readOnly ? S["readOnly"] : ""} ${
+            size && S[size]
+          } ${error && S["date-error"]} ${isOpen ? S["date-open"] : ""}`}
           onClick={onClick}
           // ref={ref}
         >
           <input
             className={hasTime ? S["time"] : ""}
             type="text"
-            value={value}
-            readOnly
+            {...(readOnly
+              ? { defaultValue: value, readOnly: true }
+              : {
+                  value,
+                  onChange: () => {},
+                })}
             placeholder={placeholder}
           />
           <CalendarIcon className={S["date-icon"]} />

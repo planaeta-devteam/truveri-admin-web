@@ -65,9 +65,11 @@ const LoginPage = ({ hasAuth }: { hasAuth: boolean }) => {
     try {
       const auth = await userLogin(data);
 
+      await setServerCookie("accessToken", auth.accessToken);
       await setServerCookie(
         "auth",
-        JSON.stringify({ id: data.loginId, ...auth })
+        JSON.stringify({ id: data.loginId, refreshToken: auth.refreshToken }),
+        60 * 59 * 24 * 31
       );
 
       Toast({
@@ -80,8 +82,6 @@ const LoginPage = ({ hasAuth }: { hasAuth: boolean }) => {
     } catch (err) {
       if (isAxiosError(err)) {
         const msg = err.response?.data.message;
-
-        console.log("---msg ::", err);
 
         if (msg.includes("ID")) {
           setError("loginId", {

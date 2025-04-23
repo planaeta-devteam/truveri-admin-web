@@ -6,6 +6,7 @@ export const LinkInput = ({
   field,
   error,
   customClass,
+  readOnly,
 }: HasWatchInputProps) => {
   const { control } = useFormContext();
   const hasLink = useWatch({ control, name: "hasLink" });
@@ -16,6 +17,7 @@ export const LinkInput = ({
       placeholder="링크를 입력해 주세요."
       customClass={customClass}
       disabled={!hasLink}
+      readOnly={readOnly}
       {...field}
     />
   );

@@ -1,29 +1,44 @@
 import React, { PropsWithChildren, useMemo } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 import S from "./styles.module.scss";
+import { isAcceptedImage, isAcceptedVideo } from "@/utils/handler";
 
 interface PreviewProps extends PropsWithChildren {
-  handleDelete: () => void;
+  handleDelete?: () => void;
 }
 const PreviewWrap = ({ handleDelete, children }: PreviewProps) => {
   return (
     <div className={S["preview"]}>
-      <div className={S["delete"]} onClick={handleDelete}>
-        X
-      </div>
+      {handleDelete && (
+        <div className={S["delete"]} onClick={handleDelete}>
+          X
+        </div>
+      )}
       {children}
     </div>
   );
 };
 
-const commonStyle = { width: "100%", maxWidth: "380px", height: "auto" };
+const commonStyle = {
+  width: "100%",
+  height: "auto",
+  maxHeight: "360px",
+};
 
-export const FilePreview = () => {
+interface Props {
+  readOnly: boolean;
+}
+export const FilePreview = ({ readOnly }: Props) => {
   const { control, setValue } = useFormContext();
-  const file = useWatch({ control, name: "file" });
+  const file: File | string | null = useWatch({ control, name: "file" });
+  const isFile = file instanceof File;
 
   const fileURL = useMemo(() => {
-    return file ? URL.createObjectURL(file) : null;
+    if (file) {
+      return isFile ? URL.createObjectURL(file) : file;
+    } else {
+      return null;
+    }
   }, [file]);
 
   if (!file || !fileURL) return null;
@@ -32,17 +47,17 @@ export const FilePreview = () => {
     setValue("file", null);
   };
 
-  if (file.type.startsWith("image/")) {
+  if (isAcceptedImage(file)) {
     return (
-      <PreviewWrap handleDelete={handleDelete}>
+      <PreviewWrap handleDelete={readOnly ? undefined : handleDelete}>
         <img src={fileURL} alt="이미지 미리보기" style={commonStyle} />
       </PreviewWrap>
     );
   }
 
-  if (file.type.startsWith("video/")) {
+  if (isAcceptedVideo(file)) {
     return (
-      <PreviewWrap handleDelete={handleDelete}>
+      <PreviewWrap handleDelete={readOnly ? undefined : handleDelete}>
         <video src={fileURL} controls style={commonStyle} />
       </PreviewWrap>
     );

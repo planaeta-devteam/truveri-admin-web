@@ -15,75 +15,49 @@ import { useState } from "react";
 import DndTable from "../../common/dndTable";
 import { TableColumnsType } from "@/types/table";
 import Image from "next/image";
-import Link from "next/link";
 import { Modal } from "../../common/modal";
-
-const bannerList = [
-  {
-    id: 10,
-    thumbnail:
-      "https://kiosk-dev-s3.s3.ap-northeast-2.amazonaws.com/nominated-back-photo/18/2025_03_27_NominatedBack_00_40_44_044",
-    bannerTitle:
-      "배너명 1 길게 길게길게 길게 기이이이일게에에에에에에 길게 길게길게 길게 기이이이일게에에에에에에",
-    link: "www.naver.com",
-  },
-  {
-    id: 12,
-    thumbnail:
-      "https://kiosk-dev-s3.s3.ap-northeast-2.amazonaws.com/nominated-back-photo/18/2025_03_27_NominatedBack_00_40_44_044",
-    bannerTitle:
-      "배너명 2 길게 길게길게 길게 기이이이일게에에에에에에 길게 길게길게 길게 기이이이일게에에에에에에",
-    link: "",
-  },
-  {
-    id: 13,
-    thumbnail:
-      "https://kiosk-dev-s3.s3.ap-northeast-2.amazonaws.com/nominated-back-photo/18/2025_03_27_NominatedBack_00_40_44_044",
-    bannerTitle:
-      "배너명 3 길게 길게길게 길게 기이이이일게에에에에에에 길게 길게길게 길게 기이이이일게에에에에에에",
-    link: "",
-  },
-  {
-    id: 14,
-    thumbnail:
-      "https://kiosk-dev-s3.s3.ap-northeast-2.amazonaws.com/nominated-back-photo/18/2025_03_27_NominatedBack_00_40_44_044",
-    bannerTitle:
-      "배너명 4 길게 길게길게 길게 기이이이일게에에에에에에 길게 길게길게 길게 기이이이일게에에에에에에",
-    link: "",
-  },
-  {
-    id: 15,
-    thumbnail:
-      "https://kiosk-dev-s3.s3.ap-northeast-2.amazonaws.com/nominated-back-photo/18/2025_03_27_NominatedBack_00_40_44_044",
-    bannerTitle:
-      "배너명 5 길게 길게길게 길게 기이이이일게에에에에에에 길게 길게길게 길게 기이이이일게에에에에에에",
-    link: "",
-  },
-];
+import { useRouter } from "next/navigation";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import APIS from "@/utils/apis";
+import {
+  SettingBannerListType,
+  deleteBanner,
+  getBannerList,
+} from "@/service/banner";
+import Button from "../../common/button";
 
 const DndList = () => {
-  const [items, setItems] = useState(bannerList);
-  const sensors = useSensors(
-    useSensor(PointerSensor),
-    useSensor(KeyboardSensor, {
-      coordinateGetter: sortableKeyboardCoordinates,
-    })
-  );
+  const router = useRouter();
+  const queryClient = useQueryClient();
+
+  const { data: bannerList } = useQuery({
+    queryKey: [APIS.BANNER_LIST.queryKey],
+    queryFn: () => getBannerList(),
+  });
+
+  const { mutate: deleteMutate } = useMutation({
+    mutationFn: (id: number) => deleteBanner(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["bannerList"],
+      });
+      console.log("배너삭제 성공 ::");
+    },
+  });
 
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event;
 
     if (active.id !== over?.id) {
-      setItems((items) => {
-        const oldIndex = items.findIndex((item) => item.id === active.id);
-        const newIndex = items.findIndex((item) => item.id === over?.id);
-
-        return arrayMove(items, oldIndex, newIndex);
-      });
+      // setItems((items) => {
+      //   const oldIndex = items.findIndex((item) => item.id === active.id);
+      //   const newIndex = items.findIndex((item) => item.id === over?.id);
+      //   return arrayMove(items, oldIndex, newIndex);
+      // });
     }
   }
 
-  const columns: TableColumnsType<(typeof items)[0]>[] = [
+  const columns: TableColumnsType<SettingBannerListType>[] = [
     {
       header: "노출",
       key: "id",
@@ -94,24 +68,30 @@ const DndList = () => {
       header: "썸네일",
       key: "thumbnail",
       width: "120px",
-      render: (_row, index) => (
-        <div
-          style={{
-            position: "relative",
-            width: "80px",
-            aspectRatio: "3/4",
-            height: "auto",
-            margin: "auto",
-          }}
-        >
-          <Image
-            src={_row.thumbnail}
-            alt={_row.bannerTitle}
-            fill
-            style={{ objectFit: "cover" }}
-          />
-        </div>
-      ),
+      render: (_row, index) => {
+        const thumbnail = _row.thumbnail;
+        return thumbnail ? (
+          <div
+            style={{
+              position: "relative",
+              width: "80px",
+              aspectRatio: "3/4",
+              height: "auto",
+              margin: "auto",
+            }}
+          >
+            <Image
+              src={thumbnail}
+              alt={_row.bannerTitle}
+              fill
+              style={{ objectFit: "cover" }}
+              sizes={"80px"}
+            />
+          </div>
+        ) : (
+          "-"
+        );
+      },
     },
     {
       header: "배너명",
@@ -128,11 +108,16 @@ const DndList = () => {
         const href = _row.link;
         const finalLink = urlRegex.test(href) ? href : `https://${href}`;
         return !!_row.link ? (
-          <button onClick={() => window.open(href, "_blank")}>{href}</button>
+          <button
+            style={{ cursor: "pointer" }}
+            onClick={(e) => {
+              e.stopPropagation();
+              window.open(finalLink, "_blank");
+            }}
+          >
+            {finalLink}
+          </button>
         ) : (
-          // <Link href={finalLink} target="_blank">
-          //   {finalLink}
-          // </Link>
           "-"
         );
       },
@@ -140,32 +125,49 @@ const DndList = () => {
     {
       header: "관리",
       key: "id",
-      width: "140px",
+      width: "130px",
       render: (_row, index) => (
-        <>
-          <Link href={`/banner/modify/${_row.id}`}>수정</Link>|
-          <button
-            onClick={() =>
+        <div style={{ display: "flex", justifyContent: "center", gap: "5px" }}>
+          <Button
+            type="LINE"
+            size="S"
+            width="60px"
+            text="수정"
+            onClick={(e) => {
+              e.stopPropagation();
+              router.push(`/banner/modify/${_row.id}`);
+            }}
+          />
+          <Button
+            type="LINE"
+            size="S"
+            width="60px"
+            text="삭제"
+            onClick={(e) => {
+              e.stopPropagation();
               Modal.confirm({
                 title: "배너를 삭제합니다.",
                 confirmBtn: "삭제",
                 onConfirm: () => {
-                  // 1. 배너 삭제
-                  // 2. 리스트 mutation
-                  console.log("삭제 완료");
+                  deleteMutate(_row.id);
                 },
-              })
-            }
-          >
-            삭제
-          </button>
-        </>
+              });
+            }}
+          />
+        </div>
       ),
     },
   ];
 
   return (
-    <DndTable columns={columns} data={items} handleDragEnd={handleDragEnd} />
+    <div style={{ marginTop: "60px" }}>
+      <DndTable
+        columns={columns}
+        data={bannerList || []}
+        handleDragEnd={handleDragEnd}
+        onRowClick={(item) => router.push(`/banner/detail/${item.id}`)}
+      />
+    </div>
   );
 };
 

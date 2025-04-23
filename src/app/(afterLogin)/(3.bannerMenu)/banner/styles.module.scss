@@ -1,5 +1,7 @@
 .create {
-  padding: 10px 23px;
+  width: 100px;
+  height: 36px;
+  @include flex($gap: 6px);
   border: 1px solid $--primary-600;
   border-radius: 8px;
   @include btn_3_M;
