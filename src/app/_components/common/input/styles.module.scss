@@ -88,6 +88,7 @@
     color: $--gray-900;
     @include in_2_R;
     background-color: $--base-white;
+    cursor: inherit;
 
     &.error {
       border-color: $--status-error;

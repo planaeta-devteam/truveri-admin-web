@@ -129,18 +129,14 @@ export const FileInput = forwardRef<
       className={`${S["fileWrap"]} ${rest.disabled ? S["disabled"] : ""}`}
       style={{ cursor: rest.readOnly || rest.disabled ? "default" : "pointer" }}
     >
-      <div
+      <input
+        type="text"
         className={`${S["input"]}  ${error ? S["error"] : ""}`}
+        value={(isFile ? value?.name : value) || ""}
+        readOnly
+        placeholder="파일을 선택해 주세요."
         onClick={handleClickText}
-      >
-        <input
-          type="text"
-          className={S["defaultInput"]}
-          value={(isFile ? value?.name : value) || ""}
-          readOnly
-          placeholder="파일을 선택해 주세요."
-        />
-      </div>
+      />
       <input
         type="file"
         id={id}

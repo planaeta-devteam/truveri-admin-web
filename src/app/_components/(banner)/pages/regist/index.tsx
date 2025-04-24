@@ -1,29 +1,32 @@
 "use client";
 
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 import S from "./styles.module.scss";
-import { FileInput, RadioBtn, TextInput } from "@/app/_components/common/input";
 import {
   Controller,
   FormProvider,
   SubmitHandler,
   useForm,
 } from "react-hook-form";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   BANNER_FORM_DEFAULT_VALUE,
   BANNER_LINK,
   BANNER_PERIOD,
   BANNER_VISIBLE,
 } from "@/constants/form";
-import { LinkInput } from "../../linkInput";
-import DateInput from "../../dateInput";
 import { BannerFormType } from "@/types/form";
-import { FilePreview } from "../../filePreview";
-import LabelWrap from "@/app/_components/common/labelWrap";
-import RegistCancelBtn from "../../registCancelBtn";
-import Button from "@/app/_components/common/button";
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { Modal } from "@/app/_components/common/modal";
+import {
+  LabelWrap,
+  Button,
+  Modal,
+  Toast,
+  FileInput,
+  RadioBtn,
+  TextInput,
+} from "@components/common";
+import APIS from "@/utils/apis";
 import {
   BannerType,
   createBanner,
@@ -31,15 +34,19 @@ import {
   getBannerDetail,
   updateBanner,
 } from "@/service/banner";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import APIS from "@/utils/apis";
 import {
   isAcceptedImage,
   isAcceptedVideo,
   uploadImage,
   uploadVideoWithThumbnail,
 } from "@/utils/handler";
-import Toast from "@/app/_components/common/toast";
+import useLoadingStore from "@/store/useLoadingStore";
+import {
+  LinkInput,
+  DateInput,
+  FilePreview,
+  RegistCancelBtn,
+} from "@components/(banner)";
 
 const labelWidth = "80px";
 
@@ -93,6 +100,7 @@ interface Props {
 const BannerRegist = ({ bannerId, type }: Props) => {
   const queryClient = useQueryClient();
   const router = useRouter();
+  const setIsLoading = useLoadingStore((state) => state.setIsLoading);
 
   const isDetail = type === "DETAIL";
 
@@ -116,6 +124,9 @@ const BannerRegist = ({ bannerId, type }: Props) => {
       });
       router.push(`/banner/detail/${data.id}`);
     },
+    onSettled: () => {
+      setIsLoading(false);
+    },
   });
 
   const modifyMutate = bannerId
@@ -132,6 +143,9 @@ const BannerRegist = ({ bannerId, type }: Props) => {
             title: "수정되었습니다.",
           });
           router.push(`/banner/detail/${bannerId}`);
+        },
+        onSettled: () => {
+          setIsLoading(false);
         },
       })
     : undefined;
@@ -152,15 +166,8 @@ const BannerRegist = ({ bannerId, type }: Props) => {
     shouldFocusError: true,
   });
 
-  const {
-    handleSubmit,
-    control,
-    setValue,
-    clearErrors,
-    reset,
-    getValues,
-    formState: { errors },
-  } = methods;
+  const { handleSubmit, control, setValue, clearErrors, reset, getValues } =
+    methods;
 
   useEffect(() => {
     if (!detailData) return;
@@ -187,22 +194,18 @@ const BannerRegist = ({ bannerId, type }: Props) => {
   }, [type, detailData]);
 
   const onSubmit: SubmitHandler<BannerFormType> = async (data) => {
-    try {
-      Modal.confirm({
-        title: "배너를 등록합니다.",
-        onConfirm: async () => {
-          createMutate.mutate(await setBodyData(data, type === "CREATE"));
-        },
-      });
-    } catch (err) {
-      // 에러
-    }
+    Modal.confirm({
+      title: "배너를 등록합니다.",
+      onConfirm: async () => {
+        setIsLoading(true);
+        createMutate.mutate(await setBodyData(data, type === "CREATE"));
+      },
+    });
   };
 
   const onModify: SubmitHandler<BannerFormType> = async (data) => {
-    try {
-      modifyMutate?.mutate(await setBodyData(data));
-    } catch {}
+    setIsLoading(true);
+    modifyMutate?.mutate(await setBodyData(data));
   };
 
   return (

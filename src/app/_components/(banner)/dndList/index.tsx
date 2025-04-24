@@ -11,7 +11,7 @@ import {
 } from "@dnd-kit/core";
 import { arrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import DndTable from "../../common/dndTable";
 import { TableColumnsType } from "@/types/table";
 import Image from "next/image";
@@ -20,40 +20,75 @@ import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import APIS from "@/utils/apis";
 import {
+  ReorderBannerListBodyType,
   SettingBannerListType,
   deleteBanner,
   getBannerList,
+  reorderBannerList,
 } from "@/service/banner";
-import Button from "../../common/button";
+import Button from "@/app/_components/common/button";
+import Toast from "@/app/_components/common/toast";
 
 const DndList = () => {
   const router = useRouter();
   const queryClient = useQueryClient();
 
-  const { data: bannerList } = useQuery({
+  const { data = [] } = useQuery({
     queryKey: [APIS.BANNER_LIST.queryKey],
     queryFn: () => getBannerList(),
   });
+
+  const [bannerList, setBannerList] = useState<SettingBannerListType[]>(data);
 
   const { mutate: deleteMutate } = useMutation({
     mutationFn: (id: number) => deleteBanner(id),
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["bannerList"],
+        queryKey: [APIS.BANNER_LIST.queryKey],
       });
-      console.log("배너삭제 성공 ::");
     },
   });
 
-  function handleDragEnd(event: DragEndEvent) {
+  const { mutate: reorderMutate } = useMutation({
+    mutationFn: (banners: ReorderBannerListBodyType[]) =>
+      reorderBannerList(banners),
+    onMutate: async (newOrder) => {
+      await queryClient.cancelQueries({
+        queryKey: [APIS.BANNER_LIST.queryKey],
+      });
+      const previous = queryClient.getQueryData<SettingBannerListType[]>([
+        APIS.BANNER_LIST.queryKey,
+      ]);
+      return { previous };
+    },
+    onError: (err, variables, context) => {
+      if (context?.previous) {
+        setBannerList(context.previous);
+      }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: [APIS.BANNER_LIST.queryKey],
+      });
+    },
+  });
+
+  function handleDragEnd(
+    bannerList: SettingBannerListType[],
+    event: DragEndEvent
+  ) {
     const { active, over } = event;
 
     if (active.id !== over?.id) {
-      // setItems((items) => {
-      //   const oldIndex = items.findIndex((item) => item.id === active.id);
-      //   const newIndex = items.findIndex((item) => item.id === over?.id);
-      //   return arrayMove(items, oldIndex, newIndex);
-      // });
+      const oldIndex = bannerList.findIndex((item) => item.id === active.id);
+      const newIndex = bannerList.findIndex((item) => item.id === over?.id);
+      const movedArray = arrayMove(bannerList, oldIndex, newIndex);
+      const newArray = movedArray.map((item, index) => ({
+        id: item.id,
+        displayOrder: movedArray.length - index,
+      }));
+      reorderMutate(newArray);
+      setBannerList(movedArray);
     }
   }
 
@@ -163,9 +198,10 @@ const DndList = () => {
     <div style={{ marginTop: "60px" }}>
       <DndTable
         columns={columns}
-        data={bannerList || []}
-        handleDragEnd={handleDragEnd}
+        data={bannerList}
+        handleDragEnd={(e) => handleDragEnd(bannerList, e)}
         onRowClick={(item) => router.push(`/banner/detail/${item.id}`)}
+        noDataText="등록된 배너가 없습니다."
       />
     </div>
   );

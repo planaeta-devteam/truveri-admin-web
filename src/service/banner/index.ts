@@ -40,8 +40,16 @@ export const deleteBanner = async (id: number) => {
   });
 };
 
-export const reorderBannerList = async () => {
-  await authPatch(APIS.BANNER_REORDER.endpoint);
+export interface ReorderBannerListBodyType {
+  id: number;
+  displayOrder: number;
+}
+export const reorderBannerList = async (
+  banners: ReorderBannerListBodyType[]
+) => {
+  await authPatch(APIS.BANNER_REORDER.endpoint, {
+    banners,
+  });
 };
 
 export interface BannerType {

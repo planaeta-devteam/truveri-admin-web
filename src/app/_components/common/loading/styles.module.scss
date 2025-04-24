@@ -1,6 +1,9 @@
 .dimm {
   position: fixed;
   inset: 0;
+  width: calc(100dvw - $--menu-width);
+  min-width: calc(1200px - $--menu-width + $--page-padding-v * 2);
+  margin-left: 280px;
   background-color: rgba(0, 0, 0, 0.3);
   z-index: 999;
   @include flex();

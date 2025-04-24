@@ -10,6 +10,7 @@ import {
   setServerCookie,
 } from "../serverCookie";
 import { Modal } from "@/app/_components/common/modal";
+import Toast from "@/app/_components/common/toast";
 
 declare module "axios" {
   interface InternalAxiosRequestConfig {
@@ -125,6 +126,9 @@ instance.interceptors.response.use(
           }
           break;
         default:
+          Toast({
+            title: `ERROR :: ${error.status}`,
+          });
           break;
       }
     }

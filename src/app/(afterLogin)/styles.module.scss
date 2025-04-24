@@ -6,7 +6,7 @@
       position: relative;
       width: calc(100dvw - $--menu-width);
       height: 100dvh;
-      padding: 30px 45px;
+      padding: $--page-padding-h $--page-padding-v;
       background-color: $--bg-gray;
       overflow: auto;
     }

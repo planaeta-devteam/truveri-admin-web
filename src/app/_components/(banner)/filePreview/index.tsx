@@ -28,7 +28,7 @@ const commonStyle = {
 interface Props {
   readOnly: boolean;
 }
-export const FilePreview = ({ readOnly }: Props) => {
+const FilePreview = ({ readOnly }: Props) => {
   const { control, setValue } = useFormContext();
   const file: File | string | null = useWatch({ control, name: "file" });
   const isFile = file instanceof File;
@@ -65,3 +65,5 @@ export const FilePreview = ({ readOnly }: Props) => {
 
   return <p>지원하지 않는 파일 형식입니다.</p>;
 };
+
+export default FilePreview;

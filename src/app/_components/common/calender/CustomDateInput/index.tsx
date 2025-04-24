@@ -26,17 +26,13 @@ const CustomDateInput = forwardRef<HTMLInputElement, CustomDateInputProps>(
             size && S[size]
           } ${error && S["date-error"]} ${isOpen ? S["date-open"] : ""}`}
           onClick={onClick}
-          // ref={ref}
         >
           <input
+            // ref={ref}
             className={hasTime ? S["time"] : ""}
             type="text"
-            {...(readOnly
-              ? { defaultValue: value, readOnly: true }
-              : {
-                  value,
-                  onChange: () => {},
-                })}
+            readOnly
+            defaultValue={value}
             placeholder={placeholder}
           />
           <CalendarIcon className={S["date-icon"]} />

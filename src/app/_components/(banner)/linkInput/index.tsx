@@ -2,7 +2,7 @@ import { useFormContext, useWatch } from "react-hook-form";
 import { TextInput } from "../../common/input";
 import { HasWatchInputProps } from "@/types/form";
 
-export const LinkInput = ({
+const LinkInput = ({
   field,
   error,
   customClass,
@@ -22,3 +22,5 @@ export const LinkInput = ({
     />
   );
 };
+
+export default LinkInput;

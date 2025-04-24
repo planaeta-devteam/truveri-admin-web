@@ -101,3 +101,24 @@ export const isAcceptedVideo = (value: File | string): boolean => {
     ? VIDEO_MIME_TYPE_REGEX.test(value.type)
     : VIDEO_EXTENSION_REGEX.test(value.split("?")[0]);
 };
+
+export const lockBodyScroll = () => {
+  const scrollY = window.scrollY || document.documentElement.scrollTop;
+  document.body.style.position = "fixed";
+  document.body.style.top = `-${scrollY}px`;
+  document.body.style.overflow = "hidden";
+  document.body.style.width = "100%";
+};
+
+export const unlockBodyScroll = () => {
+  const scrollY = document.body.style.top;
+  document.body.style.position = "";
+  document.body.style.top = "";
+  document.body.style.overflow = "";
+  document.body.style.width = "";
+
+  // 원래 스크롤 위치로 복원
+  if (scrollY) {
+    window.scrollTo(0, parseInt(scrollY || "0") * -1);
+  }
+};
