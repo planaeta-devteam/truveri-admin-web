@@ -7,15 +7,14 @@
   overflow: hidden;
 
   .top {
-    @include flex($justify: flex-start, $gap: 10px);
-    padding: 24px;
+    @include flex($justify: flex-start, $gap: 4px);
+    padding: 14px 24px;
+    background-color: $--alpha-black-40;
     color: $--base-white;
 
     > .bi {
       width: 42px;
       height: 42px;
-      background-color: $--base-white;
-      clip-path: inset(0 round 12px);
     }
   }
 
@@ -24,9 +23,7 @@
     padding: 0 16px;
     .user {
       padding: 32px 24px;
-      border-width: 1px 0px 1px 0px;
-      border-style: solid;
-      border-color: $--primary-800;
+      border-bottom: 1px solid $--primary-800;
 
       .email {
         @include H_2_B;
@@ -37,7 +34,7 @@
         margin-top: 16px;
         @include flex($gap: 8px);
         padding: 6px 8px 6px 0;
-        color: $--aplha-white-50;
+        color: $--alpha-white-50;
         cursor: pointer;
         font-size: 14px;
         line-height: 100%;
@@ -85,7 +82,7 @@
   }
 
   .bottom {
-    padding-bottom: 20px;
+    padding-bottom: 40px;
     text-align: center;
     color: $--primary-800;
   }

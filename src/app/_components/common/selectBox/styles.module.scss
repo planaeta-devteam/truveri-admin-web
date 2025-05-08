@@ -1,13 +1,24 @@
+$--input-height: 48px;
+
 .select {
   position: relative;
   cursor: pointer;
+  flex-shrink: 0;
 
   &-target {
     position: relative;
     @include flex($justify: stretch);
-    height: 40px;
-    @include inputBox;
+    height: $--input-height;
     overflow: hidden;
+    @include inputBox;
+
+    &:hover {
+      border-color: $--primary-600;
+
+      .select-target-arrow {
+        color: $--primary-600;
+      }
+    }
 
     &.disabled {
       cursor: default;
@@ -40,33 +51,37 @@
 
     &-arrow {
       pointer-events: none;
+      color: $--gray-400;
 
       &.open {
         transform: scale(-1);
+        color: $--primary-600;
       }
     }
   }
 }
 
-$--option-height: 40px;
+$--option-height: 44px;
+$--target-option-gap: 6px;
 
 .option {
   position: absolute;
-  top: 100%;
+  top: calc(100% + $--target-option-gap);
   left: 0;
   right: 0;
   z-index: 1001;
   width: 100%;
-  max-height: calc($--option-height * 3 + 24px);
+  max-height: calc($--option-height * 3 + ($--option-height/2));
   overflow-y: auto;
   background-color: #fff;
-  border: 1px solid $--border;
-  border-radius: 8px;
-  box-shadow: 0px 5px 24px 0px #0000001f;
+  border: 1px solid $--border-500;
+  border-radius: 4px;
+  box-shadow: 0px 2px 10px 0px #0000000f;
+  @include in-2-R;
 
   &.up {
     top: auto;
-    bottom: 100%;
+    bottom: calc(100% + $--target-option-gap);
   }
 
   &.open {
@@ -75,8 +90,9 @@ $--option-height: 40px;
 
   &-item {
     padding: 10px 16px;
+    height: $--option-height;
     @include flex($justify: space-between);
-    @include in-2-R;
+    font-size: inherit;
     color: $--gray-600;
 
     &.selected {

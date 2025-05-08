@@ -1,19 +1,14 @@
-enum DIGiTALCARD_SEARCH_TYPE {
-  DIGITAL_CARD,
-  CREATE_USER,
-}
-
 export const DIGITALCARD_SEARCH_TYPE_FILTER = [
   {
-    id: DIGiTALCARD_SEARCH_TYPE[0],
+    id: "title",
     name: "디지털카드명",
   },
-  { id: DIGiTALCARD_SEARCH_TYPE[1], name: "생성회원" },
+  { id: "loginId", name: "생성회원" },
 ];
 
 export const DIGITALCARD_FILTER_DEFAULT_VALUE = {
-  type: DIGITALCARD_SEARCH_TYPE_FILTER[0],
-  search: "",
+  searchType: DIGITALCARD_SEARCH_TYPE_FILTER[0],
+  searchKeyword: "",
   startDate: null,
   endDate: null,
 };

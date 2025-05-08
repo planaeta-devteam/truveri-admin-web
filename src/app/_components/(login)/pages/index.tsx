@@ -12,13 +12,14 @@ import { LoginGra1, LoginGra2, LoginLogoIcon } from "@icons/index";
 import { UserLoginParamsType, userLogin } from "@/service/user";
 import Toast from "../../common/toast";
 import { isAxiosError } from "axios";
+import { extractErrorCode } from "@/utils/handler";
 
 const ERROR_MSG = {
   loginId: "ID를 확인해 주세요.",
   password: "Password를 확인해 주세요.",
 };
 
-const LoginPage = ({ hasAuth }: { hasAuth: boolean }) => {
+const LoginPage = () => {
   const router = useRouter();
 
   const {
@@ -82,14 +83,15 @@ const LoginPage = ({ hasAuth }: { hasAuth: boolean }) => {
     } catch (err) {
       if (isAxiosError(err)) {
         const msg = err.response?.data.message;
+        const errorCode = extractErrorCode(msg);
 
-        if (msg.includes("ID")) {
+        if (errorCode === "ID") {
           setError("loginId", {
             message: ERROR_MSG.loginId,
           });
         }
 
-        if (msg.includes("PASSWORD")) {
+        if (errorCode === "PASSWORD") {
           setError("password", {
             message: ERROR_MSG.password,
           });
@@ -101,7 +103,7 @@ const LoginPage = ({ hasAuth }: { hasAuth: boolean }) => {
   return (
     <div className={S["login"]}>
       <div className={S["logo"]}>
-        <LoginLogoIcon width={155} />
+        <LoginLogoIcon height={228} />
       </div>
       <form onSubmit={handleSubmit(onSubmit)} className={S["form"]}>
         <LoginGra1 className={S["gra1"]} />
@@ -124,7 +126,9 @@ const LoginPage = ({ hasAuth }: { hasAuth: boolean }) => {
             />
           </div>
 
-          <Button text="로그인" shape="SQUARE" size="L" submit />
+          <button className={S["submit"]} type="submit">
+            로그인
+          </button>
         </div>
       </form>
     </div>

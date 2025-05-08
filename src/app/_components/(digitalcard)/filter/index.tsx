@@ -20,6 +20,7 @@ import Button from "../../common/button";
 import DateInput from "../dateInput";
 import { PageSearchParams } from "@/types/params";
 import { usePathname, useRouter } from "next/navigation";
+import { formatDateTime } from "@/utils/format";
 
 interface Props {
   searchParams?: PageSearchParams;
@@ -34,7 +35,7 @@ const DigitalCardFilter = ({ searchParams }: Props) => {
     const search = query.get("search");
     const searchType = query.get("searchType");
     if (search && searchType) {
-      newVal.search = search;
+      newVal.searchKeyword = search;
       // newVal.type = DIGITALCARD_SEARCH_TYPE_FILTER[searchType]
     }
 
@@ -50,18 +51,20 @@ const DigitalCardFilter = ({ searchParams }: Props) => {
   const { handleSubmit, control, reset } = methods;
 
   const onSubmit: SubmitHandler<DigitalcardFilterType> = (data) => {
-    console.log("---data::", data);
     const searchParams = new URLSearchParams();
-    if (!!data.search) {
-      searchParams.set("searchType", String(data.type.id));
-      searchParams.set("search", data.search);
+    if (!!data.searchKeyword) {
+      searchParams.set("searchType", String(data.searchType.id));
+      searchParams.set("searchKeyword", data.searchKeyword);
     }
 
     if (data.startDate) {
-      searchParams.set("startDate", String(+data.startDate));
+      searchParams.set(
+        "startDate",
+        formatDateTime(data.startDate).formattedDate
+      );
     }
     if (data.endDate) {
-      searchParams.set("endDate", String(+data.endDate));
+      searchParams.set("endDate", formatDateTime(data.endDate).formattedDate);
     }
 
     searchParams.set("page", String(1));
@@ -74,7 +77,7 @@ const DigitalCardFilter = ({ searchParams }: Props) => {
       <form className={S.filterContainer} onSubmit={handleSubmit(onSubmit)}>
         <div className={S.row}>
           <Controller
-            name="type"
+            name="searchType"
             control={control}
             render={({ field }) => (
               <SelectBox
@@ -85,41 +88,25 @@ const DigitalCardFilter = ({ searchParams }: Props) => {
                 labelKey="name"
                 valueKey="id"
                 onChange={field.onChange}
-                width="300px"
+                width="160px"
               />
             )}
           />
           <Controller
-            name="search"
+            name="searchKeyword"
             control={control}
             render={({ field }) => (
               <TextInput
                 value={field.value}
                 placeholder="검색어를 입력해 주세요."
                 onChange={field.onChange}
-                icon={
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "center",
-                      alignItems: "center",
-                      width: "20px",
-                      height: "20px",
-                      fontSize: "19px",
-                      borderRadius: "50%",
-                      backgroundColor: "#ddd",
-                      color: "#fff",
-                    }}
-                  >
-                    x
-                  </div>
-                }
               />
             )}
           />
         </div>
         <div className={S.row}>
-          <LabelWrap label="생성일자 검색" full>
+          <LabelWrap label="생성일자 검색" labelW="160px" />
+          <div className={S["date-wrap"]}>
             <Controller
               name="startDate"
               control={control}
@@ -143,16 +130,17 @@ const DigitalCardFilter = ({ searchParams }: Props) => {
                 />
               )}
             />
-          </LabelWrap>
+          </div>
         </div>
         <div className={S.handlerWrap}>
           <Button
             type="LINE"
-            width="120px"
+            width="160px"
+            color="GRAY"
             onClick={() => reset()}
             text="초기화"
           />
-          <Button type="FILL" width="120px" submit text="검색" />
+          <Button type="FILL" width="160px" submit text="검색" />
         </div>
       </form>
     </FormProvider>

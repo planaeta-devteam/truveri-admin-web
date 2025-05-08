@@ -8,8 +8,9 @@ interface Props {
   text: string;
   icon?: IconType;
   width?: string;
+  height?: string;
   shape?: "SQUARE" | "ROUND" | "PILL";
-  size?: "S" | "M" | "L";
+  color?: "GRAY" | "ERROR" | "DEFAULT";
   submit?: boolean;
   disabled?: boolean;
   customClass?: string;
@@ -21,8 +22,9 @@ const Button = ({
   text,
   icon,
   width = "100%",
+  height = "48px",
   shape = "ROUND",
-  size = "M",
+  color = "DEFAULT",
   submit,
   disabled,
   customClass,
@@ -40,10 +42,8 @@ const Button = ({
   };
   return (
     <button
-      className={`${S["button"]} ${size ? S[size] : ""} ${S[type]} ${
-        S[shape]
-      } ${customClass} `}
-      style={{ width }}
+      className={`${S["button"]}  ${S[type]} ${S[color]} ${S[shape]} ${customClass} `}
+      style={{ width, height }}
       type={submit ? "submit" : "button"}
       disabled={disabled}
       onClick={(e) => {

@@ -1,11 +1,11 @@
 import { z } from "zod";
 
 export const digitalcardFilterSchema = z.object({
-  type: z.object({
+  searchType: z.object({
     id: z.string(),
     name: z.string(),
   }),
-  search: z.string(),
+  searchKeyword: z.string(),
   startDate: z.date().nullable(),
   endDate: z.date().nullable(),
 });

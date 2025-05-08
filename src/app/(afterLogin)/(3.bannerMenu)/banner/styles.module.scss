@@ -1,16 +1,18 @@
 .create {
-  width: 100px;
-  height: 36px;
+  width: 160px;
+  height: 48px;
   @include flex($gap: 6px);
-  border: 1px solid $--primary-600;
-  border-radius: 8px;
-  @include btn_3_M;
-  color: $--primary-600;
-  background-color: #fff;
+  border-radius: 4px;
+  @include btn_2_B;
+  color: $--base-white;
+  background-color: $--primary-500;
   transition: all 0.3s ease;
 
   &:hover {
-    color: $--base-white;
+    background-color: $--primary-600;
+  }
+
+  &:active {
     background-color: $--primary-800;
   }
 }

@@ -1,4 +1,5 @@
-export { default as LogoIcon } from "./logo.svg";
+export { default as LogoIcon } from "./logo_icon.svg";
+export { default as LogoText } from "./logo_text.svg";
 export { default as LoginLogoIcon } from "./login_logo.svg";
 export { default as LoginGra1 } from "./login_gr1.svg";
 export { default as LoginGra2 } from "./login_gr2.svg";
@@ -23,3 +24,9 @@ export { default as ToastCheckIcon } from "./toast_check.svg";
 export { default as LoadingSpinner } from "./loading.svg";
 export { default as ReadyServiceIcon } from "./readyService.svg";
 export { default as SearchIcon } from "./search.svg";
+export { default as CreatePlusIcon } from "./create_plus.svg";
+export { default as ModifyIcon } from "./modify.svg";
+export { default as DeleteIcon } from "./delete.svg";
+export { default as ReorderIcon } from "./dnd_reorder.svg";
+export { default as UploadIcon } from "./upload.svg";
+export { default as CloseIcon } from "./close.svg";

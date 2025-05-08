@@ -1,16 +1,38 @@
+import { BannerDetailType } from "@/service/banner";
 import { BannerFormType } from "@/types/form";
 import { useWatch, Control } from "react-hook-form";
 
-export const useHasBannerChanges = (control: Control<BannerFormType>) => {
-  const startDate = useWatch({ control, name: "startDate" });
-  const endDate = useWatch({ control, name: "endDate" });
-  const bannerTitle = useWatch({ control, name: "bannerTitle" });
-  const file = useWatch({ control, name: "file" });
-  const link = useWatch({ control, name: "link" });
+export const useHasBannerChanges = (
+  control: Control<BannerFormType>,
+  detailData?: BannerDetailType
+) => {
+  const [startDate, endDate, name, file, link, isPeriodUnlimited] = useWatch({
+    control,
+    name: ["startDate", "endDate", "name", "file", "link", "isPeriodUnlimited"],
+  });
 
-  const hasChanges = Boolean(
-    startDate || endDate || bannerTitle?.trim() || file || link?.trim()
-  );
+  if (detailData) {
+    const changePeriod = isPeriodUnlimited !== detailData.isPeriodUnlimited;
+    // 무기한 일 때 : 기간은 undefined, 기간이 있을 때 : 다르면 안된다
+    const hasStartDateChanged = isPeriodUnlimited
+      ? !!startDate
+      : startDate?.getTime() !== new Date(detailData.showStartAt).getTime();
+    const hasEndDateChanged = isPeriodUnlimited
+      ? !!endDate
+      : endDate?.getTime() !== new Date(detailData.showEndAt).getTime();
+    const hasNameChanged = name !== detailData.name;
+    const hasFileChanged = file instanceof File;
+    const hasLinkChanged = link !== detailData.link;
 
-  return hasChanges;
+    return (
+      changePeriod ||
+      hasStartDateChanged ||
+      hasEndDateChanged ||
+      hasNameChanged ||
+      hasFileChanged ||
+      hasLinkChanged
+    );
+  }
+
+  return Boolean(startDate || endDate || name?.trim() || file || link?.trim());
 };

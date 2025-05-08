@@ -35,6 +35,7 @@ import {
   updateBanner,
 } from "@/service/banner";
 import {
+  extractErrorCode,
   isAcceptedImage,
   isAcceptedVideo,
   uploadImage,
@@ -47,8 +48,9 @@ import {
   FilePreview,
   RegistCancelBtn,
 } from "@components/(banner)";
+import { isAxiosError } from "axios";
 
-const labelWidth = "80px";
+const labelWidth = "120px";
 
 const setBodyData = async (data: BannerFormType, isCreate?: boolean) => {
   const file = data.file as File | string;
@@ -112,17 +114,30 @@ const BannerRegist = ({ bannerId, type }: Props) => {
 
   const createMutate = useMutation({
     mutationFn: (body: BannerType) => createBanner(body),
-    onSuccess: (data) => {
-      queryClient.invalidateQueries({
+    onSuccess: async (data) => {
+      await queryClient.invalidateQueries({
         queryKey: [APIS.BANNER_LIST.queryKey],
       });
-      queryClient.invalidateQueries({
+      await queryClient.invalidateQueries({
         queryKey: [APIS.BANNER_DETAIL.queryKey, bannerId],
       });
       Toast({
         title: "등록되었습니다.",
       });
       router.push(`/banner/detail/${data.id}`);
+    },
+    onError: (err) => {
+      if (isAxiosError(err)) {
+        const msg = err.response?.data.message;
+        const errorCode = extractErrorCode(msg);
+
+        if (errorCode === "MAX") {
+          Modal.alert({
+            title: "등록 불가",
+            content: "최대 10개까지 등록 가능합니다.",
+          });
+        }
+      }
     },
     onSettled: () => {
       setIsLoading(false);
@@ -239,7 +254,7 @@ const BannerRegist = ({ bannerId, type }: Props) => {
               </div>
             </LabelWrap>
             <LabelWrap label="노출기간" full labelW={labelWidth}>
-              <div className={S.periodInput}>
+              <div className={S["periodInput"]}>
                 {BANNER_PERIOD.map((item, index) => (
                   <Controller
                     key={index}
@@ -266,49 +281,51 @@ const BannerRegist = ({ bannerId, type }: Props) => {
                   />
                 ))}
               </div>
-              <Controller
-                name="startDate"
-                control={control}
-                rules={{
-                  validate: (value) => {
-                    const values = getValues();
-                    if (!values.isPeriodUnlimited && !value) {
-                      return "시작일은 필수입니다.";
-                    }
-                    return true;
-                  },
-                }}
-                render={({ field, fieldState }) => (
-                  <DateInput
-                    field={field}
-                    type="start"
-                    error={fieldState.error?.message}
-                    readOnly={isDetail}
-                  />
-                )}
-              />
-              ~
-              <Controller
-                name="endDate"
-                control={control}
-                rules={{
-                  validate: (value) => {
-                    const values = getValues();
-                    if (!values.isPeriodUnlimited && !value) {
-                      return "종료일은 필수입니다.";
-                    }
-                    return true;
-                  },
-                }}
-                render={({ field, fieldState }) => (
-                  <DateInput
-                    field={field}
-                    type="end"
-                    error={fieldState.error?.message}
-                    readOnly={isDetail}
-                  />
-                )}
-              />
+              <div className={S["calenderWrap"]}>
+                <Controller
+                  name="startDate"
+                  control={control}
+                  rules={{
+                    validate: (value) => {
+                      const values = getValues();
+                      if (!values.isPeriodUnlimited && !value) {
+                        return "시작일은 필수입니다.";
+                      }
+                      return true;
+                    },
+                  }}
+                  render={({ field, fieldState }) => (
+                    <DateInput
+                      field={field}
+                      type="start"
+                      error={fieldState.error?.message}
+                      readOnly={isDetail}
+                    />
+                  )}
+                />
+                ~
+                <Controller
+                  name="endDate"
+                  control={control}
+                  rules={{
+                    validate: (value) => {
+                      const values = getValues();
+                      if (!values.isPeriodUnlimited && !value) {
+                        return "종료일은 필수입니다.";
+                      }
+                      return true;
+                    },
+                  }}
+                  render={({ field, fieldState }) => (
+                    <DateInput
+                      field={field}
+                      type="end"
+                      error={fieldState.error?.message}
+                      readOnly={isDetail}
+                    />
+                  )}
+                />
+              </div>
             </LabelWrap>
           </div>
           <div className={S["row"]}>
@@ -423,7 +440,7 @@ const BannerRegist = ({ bannerId, type }: Props) => {
                   <LinkInput
                     field={field}
                     error={fieldState.error?.message}
-                    customClass={S["link"]}
+                    customClass={S["linkBtn"]}
                     readOnly={isDetail}
                   />
                 )}
@@ -436,9 +453,10 @@ const BannerRegist = ({ bannerId, type }: Props) => {
           {type === "DETAIL" && (
             <>
               <Button
-                width="120px"
+                width="160px"
                 type="LINE"
                 text="삭제"
+                color="ERROR"
                 onClick={() =>
                   Modal.confirm({
                     title: "배너를 삭제합니다.",
@@ -450,7 +468,7 @@ const BannerRegist = ({ bannerId, type }: Props) => {
                 }
               />
               <Button
-                width="120px"
+                width="160px"
                 type="FILL"
                 text="수정"
                 onClick={() => router.push(`/banner/modify/${bannerId}`)}
@@ -460,13 +478,13 @@ const BannerRegist = ({ bannerId, type }: Props) => {
           {type === "CREATE" && (
             <>
               <RegistCancelBtn control={control} />
-              <Button width="120px" type="FILL" submit text="배너등록" />
+              <Button width="160px" type="FILL" submit text="배너등록" />
             </>
           )}
           {type === "MODIFY" && (
             <>
-              <RegistCancelBtn control={control} />
-              <Button width="120px" type="FILL" submit text="수정 완료" />
+              <RegistCancelBtn control={control} detailData={detailData} />
+              <Button width="160px" type="FILL" submit text="수정 완료" />
             </>
           )}
         </div>

@@ -6,7 +6,15 @@ export type ApiConfig = {
 const QUERY_KEYS = {
   BANNER_LIST: "bannerList",
   BANNER_DETAIL: "bannerDetail",
+  DIGITALCARD_LIST: "digitalcardList",
 };
+
+const DIGITALCARD_APIS = {
+  DIGITALCARD_LIST: {
+    endpoint: "/v1/admin-digital-card/admin/digital-card",
+    queryKey: QUERY_KEYS.DIGITALCARD_LIST,
+  },
+} as const;
 
 const BANNER_APIS = {
   BANNER_LIST: {
@@ -41,6 +49,7 @@ const APIS: Record<string, ApiConfig> = {
   TOKEN_CHECK: {
     endpoint: "/v1/user/access-token",
   },
+  ...DIGITALCARD_APIS,
   ...BANNER_APIS,
 } as const;
 

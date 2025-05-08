@@ -79,16 +79,16 @@
 @mixin inputBox {
   width: 100%;
   padding: 0 16px;
-  border-radius: 8px;
-  border: 1px solid $--border;
+  border-radius: 4px;
+  border: 1px solid $--border-500;
   background-color: #fff;
+  @include in-1-R;
 
   &:focus {
     border-color: $--primary-600;
   }
 
   &::placeholder {
-    @include in-1-R;
     color: $--gray-600;
   }
 }

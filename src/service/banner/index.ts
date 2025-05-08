@@ -19,6 +19,8 @@ export interface SettingBannerListType {
   thumbnail?: string;
   bannerTitle: string;
   link: string;
+  displayOrder: number;
+  isDisplayed: boolean;
 }
 export const getBannerList = async (): Promise<SettingBannerListType[]> => {
   const response = await authGet(APIS.BANNER_LIST.endpoint);
@@ -29,6 +31,8 @@ export const getBannerList = async (): Promise<SettingBannerListType[]> => {
     thumbnail: item.thumnailImageUrl || item.bannerImageUrl,
     bannerTitle: item.name,
     link: item.link,
+    displayOrder: item.displayOrder,
+    isDisplayed: item.isDisplayed,
   }));
 
   return setData;
@@ -88,7 +92,7 @@ export const updateBanner = async (
   return response.data;
 };
 
-interface BannerDetailType extends BannerType {
+export interface BannerDetailType extends BannerType {
   id: number;
   displayOrder: number;
 }

@@ -1,9 +1,4 @@
-import {
-  IMAGE_EXTENSION_REGEX,
-  IMAGE_MIME_TYPE_REGEX,
-  VIDEO_EXTENSION_REGEX,
-  VIDEO_MIME_TYPE_REGEX,
-} from "@/constants/form";
+import { IMAGE_EXTENSION_REGEX, VIDEO_EXTENSION_REGEX } from "@/constants/form";
 import { uploadBannerFile } from "@/service/banner";
 
 const dataURLToFile = (dataUrl: string, filename: string): File => {
@@ -91,15 +86,13 @@ export const uploadVideoWithThumbnail = async (
 };
 
 export const isAcceptedImage = (value: File | string): boolean => {
-  return value instanceof File
-    ? IMAGE_MIME_TYPE_REGEX.test(value.type)
-    : IMAGE_EXTENSION_REGEX.test(value.split("?")[0]);
+  const fileName = typeof value === "string" ? value.split("?")[0] : value.name;
+  return IMAGE_EXTENSION_REGEX.test(fileName);
 };
 
 export const isAcceptedVideo = (value: File | string): boolean => {
-  return value instanceof File
-    ? VIDEO_MIME_TYPE_REGEX.test(value.type)
-    : VIDEO_EXTENSION_REGEX.test(value.split("?")[0]);
+  const fileName = typeof value === "string" ? value.split("?")[0] : value.name;
+  return VIDEO_EXTENSION_REGEX.test(fileName);
 };
 
 export const lockBodyScroll = () => {
@@ -121,4 +114,9 @@ export const unlockBodyScroll = () => {
   if (scrollY) {
     window.scrollTo(0, parseInt(scrollY || "0") * -1);
   }
+};
+
+export const extractErrorCode = (errorMessage: string): string | null => {
+  const match = errorMessage.match(/\(ERROR:(.*?)\)/);
+  return match ? match[1] : null;
 };

@@ -13,9 +13,10 @@ const DateInput = ({ field, error, type }: HasWatchInputProps<Date | null>) => {
   return (
     <CalenderInput
       {...field}
-      startDate={startDate}
-      endDate={endDate}
+      startDate={startDate || undefined}
+      endDate={endDate || undefined}
       error={error}
+      placeholder="0000-00-00"
     />
   );
 };

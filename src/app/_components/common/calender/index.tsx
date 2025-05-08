@@ -80,6 +80,7 @@ const Calendar = forwardRef<HTMLInputElement, Props>(
               error={error}
               isOpen={open}
               readOnly={readOnly}
+              disabled={disabled}
               ref={ref}
             />
           }

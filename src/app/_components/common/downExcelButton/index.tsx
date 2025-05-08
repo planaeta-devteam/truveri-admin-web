@@ -7,13 +7,7 @@ interface Props {
 
 const DownExcelButton: React.FC<Props> = ({ onClick }) => {
   return (
-    <Button
-      text="엑셀 다운"
-      type="LINE"
-      size="S"
-      icon="DOWNLOAD"
-      onClick={onClick}
-    />
+    <Button text="엑셀 다운" type="LINE" icon="DOWNLOAD" onClick={onClick} />
   );
 };
 

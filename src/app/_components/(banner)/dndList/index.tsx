@@ -1,15 +1,7 @@
 "use client";
 
-import {
-  DndContext,
-  DragEndEvent,
-  KeyboardSensor,
-  PointerSensor,
-  closestCenter,
-  useSensor,
-  useSensors,
-} from "@dnd-kit/core";
-import { arrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
+import { DragEndEvent } from "@dnd-kit/core";
+import { arrayMove } from "@dnd-kit/sortable";
 
 import { useEffect, useState } from "react";
 import DndTable from "../../common/dndTable";
@@ -26,24 +18,35 @@ import {
   getBannerList,
   reorderBannerList,
 } from "@/service/banner";
-import Button from "@/app/_components/common/button";
-import Toast from "@/app/_components/common/toast";
+import S from "./styles.module.scss";
+import { DeleteIcon, ModifyIcon, ReorderIcon } from "@icons/index";
+import Link from "next/link";
+import useDataPageLoading from "@/hooks/useDataPageLoading";
 
 const DndList = () => {
   const router = useRouter();
   const queryClient = useQueryClient();
 
-  const { data = [] } = useQuery({
+  const { data = [], isLoading } = useQuery({
     queryKey: [APIS.BANNER_LIST.queryKey],
     queryFn: () => getBannerList(),
+    placeholderData: (prev) => prev,
   });
 
-  const [bannerList, setBannerList] = useState<SettingBannerListType[]>(data);
+  useDataPageLoading(isLoading);
+
+  const [bannerList, setBannerList] = useState<SettingBannerListType[]>([]);
+
+  useEffect(() => {
+    if (JSON.stringify(bannerList) !== JSON.stringify(data)) {
+      setBannerList(data);
+    }
+  }, [data]);
 
   const { mutate: deleteMutate } = useMutation({
     mutationFn: (id: number) => deleteBanner(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
         queryKey: [APIS.BANNER_LIST.queryKey],
       });
     },
@@ -66,8 +69,8 @@ const DndList = () => {
         setBannerList(context.previous);
       }
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
         queryKey: [APIS.BANNER_LIST.queryKey],
       });
     },
@@ -83,44 +86,61 @@ const DndList = () => {
       const oldIndex = bannerList.findIndex((item) => item.id === active.id);
       const newIndex = bannerList.findIndex((item) => item.id === over?.id);
       const movedArray = arrayMove(bannerList, oldIndex, newIndex);
+      setBannerList(movedArray);
+
       const newArray = movedArray.map((item, index) => ({
         id: item.id,
         displayOrder: movedArray.length - index,
       }));
       reorderMutate(newArray);
-      setBannerList(movedArray);
     }
   }
 
   const columns: TableColumnsType<SettingBannerListType>[] = [
     {
-      header: "노출",
+      header: "",
       key: "id",
+      width: "40px",
+      render: (_row, index) => (
+        <span className={S["reorder-target"]}>
+          <ReorderIcon />
+        </span>
+      ),
+    },
+    {
+      header: "노출 순서",
+      key: "displayOrder",
       width: "80px",
-      render: (_row, index) => <span style={{ fontSize: "30px" }}>≣</span>,
+      render: (_row, index) => (
+        <span className={S["reorder"]}>
+          {String(_row.displayOrder).padStart(2, "0")}
+        </span>
+      ),
+    },
+    {
+      header: "노출 여부",
+      key: "isDisplayed",
+      width: "80px",
+      render: (_row, index) => (
+        <span className={S["displayed" + (_row.isDisplayed ? "-Y" : "-N")]}>
+          {_row.isDisplayed ? "노출" : "숨김"}
+        </span>
+      ),
     },
     {
       header: "썸네일",
       key: "thumbnail",
-      width: "120px",
+      width: "200px",
       render: (_row, index) => {
         const thumbnail = _row.thumbnail;
         return thumbnail ? (
-          <div
-            style={{
-              position: "relative",
-              width: "80px",
-              aspectRatio: "3/4",
-              height: "auto",
-              margin: "auto",
-            }}
-          >
+          <div className={S["thumbnail"]}>
             <Image
               src={thumbnail}
               alt={_row.bannerTitle}
               fill
-              style={{ objectFit: "cover" }}
-              sizes={"80px"}
+              style={{ objectFit: "contain" }}
+              sizes={"90px"}
             />
           </div>
         ) : (
@@ -131,27 +151,30 @@ const DndList = () => {
     {
       header: "배너명",
       key: "bannerTitle",
-      width: "200px",
-      render: (_row, index) => <span>{_row.bannerTitle}</span>,
+      width: "350px",
+      render: (_row, index) => (
+        <span className={S["bannerTitle"]}>{_row.bannerTitle}</span>
+      ),
     },
     {
       header: "배너링크",
       key: "link",
-      width: "200px",
+      width: "350px",
       render: (_row, index) => {
         const urlRegex = /^https?:\/\//;
         const href = _row.link;
         const finalLink = urlRegex.test(href) ? href : `https://${href}`;
         return !!_row.link ? (
-          <button
+          <Link
+            href={finalLink}
             style={{ cursor: "pointer" }}
             onClick={(e) => {
               e.stopPropagation();
-              window.open(finalLink, "_blank");
             }}
+            target="_blank"
           >
-            {finalLink}
-          </button>
+            {href}
+          </Link>
         ) : (
           "-"
         );
@@ -160,24 +183,21 @@ const DndList = () => {
     {
       header: "관리",
       key: "id",
-      width: "130px",
+      width: "200px",
       render: (_row, index) => (
         <div style={{ display: "flex", justifyContent: "center", gap: "5px" }}>
-          <Button
-            type="LINE"
-            size="S"
-            width="60px"
-            text="수정"
+          <button
+            className={S["modify"]}
             onClick={(e) => {
               e.stopPropagation();
               router.push(`/banner/modify/${_row.id}`);
             }}
-          />
-          <Button
-            type="LINE"
-            size="S"
-            width="60px"
-            text="삭제"
+          >
+            <ModifyIcon />
+            수정
+          </button>
+          <button
+            className={S["delete"]}
             onClick={(e) => {
               e.stopPropagation();
               Modal.confirm({
@@ -188,20 +208,24 @@ const DndList = () => {
                 },
               });
             }}
-          />
+          >
+            <DeleteIcon />
+            삭제
+          </button>
         </div>
       ),
     },
   ];
 
   return (
-    <div style={{ marginTop: "60px" }}>
+    <div className={S["tableWrap"]}>
       <DndTable
+        isLoading={isLoading}
         columns={columns}
         data={bannerList}
         handleDragEnd={(e) => handleDragEnd(bannerList, e)}
         onRowClick={(item) => router.push(`/banner/detail/${item.id}`)}
-        noDataText="등록된 배너가 없습니다."
+        noData={<div className={S["noData"]}>등록된 배너가 없습니다.</div>}
       />
     </div>
   );

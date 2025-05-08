@@ -2,6 +2,7 @@ import React, { PropsWithChildren, useMemo } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 import S from "./styles.module.scss";
 import { isAcceptedImage, isAcceptedVideo } from "@/utils/handler";
+import { CloseIcon } from "@icons/index";
 
 interface PreviewProps extends PropsWithChildren {
   handleDelete?: () => void;
@@ -10,19 +11,13 @@ const PreviewWrap = ({ handleDelete, children }: PreviewProps) => {
   return (
     <div className={S["preview"]}>
       {handleDelete && (
-        <div className={S["delete"]} onClick={handleDelete}>
-          X
-        </div>
+        <button className={S["delete"]} onClick={handleDelete}>
+          <CloseIcon />
+        </button>
       )}
       {children}
     </div>
   );
-};
-
-const commonStyle = {
-  width: "100%",
-  height: "auto",
-  maxHeight: "360px",
 };
 
 interface Props {
@@ -50,7 +45,7 @@ const FilePreview = ({ readOnly }: Props) => {
   if (isAcceptedImage(file)) {
     return (
       <PreviewWrap handleDelete={readOnly ? undefined : handleDelete}>
-        <img src={fileURL} alt="이미지 미리보기" style={commonStyle} />
+        <img src={fileURL} alt="이미지 미리보기" />
       </PreviewWrap>
     );
   }
@@ -58,7 +53,7 @@ const FilePreview = ({ readOnly }: Props) => {
   if (isAcceptedVideo(file)) {
     return (
       <PreviewWrap handleDelete={readOnly ? undefined : handleDelete}>
-        <video src={fileURL} controls style={commonStyle} />
+        <video src={fileURL} controls />
       </PreviewWrap>
     );
   }

@@ -3,12 +3,11 @@
 import Link from "next/link";
 import { MENU_LIST } from "../../../../constants/menu";
 import { usePathname, useRouter } from "next/navigation";
-import { LogoIcon, LogoutIcon, MenuArrowIcon } from "@icons/index";
+import { LogoutIcon, MenuArrowIcon, LogoIcon, LogoText } from "@icons/index";
 import { useEffect, useState, useRef } from "react";
 import S from "./styles.module.scss";
 import { deleteServerCookie } from "@/utils/serverCookie";
 import { Modal } from "../modal";
-import { tokenCheck } from "@/service/user";
 interface Props {
   id?: string;
 }
@@ -84,8 +83,10 @@ const Menu = ({ id }: Props) => {
   return (
     <div className={S["menuContainer"]}>
       <div className={S["top"]}>
-        <div className={S["bi"]}></div>
-        <LogoIcon height="14px" />
+        <div className={S["bi"]}>
+          <LogoIcon />
+        </div>
+        <LogoText height="16px" />
       </div>
       <div className={S["center"]}>
         <div className={S["user"]}>
@@ -104,7 +105,6 @@ const Menu = ({ id }: Props) => {
           >
             로그아웃 <LogoutIcon />
           </button>
-          <button onClick={() => tokenCheck()}>토큰테스트</button>
         </div>
         <nav className={S["nav"]}>
           <ul className={S["nav-list"]}>
@@ -126,7 +126,7 @@ const Menu = ({ id }: Props) => {
         </nav>
       </div>
       <div className={S["bottom"]}>
-        <LogoIcon height="33px" />
+        <LogoText height="20px" />
       </div>
     </div>
   );

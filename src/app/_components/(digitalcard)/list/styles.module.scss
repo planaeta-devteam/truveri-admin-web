@@ -1,7 +1,10 @@
 .wrap {
-  margin-top: 60px;
+  margin-top: 30px;
 
+  .signin {
+    color: $--primary-600;
+  }
   .signout {
-    color: $--gray-300;
+    color: $--gray-400;
   }
 }

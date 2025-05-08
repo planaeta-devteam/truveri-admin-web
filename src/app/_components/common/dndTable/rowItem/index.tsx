@@ -39,7 +39,8 @@ const RowItem = <T,>({
     position: isDragging ? "relative" : "inherit",
     zIndex: isDragging ? 1000 : 0,
     backdropFilter: isDragging ? "blur(2px)" : undefined,
-    backgroundColor: isDragging ? "#ffffff5e" : "#fff",
+    opacity: isDragging ? 0.5 : 1,
+    // backgroundColor: isDragging ? "#ffffff5e" : "inherit",
     boxShadow: isDragging ? "0 0 7px rgb(228, 228, 228)" : undefined,
   };
 

@@ -1,8 +1,6 @@
-import bcrypt from "bcrypt";
 import axios from "axios";
 import APIS from "@/utils/apis";
 import { authGet } from "@/utils/axios/axios.common";
-import { bcryptGenerator } from "@/utils/serverAction";
 
 export interface UserLoginParamsType {
   loginId: string;
@@ -18,8 +16,6 @@ export const userLogin = async ({
   loginId,
   password,
 }: UserLoginParamsType): Promise<LoginType> => {
-  console.log(await bcryptGenerator(password));
-
   const response = await axios({
     url: `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}${APIS.LOGIN.endpoint}`,
     method: "POST",

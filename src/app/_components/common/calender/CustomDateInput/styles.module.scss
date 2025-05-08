@@ -2,13 +2,19 @@
   &-target {
     @include flex($justify: stretch);
     @include inputBox;
-    height: 40px;
+    height: 48px;
+
+    &.disabled {
+      background-color: $--border-300;
+    }
 
     &.readOnly {
       cursor: default;
     }
 
-    &.date-open {
+    &.date-open,
+    &:not(.disabled):not(.readOnly):hover {
+      color: $--primary-600;
       border-color: $--primary-600;
     }
 
@@ -18,8 +24,13 @@
       border: none;
       flex-grow: 0;
       flex-shrink: 1;
-      @include in-2-R;
       cursor: inherit;
+      background-color: inherit;
+      @include in-1-R;
+
+      &::placeholder {
+        color: $--gray-400;
+      }
 
       &.time {
         min-width: 100px;

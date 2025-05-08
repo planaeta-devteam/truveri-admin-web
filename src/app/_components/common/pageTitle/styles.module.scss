@@ -1,4 +1,5 @@
 .title_wrap {
+  height: 48px;
   @include flex($justify: space-between);
 
   > .page_title {

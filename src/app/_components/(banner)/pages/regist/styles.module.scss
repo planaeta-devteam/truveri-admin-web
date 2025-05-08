@@ -1,15 +1,26 @@
 .form {
-  margin-top: 60px;
+  width: 100%;
+  margin-top: 30px;
+  padding: 36px 30px;
+  background-color: $--base-white;
+  border: 1px solid $--border;
+  border-radius: 4px;
 
   &-wrap {
-    @include flex($direction: column, $align: stretch, $gap: 20px);
+    @include flex($direction: column, $align: stretch, $gap: 26px);
 
     .row {
-      @include flex($justify: flex-start, $align: stretch, $gap: 120px);
+      @include flex($justify: flex-start, $align: stretch, $gap: 26px 120px);
+      // flex-wrap: wrap;
     }
 
     .visibleInput,
     .periodInput {
+      @include flex($gap: 12px);
+    }
+
+    .calenderWrap {
+      width: 100%;
       @include flex($gap: 10px);
     }
 
@@ -19,7 +30,7 @@
   }
 
   .handler {
-    margin-top: 60px;
+    margin-top: 32px;
     @include flex($gap: 10px);
   }
 }

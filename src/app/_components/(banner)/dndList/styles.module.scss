@@ -1,0 +1,87 @@
+.tableWrap {
+  margin-top: 30px;
+}
+
+.reorder {
+  @include B-3-M;
+
+  &-target {
+    display: block;
+    height: 100%;
+    @include flex;
+    color: $--gray-500;
+
+    &:hover {
+      color: $--primary-600;
+    }
+
+    &:active {
+      color: $--primary-800;
+    }
+  }
+}
+
+.displayed {
+  @include B-3-M;
+
+  &-Y {
+    color: $--primary-600;
+  }
+
+  &-N {
+    color: $--gray-300;
+  }
+}
+
+.thumbnail {
+  position: relative;
+  width: 90px;
+  height: auto;
+  aspect-ratio: $--banner-ratio;
+  margin: auto;
+  border: 1px solid $--border-300;
+  border-radius: 2px;
+  background-color: $--base-white;
+}
+
+.modify,
+.delete {
+  width: 75px;
+  height: 30px;
+  border-radius: 2px;
+  border: 1px solid $--border-700;
+  color: $--gray-500;
+  @include flex($gap: 4px);
+  @include btn_3_M;
+
+  &:is(.modify) {
+    &:hover {
+      color: $--primary-600;
+      border: 1px solid $--primary-600;
+      background-color: $--base-white;
+      cursor: pointer;
+    }
+
+    &:active {
+      background-color: $--primary-100;
+    }
+  }
+  &:is(.delete) {
+    &:hover {
+      color: $--error-500;
+      border: 1px solid $--error-500;
+      background-color: $--base-white;
+      cursor: pointer;
+    }
+
+    &:active {
+      background-color: $--error-50;
+    }
+  }
+}
+
+.noData {
+  @include flex;
+  @include B-3-M;
+  height: 140px;
+}

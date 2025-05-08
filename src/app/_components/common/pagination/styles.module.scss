@@ -1,11 +1,11 @@
 .paginationBox {
   gap: 10px;
   @include flex(_, center, center);
-  padding: 14px 0;
+  margin-top: 14px;
   .firstPageBtn {
     cursor: pointer;
     @include flex(_, center, center);
-    color: $--gray-600;
+    color: $--gray-400;
     &:hover {
       color: $--primary-600;
     }
@@ -18,7 +18,7 @@
     .pageClassName {
       width: 28px;
       height: 28px;
-      color: $--gray-600;
+      color: $--gray-400;
       @include flex();
       cursor: pointer;
       border-radius: 4px;
@@ -41,7 +41,7 @@
       height: 28px;
       rotate: 180deg;
       cursor: pointer;
-      color: $--gray-600;
+      color: $--gray-400;
       &:hover {
         color: $--primary-600;
       }
@@ -51,7 +51,7 @@
       width: 28px;
       height: 28px;
       cursor: pointer;
-      color: $--gray-600;
+      color: $--gray-400;
       &:hover {
         color: $--primary-600;
       }
@@ -63,7 +63,7 @@
     rotate: 180deg;
     height: 100%;
     @include flex(_, center, center);
-    color: $--gray-600;
+    color: $--gray-400;
     &:hover {
       color: $--primary-600;
     }

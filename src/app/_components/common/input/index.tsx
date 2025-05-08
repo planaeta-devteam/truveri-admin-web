@@ -7,6 +7,7 @@ import {
 import S from "./styles.module.scss";
 import { forwardRef, useRef } from "react";
 import Calendar from "../calender";
+import { UploadIcon } from "@icons/index";
 
 export const TextInput = forwardRef<HTMLInputElement, BaseInputProps>(
   (
@@ -93,28 +94,38 @@ export const RadioBtn = forwardRef<HTMLInputElement, RadioInputProps>(
 export const CalenderInput = forwardRef<
   HTMLInputElement,
   CalendarInputProps<Date | null>
->(({ value, onChange, error, startDate, endDate, disabled, readOnly }, ref) => (
-  <Calendar
-    date={value}
-    minDate={startDate}
-    maxDate={endDate}
-    setDate={(v) => onChange(v)}
-    error={!!error}
-    disabled={disabled}
-    readOnly={readOnly}
-  />
-));
+>(
+  (
+    {
+      value,
+      onChange,
+      error,
+      startDate,
+      endDate,
+      disabled,
+      readOnly,
+      placeholder,
+    },
+    ref
+  ) => (
+    <Calendar
+      date={value}
+      minDate={startDate}
+      maxDate={endDate}
+      setDate={(v) => onChange(v)}
+      error={!!error}
+      disabled={disabled}
+      readOnly={readOnly}
+      placeholder={placeholder}
+      ref={ref}
+    />
+  )
+);
 
 export const FileInput = forwardRef<
   HTMLInputElement,
   BaseInputProps<File | string | null>
 >(({ onChange, onBlur, error, label, value, id, ...rest }, ref) => {
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  const handleClickText = () => {
-    fileInputRef.current?.click(); // ✅ 텍스트 영역 클릭 시 파일 input 열기
-  };
-
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files?.[0]) {
       onChange(e.target.files[0]);
@@ -126,21 +137,22 @@ export const FileInput = forwardRef<
   return (
     <label
       htmlFor={id}
-      className={`${S["fileWrap"]} ${rest.disabled ? S["disabled"] : ""}`}
-      style={{ cursor: rest.readOnly || rest.disabled ? "default" : "pointer" }}
+      className={`${S["fileWrap"]} ${value ? S["active"] : ""} ${
+        rest.readOnly ? S["readOnly"] : ""
+      } ${!value ? S["placeholder"] : ""} ${error ? S["error"] : ""}`}
+      style={{ cursor: rest.readOnly || rest.readOnly ? "default" : "pointer" }}
     >
-      <input
-        type="text"
-        className={`${S["input"]}  ${error ? S["error"] : ""}`}
-        value={(isFile ? value?.name : value) || ""}
-        readOnly
-        placeholder="파일을 선택해 주세요."
-        onClick={handleClickText}
-      />
+      {isFile
+        ? value?.name
+        : value || (
+            <>
+              <UploadIcon />
+              <span>파일업로드</span>
+            </>
+          )}
       <input
         type="file"
         id={id}
-        ref={fileInputRef}
         onChange={handleChange}
         onBlur={onBlur}
         style={{
@@ -149,7 +161,6 @@ export const FileInput = forwardRef<
         disabled={rest.readOnly}
         {...rest}
       />
-      <div className={S["btn"]}>파일업로드</div>
     </label>
   );
 });

@@ -27,7 +27,7 @@ interface TableProps<T extends Identifiable> {
   fixedRowCount?: number;
   height?: string;
   onRowClick?: (row: T, index: number) => void;
-  noDataText?: string;
+  noData?: React.ReactNode;
   isLoading?: boolean;
   tdPadding?: string;
   handleDragEnd: (event: DragEndEvent) => void;
@@ -39,7 +39,7 @@ const DndTable = <T extends Identifiable>({
   fixedRowCount,
   height,
   onRowClick,
-  noDataText,
+  noData,
   isLoading,
   tdPadding,
   handleDragEnd,
@@ -115,7 +115,7 @@ const DndTable = <T extends Identifiable>({
       }}
     >
       <td colSpan={columns.length}>
-        {isLoading ? "로딩중..." : noDataText || "데이터가 없습니다."}
+        {isLoading ? "로딩중..." : noData || "데이터가 없습니다."}
       </td>
     </tr>
   );

@@ -8,72 +8,57 @@ import Table from "../../common/table";
 import Pagination from "../../common/pagination";
 import S from "./styles.module.scss";
 import { PageSearchParams } from "@/types/params";
+import { useQuery } from "@tanstack/react-query";
+import APIS from "@/utils/apis";
+import { DigitalCardType, getDigitalCardList } from "@/service/photocard";
+import useDataPageLoading from "@/hooks/useDataPageLoading";
 
 interface Props {
   page: string;
-  searchParams?: PageSearchParams;
+  searchParams: PageSearchParams;
 }
 const DigitalCardList = ({ page, searchParams }: Props) => {
   const router = useRouter();
   const pathname = usePathname();
-  const userList = [
-    {
-      id: 1,
-      createDate: new Date("2025.03.03"),
-      createdUser: {
-        name: "example1111",
-        signout: false,
-      },
-      digitalcardName:
-        "디지털카드명 노출 영역입니다. 영역 초과시 말줄임 됩니다.디지털카드명 노출 영역입니다. 영역 초과시 말줄임 됩니다.디지털카드명 노출 영역입니다. 영역 초과시 말줄임 됩니다.",
-    },
-    {
-      id: 2,
-      createDate: new Date("2025.03.03"),
-      createdUser: {
-        name: "example222",
-        signout: true,
-      },
-      digitalcardName:
-        "디지털카드명 노출 영역입니다. 영역 초과시 말줄임 됩니다.",
-    },
-    {
-      id: 3,
-      createDate: new Date("2025.03.03"),
-      createdUser: {
-        name: "example333",
-        signout: false,
-      },
-      digitalcardName:
-        "디지털카드명 노출 영역입니다. 영역 초과시 말줄임 됩니다.",
-    },
-  ];
 
-  const totalCount = 60;
-  const LISTCOUNT = userList.length;
+  const { data, isLoading } = useQuery({
+    queryKey: [APIS.DIGITALCARD_LIST.queryKey, searchParams],
+    queryFn: () => getDigitalCardList(searchParams),
+  });
 
-  const columns: TableColumnsType<(typeof userList)[0]>[] = [
+  useDataPageLoading(isLoading);
+
+  const totalCount = data?.totalCount || 0;
+  const listData = data?.data;
+  const LISTCOUNT = 10;
+
+  const columns: TableColumnsType<DigitalCardType>[] = [
     {
       header: "생성일자",
-      key: "createDate",
-      width: "200px",
-      render: (_row, index) => (
-        <span>{formatDateTime(_row.createDate).formattedDate}</span>
-      ),
+      key: "createdAt",
+      width: "300px",
+      render: (_row, index) => {
+        const { formattedDate, formattedTime } = formatDateTime(_row.createdAt);
+        return (
+          <span>
+            {formattedDate} {formattedTime}
+          </span>
+        );
+      },
     },
     {
       header: "디지털카드명",
-      key: "digitalcardName",
-      width: "200px",
-      render: (_row, index) => <span>{_row.digitalcardName}</span>,
+      key: "title",
+      width: "820px",
+      render: (_row, index) => <span>{_row.title}</span>,
     },
     {
       header: "생성회원",
-      key: "createdUser",
-      width: "200px",
+      key: "loginId",
+      width: "300px",
       render: (_row, index) => (
-        <span className={_row.createdUser.signout ? S["signout"] : ""}>
-          {_row.createdUser.name}
+        <span className={_row.isDeletedUser ? S["signout"] : S["signin"]}>
+          {_row.loginId}
         </span>
       ),
     },
@@ -88,11 +73,13 @@ const DigitalCardList = ({ page, searchParams }: Props) => {
 
   return (
     <div className={S["wrap"]}>
-      <ListTotal total={10} />
+      <ListTotal total={totalCount} />
       <Table
+        isLoading={isLoading}
         columns={columns}
         fixedRowCount={10}
-        data={userList}
+        height="760px"
+        data={listData || []}
         onRowClick={(row) => router.push(`/digitalcard/${row.id}`)}
       />
       <Pagination

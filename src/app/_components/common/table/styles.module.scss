@@ -3,8 +3,8 @@
   flex-direction: column;
   justify-content: stretch;
   align-items: flex-start;
-  border: 1px solid $--border;
-  border-radius: 10px;
+  border: 1px solid $--border-500;
+  border-radius: 4px;
   position: relative;
   overflow: auto;
   width: 100%;
@@ -18,9 +18,10 @@
     text-align: center;
     border-collapse: collapse;
     height: 100%;
-    clip-path: inset(0 round 10px);
+
     .thead {
       background-color: $--bg-gray;
+      border-bottom: 1px solid $--border-500;
       tr {
         margin: 0;
         color: $--gray-900;
@@ -44,7 +45,7 @@
       background-color: $--base-white;
       tr {
         margin: 0;
-        border-bottom: 1px solid $--border;
+        border-bottom: 1px solid $--border-300;
         color: $--gray-900;
         @include B_3_M;
         &:hover {

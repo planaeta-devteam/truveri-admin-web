@@ -9,6 +9,8 @@
     @include flex;
     background: url("/assets/images/login_bg.png") center center no-repeat;
     background-size: cover;
+    color: $--base-white;
+
     > svg {
       filter: drop-shadow(0px 0px 50px #00000066);
     }
@@ -45,5 +47,28 @@
     right: 0;
     width: 30dvw;
     height: auto;
+  }
+}
+
+.submit {
+  width: 100%;
+  height: 50px;
+  @include flex;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: -0.02rem;
+  text-align: center;
+  color: $--base-white;
+  background-color: $--primary-600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: $--primary-400;
+  }
+
+  &:active {
+    background-color: $--primary-700;
   }
 }

@@ -99,8 +99,8 @@ const SelectBox = forwardRef(
 
           {!isDisabled && (
             <SelectboxArrowIcon
-              width={16}
-              height={16}
+              width={20}
+              height={20}
               className={`${S["select-target-arrow"]} ${isOpen ? S.open : ""}`}
             />
           )}

@@ -41,6 +41,7 @@ export const formatDateTime = (dateInput: Date | string | null) => {
 
   return {
     formattedDate: format(zonedDate, "yyyy.MM.dd", { timeZone: KST }),
-    formattedTime: format(zonedDate, "HH:mm:ss", { timeZone: KST }),
+    formattedTime: format(zonedDate, "HH:mm", { timeZone: KST }),
+    formattedFullTime: format(zonedDate, "HH:mm:ss", { timeZone: KST }),
   };
 };

@@ -4,10 +4,17 @@ import { Control } from "react-hook-form";
 import { Modal } from "../../common/modal";
 import { useRouter } from "next/navigation";
 import Button from "../../common/button";
+import { BannerDetailType } from "@/service/banner";
 
-const RegistCancelBtn = ({ control }: { control: Control<BannerFormType> }) => {
+const RegistCancelBtn = ({
+  control,
+  detailData,
+}: {
+  control: Control<BannerFormType>;
+  detailData?: BannerDetailType;
+}) => {
   const router = useRouter();
-  const hasChanges = useHasBannerChanges(control);
+  const hasChanges = useHasBannerChanges(control, detailData);
 
   const handleCancel = () => {
     if (hasChanges) {
@@ -25,7 +32,8 @@ const RegistCancelBtn = ({ control }: { control: Control<BannerFormType> }) => {
   return (
     <Button
       type="LINE"
-      width="120px"
+      width="160px"
+      color="GRAY"
       onClick={(e) => {
         e.preventDefault();
         handleCancel();

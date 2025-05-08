@@ -26,6 +26,7 @@ const DateInput = ({
       disabled={isPeriodUnlimited}
       error={error}
       readOnly={readOnly}
+      placeholder="0000-00-00"
     />
   );
 };

@@ -7,7 +7,8 @@ const getQueryClient = () => {
     defaultOptions: {
       queries: {
         staleTime: STALE_TIME,
-        retry: 0,
+        retry: 1,
+        refetchOnWindowFocus: true,
       },
     },
   });
