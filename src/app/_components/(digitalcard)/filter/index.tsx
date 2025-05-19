@@ -14,8 +14,7 @@ import {
   SubmitHandler,
   useForm,
 } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { DigitalcardFilterType, digitalcardFilterSchema } from "@/types/filter";
+import { DigitalcardFilterType } from "@/types/filter";
 import Button from "../../common/button";
 import DateInput from "../dateInput";
 import { PageSearchParams } from "@/types/params";
@@ -32,18 +31,20 @@ const DigitalCardFilter = ({ searchParams }: Props) => {
   const setDefaultValue = () => {
     const newVal = { ...DIGITALCARD_FILTER_DEFAULT_VALUE };
     const query = new URLSearchParams(searchParams);
-    const search = query.get("search");
+    const searchKeyword = query.get("searchKeyword");
     const searchType = query.get("searchType");
-    if (search && searchType) {
-      newVal.searchKeyword = search;
-      // newVal.type = DIGITALCARD_SEARCH_TYPE_FILTER[searchType]
+    if (searchKeyword && searchType) {
+      newVal.searchKeyword = searchKeyword;
     }
+    const startDate = query.get("startDate");
+    const endDate = query.get("endDate");
+    if (startDate) newVal.startDate = new Date(startDate);
+    if (endDate) newVal.endDate = new Date(endDate);
 
     return newVal;
   };
   const methods = useForm<DigitalcardFilterType>({
     mode: "onChange",
-    resolver: zodResolver(digitalcardFilterSchema),
     defaultValues: setDefaultValue(),
     shouldFocusError: true,
   });
@@ -70,6 +71,15 @@ const DigitalCardFilter = ({ searchParams }: Props) => {
     searchParams.set("page", String(1));
 
     router.push(pathname + "?" + searchParams);
+  };
+
+  const handleReset = () => {
+    reset({
+      searchType: DIGITALCARD_SEARCH_TYPE_FILTER[0],
+      searchKeyword: "",
+      startDate: null,
+      endDate: null,
+    });
   };
 
   return (
@@ -137,7 +147,7 @@ const DigitalCardFilter = ({ searchParams }: Props) => {
             type="LINE"
             width="160px"
             color="GRAY"
-            onClick={() => reset()}
+            onClick={() => handleReset()}
             text="초기화"
           />
           <Button type="FILL" width="160px" submit text="검색" />

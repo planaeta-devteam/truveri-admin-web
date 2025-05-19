@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import S from "./styles.module.scss";
 import { useRouter } from "next/navigation";
@@ -20,6 +20,7 @@ const ERROR_MSG = {
 };
 
 const LoginPage = () => {
+  const [isLoding, setIsLoading] = useState(false);
   const router = useRouter();
 
   const {
@@ -63,6 +64,7 @@ const LoginPage = () => {
   });
 
   const onSubmit: SubmitHandler<UserLoginParamsType> = async (data) => {
+    setIsLoading(true);
     try {
       const auth = await userLogin(data);
 
@@ -77,6 +79,7 @@ const LoginPage = () => {
         title: "로그인 완료",
         timer: 1000,
         callBack: () => {
+          setIsLoading(false);
           router.push(MENU_LIST[0].path);
         },
       });
@@ -97,6 +100,7 @@ const LoginPage = () => {
           });
         }
       }
+      setIsLoading(false);
     }
   };
 
@@ -126,7 +130,7 @@ const LoginPage = () => {
             />
           </div>
 
-          <button className={S["submit"]} type="submit">
+          <button className={S["submit"]} type="submit" disabled={isLoding}>
             로그인
           </button>
         </div>

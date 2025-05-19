@@ -7,12 +7,32 @@ const QUERY_KEYS = {
   BANNER_LIST: "bannerList",
   BANNER_DETAIL: "bannerDetail",
   DIGITALCARD_LIST: "digitalcardList",
+  DIGITALCARD_DETAIL: "digitalcardDetail",
+  DIGITALCARD_EXTRA: "digitalcardExtra",
+  DIGITALCARD_HISTORY: "digitalcardHistory",
+  DIGITALCARD_REQUESTS: "digitalcardRequests",
 };
 
 const DIGITALCARD_APIS = {
   DIGITALCARD_LIST: {
     endpoint: "/v1/admin-digital-card/admin/digital-card",
     queryKey: QUERY_KEYS.DIGITALCARD_LIST,
+  },
+  DIGITALCARD_DETAIL: {
+    endpoint: "/v1/admin-digital-card/card/",
+    queryKey: QUERY_KEYS.DIGITALCARD_DETAIL,
+  },
+  DIGITALCARD_EXTRA: {
+    endpoint: "/v1/admin-digital-card/extra/",
+    queryKey: QUERY_KEYS.DIGITALCARD_EXTRA,
+  },
+  DIGITALCARD_HISTORY: {
+    endpoint: "/v1/admin-digital-card/history/",
+    queryKey: QUERY_KEYS.DIGITALCARD_HISTORY,
+  },
+  DIGITALCARD_REQUESTS: {
+    endpoint: "/v1/admin-digital-card/requests/",
+    queryKey: QUERY_KEYS.DIGITALCARD_REQUESTS,
   },
 } as const;
 

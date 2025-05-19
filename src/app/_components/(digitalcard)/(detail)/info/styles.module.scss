@@ -1,25 +1,39 @@
-.container {
-  width: 100%;
+.title {
+  @include B_1_M;
+  color: $--base-black;
+}
 
-  .title {
-    @include H_3_M;
-  }
+.infoWrap {
+  margin-top: 20px;
+  // height: calc(100% - 20px - 18px);
+  // min-width: max-content;
 
   .info {
-    margin-top: 30px;
-
-    @include flex($direction: column, $align: flex-start, $gap: 10px);
+    @include flex($direction: column, $align: flex-start, $gap: 16px);
 
     > li {
       @include flex($gap: 10px);
+      color: $--gray-700;
+
+      &.thumbnail {
+        position: relative;
+        width: 404px;
+        aspect-ratio: 1/1;
+        border: 1px solid $--border-300;
+        img {
+          object-fit: contain;
+          background-color: $--gray-50;
+        }
+      }
 
       > label {
-        min-width: 100px;
-        @include B_2_M;
+        min-width: 120px;
+        @include B_3_M;
+        color: $--gray-500;
       }
 
       > p {
-        @include B_2_R;
+        @include B_3_R;
       }
     }
   }

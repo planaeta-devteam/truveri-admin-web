@@ -1,3 +1,5 @@
+"use client";
+
 import { ReactNode, useEffect, useRef } from "react";
 import S from "./styles.module.scss";
 

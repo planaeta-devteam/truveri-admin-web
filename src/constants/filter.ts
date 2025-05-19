@@ -1,3 +1,5 @@
+import { DigitalcardFilterType } from "@/types/filter";
+
 export const DIGITALCARD_SEARCH_TYPE_FILTER = [
   {
     id: "title",
@@ -6,7 +8,7 @@ export const DIGITALCARD_SEARCH_TYPE_FILTER = [
   { id: "loginId", name: "생성회원" },
 ];
 
-export const DIGITALCARD_FILTER_DEFAULT_VALUE = {
+export const DIGITALCARD_FILTER_DEFAULT_VALUE: DigitalcardFilterType = {
   searchType: DIGITALCARD_SEARCH_TYPE_FILTER[0],
   searchKeyword: "",
   startDate: null,

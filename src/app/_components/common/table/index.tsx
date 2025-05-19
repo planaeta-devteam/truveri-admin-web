@@ -1,4 +1,6 @@
-import React, { useEffect, useState } from "react";
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
 import S from "./styles.module.scss";
 import { TableColumnsType } from "@/types/table";
 
@@ -23,6 +25,7 @@ const Table = <T,>({
   isLoading,
   tdPadding,
 }: TableProps<T>) => {
+  const isDraggingRef = useRef(false);
   const [rowHeight, setRowHeight] = useState<number>();
 
   useEffect(() => {
@@ -125,7 +128,16 @@ const Table = <T,>({
                       ? { height: `${rowHeight}px` }
                       : {}),
                   }}
-                  onClick={() => onRowClick?.(row, rowIndex)}
+                  onMouseDown={() => {
+                    isDraggingRef.current = false;
+                  }}
+                  onMouseMove={() => {
+                    isDraggingRef.current = true;
+                  }}
+                  onClick={() => {
+                    if (isDraggingRef.current) return;
+                    onRowClick?.(row, rowIndex);
+                  }}
                 >
                   {columns.map((column) => renderCell(row, column, rowIndex))}
                 </tr>

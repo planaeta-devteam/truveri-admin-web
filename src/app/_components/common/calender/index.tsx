@@ -1,3 +1,5 @@
+"use client";
+
 import DatePicker from "react-datepicker";
 import { ko } from "date-fns/locale";
 import { getDay, setSeconds, setMinutes, setHours, format } from "date-fns";

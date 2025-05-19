@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useId, useState } from "react";
 import S from "./styles.module.scss";
 import { TableColumnsType } from "@/types/table";

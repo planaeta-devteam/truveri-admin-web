@@ -1,54 +1,83 @@
+"use client";
+
 import S from "./styles.module.scss";
+import { useQuery } from "@tanstack/react-query";
+import APIS from "@/utils/apis";
+import {
+  GetDigitalCardDetailType,
+  getDigitalCardDetail,
+} from "@/service/photocard";
+import Image from "next/image";
+import { formatDateTime } from "@/utils/format";
+import React from "react";
+import { DIGITALCARD_INFO } from "@/constants/digitalcard";
+import useDataPageLoading from "@/hooks/useDataPageLoading";
+import NoData from "../noData";
 
-type DetailData = {
-  creater: string;
-  createDate: Date;
-  productName: string;
-  writer: string;
-  productSize: string;
-  material: string;
-  contact: string;
-};
+interface Props {
+  id: string;
+}
+const DetailInfo = ({ id }: Props) => {
+  const { data, isLoading, isError } = useQuery({
+    queryKey: [APIS.DIGITALCARD_DETAIL.queryKey, id],
+    queryFn: () => getDigitalCardDetail(Number(id)),
+  });
+  useDataPageLoading(isLoading);
 
-const DIGITALCARD_INFO: Record<keyof DetailData, string> = {
-  creater: "생성자",
-  createDate: "생성일",
-  productName: "작품명",
-  writer: "작가",
-  productSize: "작품크기",
-  material: "재료",
-  contact: "컨택트",
-};
+  const setView = (key: keyof GetDigitalCardDetailType) => {
+    const val = data?.[key];
 
-const DetailInfo = () => {
-  const DETAIL_MOCK: DetailData = {
-    creater: "example1234",
-    createDate: new Date(),
-    productName: "항아리",
-    writer: "김환기",
-    productSize: "60cm x 91.5cm",
-    material: "판화",
-    contact: "example@email.com",
+    if (!val) return;
+
+    if (key === "createdAt") {
+      const formattedDate = formatDateTime(val as string);
+      return (
+        <li>
+          <label>{DIGITALCARD_INFO[key]}</label>
+          <p>
+            {formattedDate.formattedDate + " " + formattedDate.formattedTime}
+          </p>
+        </li>
+      );
+    }
+
+    if (key === "thumbnailImageUrl") {
+      return (
+        <li className={S["thumbnail"]}>
+          <Image src={val as string} alt="thumbnail" fill />
+        </li>
+      );
+    }
+
+    return (
+      <li>
+        <label>{DIGITALCARD_INFO[key]}</label>
+        <p>{typeof val === "string" ? val : val.join(",")}</p>
+      </li>
+    );
   };
 
-  return (
-    <div className={S["container"]}>
+  return isLoading ? (
+    <div>Loading ...</div>
+  ) : isError ? (
+    <NoData txt="잠시 후 다시 시도해주세요." />
+  ) : !data ? (
+    <NoData txt="데이터가 없습니다." />
+  ) : (
+    <>
       <h3 className={S["title"]}>기본정보</h3>
-      <ul className={S["info"]}>
-        {(Object.keys(DIGITALCARD_INFO) as Array<keyof DetailData>).map(
-          (key) => (
-            <li key={key}>
-              <label>{DIGITALCARD_INFO[key]}</label>
-              <p>
-                {key === "createDate"
-                  ? DETAIL_MOCK[key].toLocaleDateString()
-                  : DETAIL_MOCK[key]}
-              </p>
-            </li>
-          )
-        )}
-      </ul>
-    </div>
+      <div className={S["infoWrap"]}>
+        <ul className={S["info"]}>
+          {(
+            Object.keys(DIGITALCARD_INFO) as Array<
+              keyof GetDigitalCardDetailType
+            >
+          ).map((key) => (
+            <React.Fragment key={key}>{setView(key)}</React.Fragment>
+          ))}
+        </ul>
+      </div>
+    </>
   );
 };
 

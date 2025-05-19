@@ -1,3 +1,4 @@
+import { PageSearchParams } from "@/types/params";
 import { format, toZonedTime } from "date-fns-tz";
 
 interface DateFormatPropsType {
@@ -45,3 +46,38 @@ export const formatDateTime = (dateInput: Date | string | null) => {
     formattedFullTime: format(zonedDate, "HH:mm:ss", { timeZone: KST }),
   };
 };
+
+export function getQueryObjectFromSearchParams(
+  rawParams: Record<string, string | string[] | undefined>
+): Record<string, string> {
+  const filtered: Record<string, string> = {};
+
+  for (const key in rawParams) {
+    if (key === "page") continue; // ✅ page는 제외
+
+    const value = rawParams[key];
+
+    if (typeof value === "string" && value.trim() !== "") {
+      filtered[key] = value;
+    } else if (Array.isArray(value) && value[0]?.trim()) {
+      filtered[key] = value[0];
+    }
+  }
+
+  return Object.fromEntries(
+    Object.entries(filtered).sort(([a], [b]) => a.localeCompare(b))
+  );
+}
+
+export function pickFields<T extends object, K extends keyof T>(
+  source: T,
+  keys: K[]
+): Pick<T, K> {
+  const result = {} as Pick<T, K>;
+  keys.forEach((key) => {
+    if (key in source) {
+      result[key] = source[key];
+    }
+  });
+  return result;
+}

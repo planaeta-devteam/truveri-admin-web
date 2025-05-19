@@ -2,6 +2,7 @@ import { TableColumnsType } from "@/types/table";
 import { UniqueIdentifier } from "@dnd-kit/core";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { useRef } from "react";
 
 interface Props<T> {
   id: number | string;
@@ -23,6 +24,7 @@ const RowItem = <T,>({
   columns,
   tdPadding,
 }: Props<T>) => {
+  const isDraggingRef = useRef(false);
   const {
     attributes,
     listeners,
@@ -52,7 +54,16 @@ const RowItem = <T,>({
         cursor: onRowClick ? "pointer" : undefined,
         ...(fixedRowCount && rowHeight ? { height: `${rowHeight}px` } : {}),
       }}
-      onClick={() => onRowClick?.(row, rowIndex)}
+      onMouseDown={() => {
+        isDraggingRef.current = false;
+      }}
+      onMouseMove={() => {
+        isDraggingRef.current = true;
+      }}
+      onClick={() => {
+        if (isDraggingRef.current) return;
+        onRowClick?.(row, rowIndex);
+      }}
     >
       {columns.map((column, index) => {
         const cellContent =

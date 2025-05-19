@@ -1,7 +1,7 @@
 "use client";
 
 import { TableColumnsType } from "@/types/table";
-import { formatDateTime } from "@/utils/format";
+import { formatDateTime, getQueryObjectFromSearchParams } from "@/utils/format";
 import { usePathname, useRouter } from "next/navigation";
 import ListTotal from "../../common/listTotal";
 import Table from "../../common/table";
@@ -14,15 +14,19 @@ import { DigitalCardType, getDigitalCardList } from "@/service/photocard";
 import useDataPageLoading from "@/hooks/useDataPageLoading";
 
 interface Props {
-  page: string;
   searchParams: PageSearchParams;
 }
-const DigitalCardList = ({ page, searchParams }: Props) => {
+const DigitalCardList = ({ searchParams }: Props) => {
   const router = useRouter();
   const pathname = usePathname();
+  const page = searchParams.page;
 
-  const { data, isLoading } = useQuery({
-    queryKey: [APIS.DIGITALCARD_LIST.queryKey, searchParams],
+  const { data, isLoading, isFetching } = useQuery({
+    queryKey: [
+      APIS.DIGITALCARD_LIST.queryKey,
+      getQueryObjectFromSearchParams(searchParams),
+      page,
+    ],
     queryFn: () => getDigitalCardList(searchParams),
   });
 
@@ -80,6 +84,7 @@ const DigitalCardList = ({ page, searchParams }: Props) => {
         fixedRowCount={10}
         height="760px"
         data={listData || []}
+        noDataText="데이터가 없습니다."
         onRowClick={(row) => router.push(`/digitalcard/${row.id}`)}
       />
       <Pagination

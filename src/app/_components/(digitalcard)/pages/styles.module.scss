@@ -1,0 +1,55 @@
+.container {
+  flex: 1;
+  @include flex($justify: stretch, $align: stretch, $gap: 32px);
+  margin-top: 30px;
+  padding: 34px 42px;
+  background-color: $--base-white;
+  border: 1px solid $--border-500;
+  border-radius: 4px;
+  height: 100%;
+}
+
+.left {
+  flex: 1;
+  min-height: 100%;
+  height: fit-content;
+}
+
+.right {
+  flex: 1;
+  @include flex($direction: column, $align: flex-start, $justify: flex-start);
+
+  .tabbar {
+    @include flex($justify: flex-start, $align: flex-end);
+
+    .tab {
+      display: inline-block;
+      width: 170px;
+      height: 42px;
+      @include flex;
+      border-width: 1px 1px 0px 1px;
+      border-style: solid;
+      border-color: $--border-500;
+      border-radius: 4px 4px 0 0;
+      @include B_2_M;
+      color: $--gray-300;
+      background-color: $--gray-50;
+
+      &.active {
+        border: none;
+        background-color: $--primary-600;
+        color: $--base-white;
+        @include B_2_B;
+      }
+    }
+  }
+
+  .tabView {
+    width: 100%;
+    flex: 1;
+    overflow: auto;
+    border: 1px solid $--border-500;
+    border-radius: 0 4px 4px 4px;
+    padding: 34px 43px;
+  }
+}

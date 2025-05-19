@@ -1,28 +1,39 @@
-.container {
-  padding: 30px;
+.info {
+  @include flex(
+    $direction: column,
+    $justify: flex-start,
+    $align: flex-start,
+    $gap: 16px
+  );
 
-  .info {
-    @include flex(
-      $direction: column,
-      $justify: flex-start,
-      $align: flex-start,
-      $gap: 10px
-    );
-    > li {
-      @include flex($justify: flex-start, $gap: 10px);
+  > li {
+    width: 100%;
+    @include flex($justify: flex-start, $align: flex-start, $gap: 10px);
 
-      > label {
-        display: inline-block;
-        min-width: 100px;
+    > label {
+      @include flex($justify: flex-start);
+      width: 120px;
+      flex-shrink: 0;
+      @include B-3-M;
+      color: $--gray-500;
+    }
+
+    .value {
+      flex: 1;
+      min-width: 0;
+      white-space: pre-line;
+
+      p {
+        @include B-3-R;
+
+        &.list:not(:first-child) {
+          margin-top: 6px;
+        }
       }
+    }
 
-      > .list {
-        @include flex($justify: flex-start, $gap: 20px);
-      }
-
-      a:hover {
-        color: $--primary-600;
-      }
+    a:hover {
+      color: $--primary-600;
     }
   }
 }

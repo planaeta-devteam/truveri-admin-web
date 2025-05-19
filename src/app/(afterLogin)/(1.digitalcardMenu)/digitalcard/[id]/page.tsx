@@ -1,52 +1,47 @@
-import DetailInfo from "@/app/_components/(digitalcard)/(detail)/info";
-import CardInfo from "@/app/_components/(digitalcard)/(detail)/cardInfo";
-import PageContainer from "@/app/_components/common/pageContainer";
 import PageTitle from "@/app/_components/common/pageTitle";
-import S from "./styles.module.scss";
+
 import { IdParams, PageSearchParams } from "@/types/params";
 import { redirect } from "next/navigation";
 import { DIGITALCARD_DETAIL_TAB } from "@/constants/filter";
-import Link from "next/link";
-import ModifyHistory from "@/app/_components/(digitalcard)/(detail)/modifyHistory";
-import OpenRequest from "@/app/_components/(digitalcard)/(detail)/openRequest";
+
+import getQueryClient from "@/utils/queryClient";
+import APIS from "@/utils/apis";
+import { getDigitalCardDetail, getDigitalCardExtra } from "@/service/photocard";
+import { HydrationBoundary, dehydrate } from "@tanstack/react-query";
+import { PageContainer } from "@/app/_components/common";
+import DigitalcardPage from "@/app/_components/(digitalcard)/pages";
 
 interface Props {
   params: IdParams;
   searchParams?: PageSearchParams;
 }
-const DigitalCardDetail = (params: Props) => {
+const DigitalCardDetail = async (params: Props) => {
   const nowTab = params.searchParams?.tab;
   const id = params.params.id;
 
   if (!nowTab)
     redirect(`/digitalcard/${id}?tab=${DIGITALCARD_DETAIL_TAB[0].id}`);
+
+  const qc = getQueryClient();
+
+  await Promise.all([
+    qc.prefetchQuery({
+      queryKey: [APIS.DIGITALCARD_DETAIL.queryKey, id],
+      queryFn: () => getDigitalCardDetail(Number(id)),
+    }),
+    qc.prefetchQuery({
+      queryKey: [APIS.DIGITALCARD_EXTRA.queryKey, id],
+      queryFn: () => getDigitalCardExtra(Number(id)),
+    }),
+  ]);
+
   return (
-    // <PageContainer>
-    //         </PageContainer>
-    <>
+    <PageContainer>
       <PageTitle title="디지털카드 상세 정보" />
-      <div className={S["container"]}>
-        <DetailInfo />
-        <div className={S["right"]}>
-          <div className={S["tabbar"]}>
-            {DIGITALCARD_DETAIL_TAB.map((tab) => (
-              <Link
-                key={tab.id}
-                className={`${S["tab"]} ${
-                  nowTab === tab.id ? S["active"] : ""
-                }`}
-                href={`/digitalcard/${id}?tab=${tab.id}`}
-              >
-                {tab.name}
-              </Link>
-            ))}
-          </div>
-          {nowTab === "added" && <CardInfo />}
-          {nowTab === "history" && <ModifyHistory />}
-          {nowTab === "request" && <OpenRequest />}
-        </div>
-      </div>
-    </>
+      <HydrationBoundary state={dehydrate(qc)}>
+        <DigitalcardPage id={id} nowTab={nowTab} />
+      </HydrationBoundary>
+    </PageContainer>
   );
 };
 
