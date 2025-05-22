@@ -5,12 +5,12 @@ import Link from "next/link";
 import S from "./styles.module.scss";
 import { usePathname } from "next/navigation";
 
+const tabList = Object.entries(USER_DETAIL_TAB);
 interface Props {
   tab: string;
 }
 const TabBar = ({ tab }: Props) => {
   const pathname = usePathname();
-  const tabList = Object.entries(USER_DETAIL_TAB);
 
   return (
     <div className={S["tabbar"]}>

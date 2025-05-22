@@ -6,7 +6,7 @@ const nextConfig = {
     prependData: `@import "src/styles/_variables.scss"; @import "src/styles/_mixin.scss"; @import "src/styles/_fonts.scss";`, // prependData 옵션 추가
   },
   images: {
-    formats: ["image/webp"],
+    formats: ["image/webp", "image/avif"],
     remotePatterns: [
       {
         protocol: "https",

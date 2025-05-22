@@ -6,9 +6,10 @@ import CardInfo from "@/app/_components/(digitalcard)/(detail)/cardInfo";
 import Link from "next/link";
 import ModifyHistory from "@/app/_components/(digitalcard)/(detail)/modifyHistory";
 import OpenRequest from "@/app/_components/(digitalcard)/(detail)/openRequest";
-import { DIGITALCARD_DETAIL_TAB } from "@/constants/filter";
 import { useLayoutEffect, useRef } from "react";
+import { DIGITALCARD_DETAIL_TAB } from "@/constants/menu";
 
+const tabList = Object.entries(DIGITALCARD_DETAIL_TAB);
 interface Props {
   id: string;
   nowTab: string;
@@ -30,21 +31,21 @@ const DigitalcardPage = ({ id, nowTab }: Props) => {
       </div>
       <div className={S["right"]} ref={rightRef}>
         <div className={S["tabbar"]}>
-          {DIGITALCARD_DETAIL_TAB.map((tab) => (
+          {tabList.map(([key, label]) => (
             <Link
-              key={tab.id}
-              className={`${S["tab"]} ${nowTab === tab.id ? S["active"] : ""}`}
-              href={`/digitalcard/${id}?tab=${tab.id}`}
+              key={key}
+              className={`${S["tab"]} ${nowTab === key ? S["active"] : ""}`}
+              href={`/digitalcard/${id}?tab=${key}`}
               replace={true}
             >
-              {tab.name}
+              {label}
             </Link>
           ))}
         </div>
         <div className={S["tabView"]}>
-          {nowTab === "added" && <CardInfo id={id} />}
-          {nowTab === "history" && <ModifyHistory id={id} />}
-          {nowTab === "request" && <OpenRequest id={id} />}
+          {nowTab === "ADDED" && <CardInfo id={id} />}
+          {nowTab === "HISTORY" && <ModifyHistory id={id} />}
+          {nowTab === "REQUEST" && <OpenRequest id={id} />}
         </div>
       </div>
     </div>

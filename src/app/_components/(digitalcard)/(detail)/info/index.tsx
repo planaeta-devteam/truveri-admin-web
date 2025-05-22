@@ -10,9 +10,14 @@ import {
 import Image from "next/image";
 import { formatDateTime } from "@/utils/format";
 import React from "react";
-import { DIGITALCARD_INFO } from "@/constants/digitalcard";
 import useDataPageLoading from "@/hooks/useDataPageLoading";
 import NoData from "../noData";
+import {
+  DIGITALCARD_INFO,
+  DIGITALCARD_LABEL,
+  DigitalCardField,
+  ECHO_NAME,
+} from "@/constants/digitalcard";
 
 interface Props {
   id: string;
@@ -24,10 +29,19 @@ const DetailInfo = ({ id }: Props) => {
   });
   useDataPageLoading(isLoading);
 
-  const setView = (key: keyof GetDigitalCardDetailType) => {
+  const setView = (key: DigitalCardField) => {
     const val = data?.[key];
 
     if (!val) return;
+
+    if (key === "echoName") {
+      return (
+        <li>
+          <label>{DIGITALCARD_INFO[key]}</label>
+          <p>{ECHO_NAME[val as keyof typeof ECHO_NAME]}</p>
+        </li>
+      );
+    }
 
     if (key === "createdAt") {
       const formattedDate = formatDateTime(val as string);
@@ -42,9 +56,17 @@ const DetailInfo = ({ id }: Props) => {
     }
 
     if (key === "thumbnailImageUrl") {
+      console.log("---", val);
       return (
         <li className={S["thumbnail"]}>
-          <Image src={val as string} alt="thumbnail" fill />
+          {/* <img src={val as string} alt="" /> */}
+          <Image
+            src={val as string}
+            alt="thumbnail"
+            fill
+            sizes="402px"
+            priority
+          />
         </li>
       );
     }

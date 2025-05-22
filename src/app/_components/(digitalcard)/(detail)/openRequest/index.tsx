@@ -7,12 +7,8 @@ import { getDigitalCardRequests } from "@/service/photocard";
 import { formatDateTime } from "@/utils/format";
 import NoData from "../noData";
 import useDataPageLoading from "@/hooks/useDataPageLoading";
+import { DIGITALCARD_OPEN_REQUEST, REQ_STATUS } from "@/constants/digitalcard";
 
-enum REQ_STATUS {
-  PENDING = "요청 대기",
-  REJECTED = "요청 거절",
-  APPROVED = "요청 수락",
-}
 interface Props {
   id: string;
 }
@@ -57,7 +53,18 @@ const OpenRequest = ({ id }: Props) => {
               {req.requestMessage || "요청 메시지 없음"}
             </p>
             <ul className={S["req-list"]}>
-              {req.workProofRequested && <li>작품 확인서</li>}
+              {req.workProofRequested && (
+                <li>{DIGITALCARD_OPEN_REQUEST["workProofRequested"]}</li>
+              )}
+              {req.artistProofRequested && (
+                <li>{DIGITALCARD_OPEN_REQUEST["artistProofRequested"]}</li>
+              )}
+              {req.workIndexImageRequested && (
+                <li>{DIGITALCARD_OPEN_REQUEST["workIndexImageRequested"]}</li>
+              )}
+              {req.provenanceRequested && (
+                <li>{DIGITALCARD_OPEN_REQUEST["provenanceRequested"]}</li>
+              )}
             </ul>
           </li>
         );

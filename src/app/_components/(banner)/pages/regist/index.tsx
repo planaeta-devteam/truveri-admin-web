@@ -232,7 +232,7 @@ const BannerRegist = ({ bannerId, type }: Props) => {
         <div className={S["form-wrap"]}>
           <div className={S["row"]}>
             <LabelWrap label="노출" labelW={labelWidth}>
-              <div className={S.visibleInput}>
+              <div className={S["visibleInput"]}>
                 {BANNER_VISIBLE.map((item, index) => (
                   <Controller
                     key={index}

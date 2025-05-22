@@ -1,0 +1,29 @@
+.filterContainer {
+  margin-top: 30px;
+  padding: 34px 42px;
+  border: 1px solid $--border-500;
+  border-radius: 4px;
+  background-color: $--base-white;
+
+  .row {
+    @include flex($justify: stretch, $gap: 12px);
+
+    &:not(:first-child) {
+      margin-top: 26px;
+    }
+  }
+
+  .gender-wrap {
+    @include flex();
+  }
+
+  .date-wrap {
+    width: 100%;
+    @include flex($justify: stretch, $gap: 20px);
+  }
+
+  .handlerWrap {
+    margin-top: 32px;
+    @include flex($gap: 10px);
+  }
+}

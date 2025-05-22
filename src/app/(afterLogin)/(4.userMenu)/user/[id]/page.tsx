@@ -9,7 +9,7 @@ import { RedirectType, redirect } from "next/navigation";
 
 interface Props {
   params: IdParams;
-  searchParams?: PageSearchParams;
+  searchParams: PageSearchParams;
 }
 const UserDetail = (params: Props) => {
   const userId = params.params.id;
@@ -19,9 +19,7 @@ const UserDetail = (params: Props) => {
   if (!tab || !page) {
     const searchParams = new URLSearchParams();
 
-    const firstTabKey = Object.keys(
-      USER_DETAIL_TAB
-    )[0] as keyof typeof USER_DETAIL_TAB;
+    const firstTabKey = Object.keys(USER_DETAIL_TAB)[0];
     if (!tab) searchParams.set("tab", firstTabKey);
     if (!page) searchParams.set("page", "1");
 
@@ -35,7 +33,7 @@ const UserDetail = (params: Props) => {
       <PageTitle title="회원 상세 정보" />
       <UserInfo userId={Number(userId)} />
       <TabBar tab={tab} />
-      <UserDetailPage tab={tab} page={Number(page)} />
+      <UserDetailPage searchParams={params.searchParams} />
     </PageContainer>
   );
 };

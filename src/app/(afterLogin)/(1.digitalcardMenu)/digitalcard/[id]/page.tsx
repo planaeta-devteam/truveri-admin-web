@@ -1,8 +1,7 @@
 import PageTitle from "@/app/_components/common/pageTitle";
 
 import { IdParams, PageSearchParams } from "@/types/params";
-import { redirect } from "next/navigation";
-import { DIGITALCARD_DETAIL_TAB } from "@/constants/filter";
+import { RedirectType, redirect } from "next/navigation";
 
 import getQueryClient from "@/utils/queryClient";
 import APIS from "@/utils/apis";
@@ -10,17 +9,27 @@ import { getDigitalCardDetail, getDigitalCardExtra } from "@/service/photocard";
 import { HydrationBoundary, dehydrate } from "@tanstack/react-query";
 import { PageContainer } from "@/app/_components/common";
 import DigitalcardPage from "@/app/_components/(digitalcard)/pages";
+import { DIGITALCARD_DETAIL_TAB } from "@/constants/menu";
 
 interface Props {
   params: IdParams;
   searchParams?: PageSearchParams;
 }
 const DigitalCardDetail = async (params: Props) => {
-  const nowTab = params.searchParams?.tab;
+  const tab = params.searchParams?.tab;
   const id = params.params.id;
 
-  if (!nowTab)
-    redirect(`/digitalcard/${id}?tab=${DIGITALCARD_DETAIL_TAB[0].id}`);
+  if (!tab) {
+    const searchParams = new URLSearchParams();
+
+    const firstTabKey = Object.keys(DIGITALCARD_DETAIL_TAB)[0];
+    if (!tab) searchParams.set("tab", firstTabKey);
+
+    redirect(
+      `/digitalcard/${id}?${searchParams.toString()}`,
+      "replace" as RedirectType
+    );
+  }
 
   const qc = getQueryClient();
 
@@ -39,7 +48,7 @@ const DigitalCardDetail = async (params: Props) => {
     <PageContainer>
       <PageTitle title="디지털카드 상세 정보" />
       <HydrationBoundary state={dehydrate(qc)}>
-        <DigitalcardPage id={id} nowTab={nowTab} />
+        <DigitalcardPage id={id} nowTab={tab} />
       </HydrationBoundary>
     </PageContainer>
   );

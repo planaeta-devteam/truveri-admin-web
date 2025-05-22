@@ -1,3 +1,4 @@
+import { DigitalCardField } from "@/constants/digitalcard";
 import { PageSearchParams } from "@/types/params";
 import APIS from "@/utils/apis";
 import { authGet, authPost } from "@/utils/axios/axios.common";
@@ -30,45 +31,24 @@ export const getDigitalCardList = async (
   };
 };
 
-export interface GetDigitalCardDetailType {
-  loginId: string;
-  createdAt: string;
-  thumbnailImageUrl: string;
-  title: string;
-  artistName: string[];
-  // 작품유형
-  material: string;
-  size: string;
-  // sizeWidth: number;
-  // sizeHeight: number;
-}
+export interface GetDigitalCardDetailType
+  extends Partial<Record<DigitalCardField, any>> {}
 export const getDigitalCardDetail = async (
   id: number
 ): Promise<GetDigitalCardDetailType> => {
   const response = await authGet(APIS.DIGITALCARD_DETAIL.endpoint + id);
   const { sizeWidth, sizeHeight, ...res } = response.data;
 
-  return { ...res, size: `${sizeWidth}cm x ${sizeHeight}cm` };
+  return {
+    ...res,
+    size: `${(sizeWidth as number).toLocaleString()}cm x ${(
+      sizeHeight as number
+    ).toLocaleString()}cm`,
+  };
 };
 
-export interface GetDigitalCardExtraType {
-  id: number;
-  createdAt: string;
-  updatedAt: string;
-  isDeleted: boolean;
-  digitalCardId: number;
-  workProofFileUrl: string | null;
-  artistProofFileUrl: string | null;
-  workIndexImageUrl: string | null;
-  additionalMediaUrls: string[] | null;
-  artistResumeUrl: string | null;
-  eCatalogUrl: string | null;
-  makingVideoUrl: string | null;
-  interviewVideoUrl: string | null;
-  price: number | null;
-  provenance: string | null;
-  contact: string | null;
-}
+export interface GetDigitalCardExtraType
+  extends Partial<Record<DigitalCardField, any>> {}
 export const getDigitalCardExtra = async (
   id: number
 ): Promise<GetDigitalCardExtraType> => {
@@ -81,15 +61,13 @@ export const getDigitalCardExtra = async (
 };
 
 export interface DigitalCardUpdate {
-  target: string;
-  field: string;
+  field: DigitalCardField;
   from: string;
   to: string;
 }
 interface GetDigitalCardHistoryType {
-  updatedAt: string;
-  updatedBy: number;
-  updates: DigitalCardUpdate[];
+  date: string;
+  changes: DigitalCardUpdate[];
 }
 export const getDigitalCardHistory = async (
   id: number

@@ -1,41 +1,84 @@
-import axios from "axios";
+import { PageSearchParams } from "@/types/params";
 import APIS from "@/utils/apis";
 import { authGet } from "@/utils/axios/axios.common";
 
-export interface UserLoginParamsType {
-  loginId: string;
-  password: string;
+export interface UserCardType {
+  id: number;
+}
+export interface UserListType {
+  totalCount: number;
+  data: UserCardType[];
 }
 
-interface LoginType {
-  accessToken: string; // 만료기간 : 1d
-  refreshToken: string; // 만료기간 : 31d
-}
+export const getUserList = async (
+  searchParams: PageSearchParams
+): Promise<UserListType> => {
+  const params = new URLSearchParams(searchParams);
+  const response = await authGet(
+    APIS.USER_LIST.endpoint + "?" + params.toString()
+  );
 
-export const userLogin = async ({
-  loginId,
-  password,
-}: UserLoginParamsType): Promise<LoginType> => {
-  const response = await axios({
-    url: `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}${APIS.LOGIN.endpoint}`,
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    data: JSON.stringify({
-      loginId,
-      password,
-    }),
-  });
-
-  return response.data;
+  return {
+    totalCount: response.data?.totalCount,
+    data: response.data?.data,
+  };
 };
 
-export const tokenCheck = async () => {
-  try {
-    await authGet(APIS.TOKEN_CHECK.endpoint);
-    console.log("토큰 체크 성공");
-  } catch (err) {
-    console.log("토큰 체크 에러 ::", err);
-  }
+export interface UserScanCardType {}
+export interface UserScanListType {
+  totalCount: number;
+  data: UserScanCardType[];
+}
+
+export const getUserScanList = async (
+  searchParams: PageSearchParams
+): Promise<UserScanListType> => {
+  const params = new URLSearchParams(searchParams);
+  const response = await authGet(
+    APIS.USER_LIST.endpoint + "?" + params.toString()
+  );
+
+  return {
+    totalCount: response.data?.totalCount,
+    data: response.data?.data,
+  };
+};
+
+export interface UserCreateDigitalCardCardType {}
+export interface UserCreateDigitalCardListType {
+  totalCount: number;
+  data: UserCreateDigitalCardCardType[];
+}
+
+export const getUserCreateDigitalCardList = async (
+  searchParams: PageSearchParams
+) => {
+  const params = new URLSearchParams(searchParams);
+  const response = await authGet(
+    APIS.USER_LIST.endpoint + "?" + params.toString()
+  );
+
+  return {
+    totalCount: response.data?.totalCount,
+    data: response.data?.data,
+  };
+};
+
+export interface UserOpenRequestCardType {}
+export interface UserOpenRequestListType {
+  totalCount: number;
+  data: UserOpenRequestCardType[];
+}
+export const getUserOpenRequestList = async (
+  searchParams: PageSearchParams
+) => {
+  const params = new URLSearchParams(searchParams);
+  const response = await authGet(
+    APIS.USER_LIST.endpoint + "?" + params.toString()
+  );
+
+  return {
+    totalCount: response.data?.totalCount,
+    data: response.data?.data,
+  };
 };

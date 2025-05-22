@@ -8,7 +8,7 @@ import {
   getDigitalCardExtra,
 } from "@/service/photocard";
 import useDataPageLoading from "@/hooks/useDataPageLoading";
-import { DIGITALCARD_EXTRA } from "@/constants/digitalcard";
+import { DIGITALCARD_EXTRA, DigitalCardField } from "@/constants/digitalcard";
 import NoData from "../noData";
 
 interface Props {
@@ -21,10 +21,10 @@ const CardInfo = ({ id }: Props) => {
   });
   useDataPageLoading(isLoading);
 
-  const setView = (key: keyof GetDigitalCardExtraType) => {
+  const setView = (key: DigitalCardField) => {
     const val = data?.[key];
 
-    if (!val) return "-";
+    if (!val || (Array.isArray(val) && !val.length)) return "-";
 
     if (key === "price") {
       return <p>{val.toLocaleString()} 원</p>;
@@ -37,6 +37,11 @@ const CardInfo = ({ id }: Props) => {
     if (typeof val === "number") {
       return <p>{val.toLocaleString()}</p>;
     }
+
+    if (val as string[]) {
+      val.length;
+    }
+
     return (val as string[]).map((url, index) => (
       <p key={index} className={S["list"]}>
         {url}
@@ -52,12 +57,12 @@ const CardInfo = ({ id }: Props) => {
     <NoData txt="데이터가 없습니다." />
   ) : (
     <ul className={S["info"]}>
-      {(
-        Object.keys(DIGITALCARD_EXTRA) as Array<keyof GetDigitalCardExtraType>
-      ).map((key) => (
+      {Object.entries(DIGITALCARD_EXTRA).map(([key, label]) => (
         <li key={key}>
-          <label>{DIGITALCARD_EXTRA[key]}</label>
-          <div className={S["value"]}>{setView(key)}</div>
+          <label>{label}</label>
+          <div className={S["value"]}>
+            {setView(key as keyof GetDigitalCardExtraType)}
+          </div>
         </li>
       ))}
     </ul>

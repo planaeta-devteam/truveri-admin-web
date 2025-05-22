@@ -37,7 +37,7 @@
 
 .radioWrap {
   width: 90px;
-  @include flex($justify: flex-start, $gap: 10px);
+  @include flex($justify: flex-start);
   cursor: pointer;
 
   &.readOnly {
@@ -78,6 +78,7 @@
   // }
 
   > .label {
+    padding-left: 10px;
     @include B_3_M;
     word-break: keep-all;
     cursor: inherit;

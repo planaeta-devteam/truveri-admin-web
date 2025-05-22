@@ -7,13 +7,16 @@ import Table from "../../common/table";
 import S from "./styles.module.scss";
 import { TableColumnsType } from "@/types/table";
 import { formatDateTime } from "@/utils/format";
+import { PageSearchParams } from "@/types/params";
 
 interface Props {
-  page: string;
+  searchParams: PageSearchParams;
 }
-const UserPage = ({ page }: Props) => {
+const UserPage = ({ searchParams }: Props) => {
   const router = useRouter();
   const pathname = usePathname();
+  const page = searchParams.page;
+
   const userList = [
     {
       id: 1,
@@ -44,7 +47,7 @@ const UserPage = ({ page }: Props) => {
     {
       header: "회원ID",
       key: "userId",
-      width: "400px",
+      width: "200px",
       render: (_row, index) => (
         <span className={!!_row.signoutDate ? S["signout"] : ""}>
           {_row.userId}
@@ -54,7 +57,7 @@ const UserPage = ({ page }: Props) => {
     {
       header: "실명",
       key: "name",
-      width: "200px",
+      width: "100px",
       render: (_row, index) => (
         <span className={!!_row.signoutDate ? S["signout"] : ""}>
           {_row.name}
@@ -116,7 +119,10 @@ const UserPage = ({ page }: Props) => {
   ];
 
   const pageHandler = ({ selected }: { selected: number }) => {
-    router.push(`${pathname}?page=${selected + 1}`);
+    const query = new URLSearchParams(searchParams);
+    query.set("page", String(selected + 1));
+
+    router.push(pathname + "?" + query);
   };
 
   return (
@@ -125,7 +131,9 @@ const UserPage = ({ page }: Props) => {
       <Table
         columns={columns}
         fixedRowCount={10}
+        height="760px"
         data={userList}
+        noDataText="데이터가 없습니다."
         onRowClick={(row) => router.push(`/user/${row.id}`)}
       />
       <Pagination

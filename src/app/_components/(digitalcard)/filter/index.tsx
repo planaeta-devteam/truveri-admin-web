@@ -54,7 +54,7 @@ const DigitalCardFilter = ({ searchParams }: Props) => {
   const onSubmit: SubmitHandler<DigitalcardFilterType> = (data) => {
     const searchParams = new URLSearchParams();
     if (!!data.searchKeyword) {
-      searchParams.set("searchType", String(data.searchType.id));
+      searchParams.set("searchType", data.searchType.id);
       searchParams.set("searchKeyword", data.searchKeyword);
     }
 
@@ -84,8 +84,8 @@ const DigitalCardFilter = ({ searchParams }: Props) => {
 
   return (
     <FormProvider {...methods}>
-      <form className={S.filterContainer} onSubmit={handleSubmit(onSubmit)}>
-        <div className={S.row}>
+      <form className={S["filterContainer"]} onSubmit={handleSubmit(onSubmit)}>
+        <div className={S["row"]}>
           <Controller
             name="searchType"
             control={control}
@@ -114,7 +114,7 @@ const DigitalCardFilter = ({ searchParams }: Props) => {
             )}
           />
         </div>
-        <div className={S.row}>
+        <div className={S["row"]}>
           <LabelWrap label="생성일자 검색" labelW="160px" />
           <div className={S["date-wrap"]}>
             <Controller
@@ -142,7 +142,7 @@ const DigitalCardFilter = ({ searchParams }: Props) => {
             />
           </div>
         </div>
-        <div className={S.handlerWrap}>
+        <div className={S["handlerWrap"]}>
           <Button
             type="LINE"
             width="160px"

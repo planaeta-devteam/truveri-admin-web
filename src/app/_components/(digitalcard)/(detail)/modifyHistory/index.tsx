@@ -7,7 +7,7 @@ import { DigitalCardUpdate, getDigitalCardHistory } from "@/service/photocard";
 import { formatDateTime } from "@/utils/format";
 import NoData from "../noData";
 import useDataPageLoading from "@/hooks/useDataPageLoading";
-import { DIGITALCARD_HISTORY_FIELD } from "@/constants/digitalcard";
+import { DIGITALCARD_LABEL, DigitalCardField } from "@/constants/digitalcard";
 
 interface Props {
   id: string;
@@ -27,16 +27,12 @@ const ModifyHistory = ({ id }: Props) => {
     <NoData txt="수정 내역이 없습니다." />
   ) : (
     <ul>
-      {data?.map((history) => {
+      {data?.map(({ date, changes }) => {
         return (
-          <li key={history.updatedAt} className={S["card"]}>
-            <p className={S["date"]}>
-              {formatDateTime(history.updatedAt).formattedDate}
-            </p>
+          <li key={date} className={S["card"]}>
+            <p className={S["date"]}>{formatDateTime(date).formattedDate}</p>
             <ul className={S["history"]}>
-              {history.updates?.map((updateData) =>
-                setUpdateListView(updateData)
-              )}
+              {changes?.map((updateData) => setUpdateListView(updateData))}
             </ul>
           </li>
         );
@@ -45,30 +41,20 @@ const ModifyHistory = ({ id }: Props) => {
   );
 };
 
-function setHistoryType<T>(from: string, to: string, field: string) {
-  const before = !!from
-    ? field === "price"
-      ? Number(from).toLocaleString() + "원"
-      : from
-    : null;
-  const after = !!to
-    ? field === "price"
-      ? Number(to).toLocaleString() + "원"
-      : to
-    : null;
-  if (!after) {
+function setHistoryType<T>(from: string, to: string) {
+  if (!to) {
     return (
       <div className={S["row"]}>
         <span className={`${S["type"]} ${S["delete"]}`}>삭제</span>
-        <p className={S["value"]}>{before}</p>
+        <p className={S["value"]}>{from}</p>
       </div>
     );
   }
-  if (!before && after) {
+  if (!from && to) {
     return (
       <div className={S["row"]}>
         <span className={`${S["type"]} ${S["add"]}`}>추가</span>
-        <p className={S["value"]}>{after}</p>
+        <p className={S["value"]}>{to}</p>
       </div>
     );
   }
@@ -76,23 +62,36 @@ function setHistoryType<T>(from: string, to: string, field: string) {
     <>
       <div className={S["row"]}>
         <span className={`${S["type"]} ${S["before"]}`}>수정 전</span>
-        <p className={`${S["value"]} ${S["before"]}`}>{before}</p>
+        <p className={`${S["value"]} ${S["before"]}`}>{from}</p>
       </div>
       <div className={S["row"]}>
         <span className={`${S["type"]} ${S["after"]}`}>수정 후</span>
-        <p className={S["value"]}>{after}</p>
+        <p className={S["value"]}>{to}</p>
       </div>
     </>
   );
 }
 
-const setUpdateListView = (updateData: DigitalCardUpdate) => {
+const setFieldName = (field: DigitalCardField, artistName?: string) => {
+  if (artistName) return `${artistName}_${DIGITALCARD_LABEL[field]}`;
+  return DIGITALCARD_LABEL[field];
+
+  // switch (field) {
+  //   case "artistNameEn":
+  //   case "artistNameEtc":
+  //   case "birth-death":
+  //   case "nationality":
+  //     return `${artistName}_${DIGITALCARD_LABEL[field]}`;
+  //   default:
+  //     return DIGITALCARD_LABEL[field];
+  // }
+};
+
+const setUpdateListView = ({ field, from, to }: DigitalCardUpdate) => {
   return (
     <li>
-      <p className={S["field"]}>
-        {DIGITALCARD_HISTORY_FIELD[updateData.field]}
-      </p>
-      {setHistoryType(updateData.from, updateData.to, updateData.field)}
+      <p className={S["field"]}>{setFieldName(field)}</p>
+      {setHistoryType(from, to)}
     </li>
   );
 };

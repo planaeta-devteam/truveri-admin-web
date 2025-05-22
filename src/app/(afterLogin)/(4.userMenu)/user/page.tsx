@@ -1,3 +1,4 @@
+import UserFilter from "@/app/_components/(user)/filter";
 import UserPage from "@/app/_components/(user)/pages";
 import PageContainer from "@/app/_components/common/pageContainer";
 import PageTitle from "@/app/_components/common/pageTitle";
@@ -5,17 +6,20 @@ import { PageSearchParams } from "@/types/params";
 import { RedirectType, redirect } from "next/navigation";
 
 interface Props {
-  searchParams?: PageSearchParams;
+  searchParams: PageSearchParams;
 }
 
 const User = (params: Props) => {
   const page = params.searchParams?.page;
-  if (!page) redirect("/user?page=1", "replace" as RedirectType);
+  const gender = params.searchParams?.gender;
+  if (!page || !gender)
+    redirect("/user?gender=A&page=1", "replace" as RedirectType);
 
   return (
     <PageContainer>
       <PageTitle title="회원관리" />
-      <UserPage page={page} />
+      <UserFilter searchParams={params.searchParams} />
+      <UserPage searchParams={params.searchParams} />
     </PageContainer>
   );
 };

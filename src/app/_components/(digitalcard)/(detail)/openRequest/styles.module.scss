@@ -61,6 +61,10 @@
     &-list {
       margin-top: 16px;
       @include B-3-M;
+
+      > li:not(:first-child) {
+        margin-top: 8px;
+      }
     }
   }
 
