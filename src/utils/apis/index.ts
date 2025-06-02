@@ -12,6 +12,11 @@ const QUERY_KEYS = {
   DIGITALCARD_HISTORY: "digitalcardHistory",
   DIGITALCARD_REQUESTS: "digitalcardRequests",
   USER_LIST: "userList",
+  USER_DETAIL: "userDetail",
+  USER_SCAN: "userScan",
+  USER_CREATED: "userCreated",
+  USER_REQUEST: "userRequest",
+  SCAN_LIST: "scanList",
 };
 
 const DIGITALCARD_APIS = {
@@ -36,6 +41,13 @@ const DIGITALCARD_APIS = {
     queryKey: QUERY_KEYS.DIGITALCARD_REQUESTS,
   },
 } as const;
+
+const SCAN_APIS = {
+  SCAN_LIST: {
+    endpoint: "/v1/admin",
+    queryKey: QUERY_KEYS.SCAN_LIST,
+  },
+};
 
 const BANNER_APIS = {
   BANNER_LIST: {
@@ -65,8 +77,24 @@ const BANNER_APIS = {
 
 const USER_APIS = {
   USER_LIST: {
-    endpoint: "/v1/user/admin/user-list",
+    endpoint: "/v1/admin/user-list",
     queryKey: QUERY_KEYS.USER_LIST,
+  },
+  USER_DETAIL: {
+    endpoint: "/v1/admin/user-detail-list",
+    queryKey: QUERY_KEYS.USER_DETAIL,
+  },
+  USER_SCAN: {
+    endpoint: "/v1/admin/scan-history",
+    queryKey: QUERY_KEYS.USER_SCAN,
+  },
+  USER_CREATED: {
+    endpoint: "/v1/admin/user-card-history",
+    queryKey: QUERY_KEYS.USER_CREATED,
+  },
+  USER_REQUEST: {
+    endpoint: "/v1/admin/user-access-request",
+    queryKey: QUERY_KEYS.USER_REQUEST,
   },
 } as const;
 
@@ -80,6 +108,7 @@ const APIS: Record<string, ApiConfig> = {
   ...DIGITALCARD_APIS,
   ...BANNER_APIS,
   ...USER_APIS,
+  ...SCAN_APIS,
 } as const;
 
 export default APIS;

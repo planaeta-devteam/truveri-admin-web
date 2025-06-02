@@ -5,21 +5,38 @@
   border-radius: 4px;
   background-color: $--base-white;
 
+  .wrap {
+    width: 100%;
+    @include flex($gap: 80px);
+    border: 1px solid red;
+  }
+
   .row {
-    @include flex($justify: stretch, $gap: 12px);
+    width: 100%;
+    @include flex($justify: stretch, $gap: 80px);
 
     &:not(:first-child) {
       margin-top: 26px;
     }
-  }
 
-  .gender-wrap {
-    @include flex();
-  }
+    &-search {
+      width: 100%;
+      @include flex($gap: 12px);
+    }
 
-  .date-wrap {
-    width: 100%;
-    @include flex($justify: stretch, $gap: 20px);
+    &-gender {
+      @include flex();
+    }
+
+    &-date {
+      width: 100%;
+      @include flex($justify: stretch, $gap: 12px);
+
+      &-gap {
+        width: 100%;
+        @include flex($justify: stretch, $gap: 20px);
+      }
+    }
   }
 
   .handlerWrap {

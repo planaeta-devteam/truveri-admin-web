@@ -3,6 +3,8 @@
   @include B_1_M;
 
   > span {
+    margin-left: 10px;
+    margin-right: 4px;
     color: $--primary-600;
   }
 }

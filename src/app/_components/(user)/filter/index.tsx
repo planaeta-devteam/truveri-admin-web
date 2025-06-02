@@ -21,7 +21,7 @@ import {
   SelectBox,
   TextInput,
 } from "../../common";
-import DateInput from "../dateInput";
+import DateInput from "@components/common/dateInputWithForm";
 import { formatDateTime } from "@/utils/format";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -93,37 +93,39 @@ const UserFilter = ({ searchParams }: Props) => {
     <FormProvider {...methods}>
       <form className={S["filterContainer"]} onSubmit={handleSubmit(onsubmit)}>
         <div className={S["row"]}>
-          <Controller
-            name="searchType"
-            control={control}
-            render={({ field }) => (
-              <SelectBox
-                options={USER_SEARCH_TYPE_FILTER}
-                selected={USER_SEARCH_TYPE_FILTER.find(
-                  (item) => item.id === field.value.id
-                )}
-                labelKey="name"
-                valueKey="id"
-                onChange={field.onChange}
-                width="160px"
-              />
-            )}
-          />
-          <Controller
-            name="searchKeyword"
-            control={control}
-            render={({ field }) => (
-              <TextInput
-                value={field.value}
-                placeholder="검색어를 입력해 주세요."
-                onChange={field.onChange}
-              />
-            )}
-          />
+          <div className={S["row-search"]}>
+            <Controller
+              name="searchType"
+              control={control}
+              render={({ field }) => (
+                <SelectBox
+                  options={USER_SEARCH_TYPE_FILTER}
+                  selected={USER_SEARCH_TYPE_FILTER.find(
+                    (item) => item.id === field.value.id
+                  )}
+                  labelKey="name"
+                  valueKey="id"
+                  onChange={field.onChange}
+                  width="160px"
+                />
+              )}
+            />
+            <Controller
+              name="searchKeyword"
+              control={control}
+              render={({ field }) => (
+                <TextInput
+                  value={field.value}
+                  placeholder="검색어를 입력해 주세요."
+                  onChange={field.onChange}
+                />
+              )}
+            />
+          </div>
         </div>
         <div className={S["row"]}>
-          <LabelWrap label="성별" labelW="80px" />
-          <div className={S["gender-wrap"]}>
+          <div className={S["row-gender"]}>
+            <LabelWrap label="성별" labelW="120px" />
             {USER_GENDER.map((item, index) => (
               <Controller
                 key={index}
@@ -142,31 +144,33 @@ const UserFilter = ({ searchParams }: Props) => {
               />
             ))}
           </div>
-          <LabelWrap label="가입일자" labelW="80px" />
-          <div className={S["date-wrap"]}>
-            <Controller
-              name="startDate"
-              control={control}
-              render={({ field, fieldState }) => (
-                <DateInput
-                  field={field}
-                  type="start"
-                  error={fieldState.error?.message}
-                />
-              )}
-            />
-            ~
-            <Controller
-              name="endDate"
-              control={control}
-              render={({ field, fieldState }) => (
-                <DateInput
-                  field={field}
-                  type="end"
-                  error={fieldState.error?.message}
-                />
-              )}
-            />
+          <div className={S["row-date"]}>
+            <LabelWrap label="가입일자" labelW="120px" />
+            <div className={S["row-date-gap"]}>
+              <Controller
+                name="startDate"
+                control={control}
+                render={({ field, fieldState }) => (
+                  <DateInput
+                    field={field}
+                    type="start"
+                    error={fieldState.error?.message}
+                  />
+                )}
+              />
+              ~
+              <Controller
+                name="endDate"
+                control={control}
+                render={({ field, fieldState }) => (
+                  <DateInput
+                    field={field}
+                    type="end"
+                    error={fieldState.error?.message}
+                  />
+                )}
+              />
+            </div>
           </div>
         </div>
         <div className={S["handlerWrap"]}>

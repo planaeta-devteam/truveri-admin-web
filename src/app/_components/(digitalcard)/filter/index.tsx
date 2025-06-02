@@ -20,6 +20,7 @@ import DateInput from "../dateInput";
 import { PageSearchParams } from "@/types/params";
 import { usePathname, useRouter } from "next/navigation";
 import { formatDateTime } from "@/utils/format";
+import { useEffect } from "react";
 
 interface Props {
   searchParams?: PageSearchParams;
@@ -74,13 +75,14 @@ const DigitalCardFilter = ({ searchParams }: Props) => {
   };
 
   const handleReset = () => {
-    reset({
-      searchType: DIGITALCARD_SEARCH_TYPE_FILTER[0],
-      searchKeyword: "",
-      startDate: null,
-      endDate: null,
-    });
+    reset(DIGITALCARD_FILTER_DEFAULT_VALUE);
   };
+
+  useEffect(() => {
+    console.log("여기여기");
+    // todo : 셀렉트 박스 값 셋팅 해야함
+    // reset(searchParams);
+  }, [searchParams]);
 
   return (
     <FormProvider {...methods}>

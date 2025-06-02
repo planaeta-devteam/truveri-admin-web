@@ -14,8 +14,8 @@ import { isAxiosError } from "axios";
 import { extractErrorCode } from "@/utils/handler";
 
 const ERROR_MSG = {
-  loginId: "ID를 확인해 주세요.",
-  password: "Password를 확인해 주세요.",
+  loginId: "아이디를 확인해 주세요.",
+  password: "비밀번호를 확인해 주세요.",
 };
 
 const LoginPage = () => {
@@ -116,14 +116,14 @@ const LoginPage = () => {
             <LoginInput
               {...idRegister}
               option={"id"}
-              placeholder="ID를 입력해 주세요."
+              placeholder="아이디를 입력해 주세요."
               error={!!errors.loginId}
               errorMessage={errors.loginId?.message}
             />
             <LoginInput
               {...passwordRegister}
               option={"password"}
-              placeholder="Password를 입력해 주세요."
+              placeholder="비밀번호를 입력해 주세요."
               error={!!errors.password}
               errorMessage={errors.password?.message}
             />

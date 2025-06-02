@@ -21,6 +21,7 @@ const TabBar = ({ tab }: Props) => {
             key={key}
             className={`${S["tab"]} ${isActive ? S["active"] : ""}`}
             href={`${pathname}?tab=${key}&page=1`}
+            replace={true}
           >
             {label}
           </Link>

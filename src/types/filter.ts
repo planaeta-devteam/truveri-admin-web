@@ -18,3 +18,9 @@ export type UserFilterType = {
   startDate: Date | null;
   endDate: Date | null;
 };
+
+export type ScanFilterType = {
+  title: string;
+  startDate: Date | null;
+  endDate: Date | null;
+};

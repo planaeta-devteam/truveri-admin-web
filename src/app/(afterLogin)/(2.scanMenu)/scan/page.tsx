@@ -1,4 +1,5 @@
-import ScanPage from "@/app/_components/(scan)/pages";
+import ScanFilter from "@/app/_components/(scan)/filter";
+import ScanList from "@/app/_components/(scan)/list";
 import PageContainer from "@/app/_components/common/pageContainer";
 import PageTitle from "@/app/_components/common/pageTitle";
 import { PageSearchParams } from "@/types/params";
@@ -8,12 +9,14 @@ interface Props {
   searchParams?: PageSearchParams;
 }
 const Scan = (params: Props) => {
-  const page = params.searchParams?.page;
+  const searchParams = params.searchParams;
+  const page = searchParams?.page;
   if (!page) redirect("/scan?page=1", "replace" as RedirectType);
   return (
     <PageContainer>
       <PageTitle title="스캔내역" />
-      <ScanPage page={page} />
+      <ScanFilter />
+      <ScanList searchParams={searchParams} />
     </PageContainer>
   );
 };

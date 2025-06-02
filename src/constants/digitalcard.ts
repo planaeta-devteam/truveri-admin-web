@@ -2,6 +2,7 @@ export const DIGITALCARD_LABEL = {
   loginId: "생성자",
   createdAt: "생성일시",
   thumbnailImageUrl: "작품 대표이미지",
+  thumbnailImageFileName: "작품 대표이미지",
   title: "작품명",
   titleEn: "작품명(영문)",
   titleEtc: "작품명(한문)",
@@ -19,7 +20,7 @@ export const DIGITALCARD_LABEL = {
   artistProofFileName: "작가확인서",
   workIndexImageFileName: "작품인보이스",
   additionalMediaFileNames: "추가 이미지/영상",
-  artistResumeFileName: "작가 약력",
+  artistResumeFileName: "작가약력",
   eCatalogFileName: "E-도록",
   price: "작품 가격",
   provenance: "작품 프로비넌스",
@@ -49,6 +50,13 @@ export const DIGITALCARD_EXTRA: Record<string, string> = {
   eCatalogFileName: DIGITALCARD_LABEL.eCatalogFileName,
   contact: DIGITALCARD_LABEL.contact,
   provenance: DIGITALCARD_LABEL.provenance,
+};
+
+const { thumbnailImageUrl, ...infoWithoutThumbnail } = DIGITALCARD_INFO;
+export const DIGITALCARD_HISTORY: Record<string, string> = {
+  ...infoWithoutThumbnail,
+  thumbnailImageFileName: DIGITALCARD_LABEL.thumbnailImageFileName,
+  ...DIGITALCARD_EXTRA,
 };
 
 export const DIGITALCARD_OPEN_REQUEST: Record<string, string> = {

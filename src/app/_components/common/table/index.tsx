@@ -11,6 +11,7 @@ interface TableProps<T> {
   height?: string;
   onRowClick?: (row: T, index: number) => void;
   noDataText?: string;
+  noDataHeight?: string;
   isLoading?: boolean;
   tdPadding?: string;
 }
@@ -22,6 +23,7 @@ const Table = <T,>({
   height,
   onRowClick,
   noDataText,
+  noDataHeight,
   isLoading,
   tdPadding,
 }: TableProps<T>) => {
@@ -44,12 +46,11 @@ const Table = <T,>({
     column: TableColumnsType<T>,
     rowIndex: number
   ) => {
-    const cellContent =
-      row[column.key] !== undefined && row[column.key] !== null
-        ? column.render
-          ? column.render(row, rowIndex)
-          : (row[column.key] as React.ReactNode)
-        : "-";
+    const cellContent = !!row[column.key]
+      ? column.render
+        ? column.render(row, rowIndex)
+        : (row[column.key] as React.ReactNode)
+      : "-";
 
     return (
       <td
@@ -83,9 +84,11 @@ const Table = <T,>({
       className={S["no-data"]}
       style={{
         height:
-          rowHeight && fixedRowCount
+          noDataHeight ||
+          height ||
+          (rowHeight && fixedRowCount
             ? `${rowHeight * fixedRowCount}px`
-            : "auto",
+            : "auto"),
       }}
     >
       <td colSpan={columns.length}>
@@ -122,8 +125,8 @@ const Table = <T,>({
               {data?.map((row, rowIndex) => (
                 <tr
                   key={rowIndex}
+                  className={onRowClick ? S["clickable"] : ""}
                   style={{
-                    cursor: onRowClick ? "pointer" : undefined,
                     ...(fixedRowCount && rowHeight
                       ? { height: `${rowHeight}px` }
                       : {}),

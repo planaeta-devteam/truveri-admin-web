@@ -56,7 +56,6 @@ const DetailInfo = ({ id }: Props) => {
     }
 
     if (key === "thumbnailImageUrl") {
-      console.log("---", val);
       return (
         <li className={S["thumbnail"]}>
           {/* <img src={val as string} alt="" /> */}
@@ -66,6 +65,7 @@ const DetailInfo = ({ id }: Props) => {
             fill
             sizes="402px"
             priority
+            fetchPriority="high"
           />
         </li>
       );

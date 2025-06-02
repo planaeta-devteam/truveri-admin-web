@@ -1,6 +1,6 @@
 import { HasWatchInputProps } from "@/types/form";
 import { useFormContext, useWatch } from "react-hook-form";
-import { CalenderInput } from "../../common/input";
+import { CalenderInput } from "../input";
 
 const DateInput = ({ field, error, type }: HasWatchInputProps<Date | null>) => {
   const { control } = useFormContext();

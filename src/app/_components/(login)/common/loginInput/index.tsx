@@ -23,7 +23,7 @@ const LoginInput = forwardRef<HTMLInputElement, Props>(
 
     return (
       <div className={S["input-container"]}>
-        <label>{option === "id" ? "관리자 ID" : "Password"}</label>
+        <label>{option === "id" ? "관리자 아이디" : "비밀번호"}</label>
         <div className={`${S["input-wrapper"]} ${error ? S.error : ""}`}>
           <input
             ref={ref}

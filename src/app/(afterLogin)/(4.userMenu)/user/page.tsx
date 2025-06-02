@@ -9,11 +9,12 @@ interface Props {
   searchParams: PageSearchParams;
 }
 
-const User = (params: Props) => {
-  const page = params.searchParams?.page;
-  const gender = params.searchParams?.gender;
+const User = async (params: Props) => {
+  const searchParams = params.searchParams;
+  const page = searchParams?.page;
+  const gender = searchParams?.gender;
   if (!page || !gender)
-    redirect("/user?gender=A&page=1", "replace" as RedirectType);
+    redirect("/user?gender=ALL&page=1", "replace" as RedirectType);
 
   return (
     <PageContainer>

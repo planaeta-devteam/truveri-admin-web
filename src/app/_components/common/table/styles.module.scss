@@ -24,20 +24,11 @@
       border-bottom: 1px solid $--border-500;
       tr {
         margin: 0;
-        color: $--gray-900;
+        @include flex($justify: space-between, $gap: 30px);
+        padding: 16px 30px;
+        color: $--gray-700;
         @include B_3_M;
         height: 50px;
-        th {
-          padding: 10px;
-        }
-        .right {
-          text-align: right;
-          padding-right: 30px;
-        }
-        .left {
-          text-align: left;
-          padding-left: 30px;
-        }
       }
     }
 
@@ -45,11 +36,24 @@
       background-color: $--base-white;
       tr {
         margin: 0;
+        @include flex($justify: space-between, $gap: 30px);
+        padding: 16px 30px;
         border-bottom: 1px solid $--border-300;
         color: $--gray-900;
         @include B_3_M;
+
         &:hover {
           background-color: $--primary-100;
+        }
+
+        &:is(.clickable) {
+          cursor: pointer;
+        }
+
+        td {
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
 
         &:last-child,
@@ -57,19 +61,14 @@
           border: none;
         }
 
-        &.no-data:hover {
-          background-color: $--base-white;
-          cursor: auto;
-          user-select: none;
-        }
+        &.no-data {
+          @include flex;
 
-        td {
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          max-width: 400px;
-          min-width: 80px;
-          padding: 10px;
+          &:hover {
+            background-color: $--base-white;
+            cursor: auto;
+            user-select: none;
+          }
         }
       }
     }

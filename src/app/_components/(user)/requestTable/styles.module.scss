@@ -1,0 +1,23 @@
+.thumbnail {
+  margin: auto;
+  position: relative;
+  width: 120px;
+  height: 120px;
+
+  > img {
+    object-fit: contain;
+    border: 1px solid $--border-300;
+  }
+}
+
+.status {
+  // "PENDING" | "REJECTED" | "APPROVED"
+  &-PENDING {
+  }
+  &-REJECTED {
+    color: $--error-500;
+  }
+  &-APPROVED {
+    color: $--primary-600;
+  }
+}

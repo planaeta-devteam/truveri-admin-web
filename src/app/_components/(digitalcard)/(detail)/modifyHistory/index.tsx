@@ -7,7 +7,8 @@ import { DigitalCardUpdate, getDigitalCardHistory } from "@/service/photocard";
 import { formatDateTime } from "@/utils/format";
 import NoData from "../noData";
 import useDataPageLoading from "@/hooks/useDataPageLoading";
-import { DIGITALCARD_LABEL, DigitalCardField } from "@/constants/digitalcard";
+import { DIGITALCARD_HISTORY, DigitalCardField } from "@/constants/digitalcard";
+import { Fragment } from "react";
 
 interface Props {
   id: string;
@@ -30,9 +31,19 @@ const ModifyHistory = ({ id }: Props) => {
       {data?.map(({ date, changes }) => {
         return (
           <li key={date} className={S["card"]}>
-            <p className={S["date"]}>{formatDateTime(date).formattedDate}</p>
+            <p className={S["date"]}>
+              <span>{formatDateTime(date).formattedDate}</span>
+              <span className={S["time"]}>
+                {formatDateTime(date).formattedFullTime}
+              </span>
+            </p>
             <ul className={S["history"]}>
-              {changes?.map((updateData) => setUpdateListView(updateData))}
+              {changes?.map((updateData, index) => (
+                <Fragment key={`${updateData.field}_${index}`}>
+                  {" "}
+                  {setUpdateListView(updateData)}
+                </Fragment>
+              ))}
             </ul>
           </li>
         );
@@ -73,21 +84,13 @@ function setHistoryType<T>(from: string, to: string) {
 }
 
 const setFieldName = (field: DigitalCardField, artistName?: string) => {
-  if (artistName) return `${artistName}_${DIGITALCARD_LABEL[field]}`;
-  return DIGITALCARD_LABEL[field];
-
-  // switch (field) {
-  //   case "artistNameEn":
-  //   case "artistNameEtc":
-  //   case "birth-death":
-  //   case "nationality":
-  //     return `${artistName}_${DIGITALCARD_LABEL[field]}`;
-  //   default:
-  //     return DIGITALCARD_LABEL[field];
-  // }
+  if (artistName) return `${artistName}_${DIGITALCARD_HISTORY[field]}`;
+  return DIGITALCARD_HISTORY[field];
 };
 
 const setUpdateListView = ({ field, from, to }: DigitalCardUpdate) => {
+  if (!DIGITALCARD_HISTORY[field]) return;
+
   return (
     <li>
       <p className={S["field"]}>{setFieldName(field)}</p>

@@ -81,3 +81,27 @@ export function pickFields<T extends object, K extends keyof T>(
   });
   return result;
 }
+
+export function formatBirthDate(dateStr: string): string {
+  if (!/^\d{8}$/.test(dateStr)) return "";
+
+  const year = dateStr.substring(0, 4);
+  const month = dateStr.substring(4, 6);
+  const day = dateStr.substring(6, 8);
+
+  return `${year}.${month}.${day}`;
+}
+
+export function formatPhoneNumber(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
+
+  if (digits.length === 11) {
+    return `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7, 11)}`;
+  }
+
+  if (digits.length === 10) {
+    return `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6, 10)}`;
+  }
+
+  return "";
+}

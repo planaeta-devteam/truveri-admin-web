@@ -1,0 +1,25 @@
+.wrap {
+  margin-top: 30px;
+
+  .dimm {
+    color: $--gray-600;
+  }
+}
+
+.thumbnail {
+  margin: auto;
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border: 1px solid $--border-300;
+
+  > img {
+    object-fit: contain;
+  }
+}
+
+.loginId {
+  .signout {
+    color: $--gray-400;
+  }
+}

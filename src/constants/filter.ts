@@ -1,4 +1,8 @@
-import { DigitalcardFilterType, UserFilterType } from "@/types/filter";
+import {
+  DigitalcardFilterType,
+  ScanFilterType,
+  UserFilterType,
+} from "@/types/filter";
 
 export const DIGITALCARD_SEARCH_TYPE_FILTER = [
   {
@@ -15,13 +19,19 @@ export const DIGITALCARD_FILTER_DEFAULT_VALUE: DigitalcardFilterType = {
   endDate: null,
 };
 
+export const SCAN_FILTER_DEFAULT_VALUE: ScanFilterType = {
+  title: "",
+  startDate: null,
+  endDate: null,
+};
+
 export const USER_SEARCH_TYPE_FILTER = [
   {
-    id: "userId",
-    name: "회원 ID",
+    id: "loginId",
+    name: "회원 아이디",
   },
   {
-    id: "userName",
+    id: "name",
     name: "실명",
   },
   {
@@ -31,9 +41,9 @@ export const USER_SEARCH_TYPE_FILTER = [
 ];
 
 export const USER_GENDER = [
-  { value: "A", name: "전체" },
-  { value: "F", name: "여자" },
-  { value: "M", name: "남자" },
+  { value: "ALL", name: "전체" },
+  { value: "FEMALE", name: "여자" },
+  { value: "MALE", name: "남자" },
 ];
 
 export const USER_FILTER_DEFAULT_VALUE: UserFilterType = {

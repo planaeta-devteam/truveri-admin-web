@@ -30,7 +30,7 @@ const OpenRequest = ({ id }: Props) => {
     <ul className={S["container"]}>
       {data?.map((req) => {
         return (
-          <li className={S["card"]}>
+          <li className={S["card"]} key={req.id}>
             <p className={S["req-date"]}>
               {formatDateTime(req.requestedAt).formattedDate}
             </p>

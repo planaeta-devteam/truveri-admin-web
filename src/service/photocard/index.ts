@@ -4,6 +4,7 @@ import APIS from "@/utils/apis";
 import { authGet, authPost } from "@/utils/axios/axios.common";
 import { pickFields } from "@/utils/format";
 
+export type OpenRequestStatus = "PENDING" | "REJECTED" | "APPROVED";
 export interface DigitalCardType {
   id: number;
   title: string;
@@ -81,7 +82,7 @@ interface GetDigitalCardRequestsType {
   id: number;
   requesterId: number;
   loginId: string;
-  status: "PENDING" | "REJECTED" | "APPROVED";
+  status: OpenRequestStatus;
   requestedAt: string;
   respondedAt: string;
   requestMessage: string;

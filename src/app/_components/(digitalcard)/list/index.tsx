@@ -21,13 +21,14 @@ const DigitalCardList = ({ searchParams }: Props) => {
   const pathname = usePathname();
   const page = searchParams.page;
 
-  const { data, isLoading, isFetching } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: [
       APIS.DIGITALCARD_LIST.queryKey,
       getQueryObjectFromSearchParams(searchParams),
       page,
     ],
     queryFn: () => getDigitalCardList(searchParams),
+    staleTime: 0,
   });
 
   useDataPageLoading(isLoading);
@@ -40,7 +41,7 @@ const DigitalCardList = ({ searchParams }: Props) => {
     {
       header: "생성일자",
       key: "createdAt",
-      width: "300px",
+      width: "400px",
       render: (_row, index) => {
         const { formattedDate, formattedTime } = formatDateTime(_row.createdAt);
         return (
@@ -53,13 +54,13 @@ const DigitalCardList = ({ searchParams }: Props) => {
     {
       header: "디지털카드명",
       key: "title",
-      width: "820px",
+      width: "100%",
       render: (_row, index) => <span>{_row.title}</span>,
     },
     {
       header: "생성회원",
       key: "loginId",
-      width: "300px",
+      width: "400px",
       render: (_row, index) => (
         <span className={_row.isDeletedUser ? S["signout"] : S["signin"]}>
           {_row.loginId}
@@ -85,7 +86,7 @@ const DigitalCardList = ({ searchParams }: Props) => {
         height="760px"
         data={listData || []}
         noDataText="데이터가 없습니다."
-        onRowClick={(row) => router.push(`/digitalcard/${row.id}`)}
+        onRowClick={(row) => router.push(`/digitalcard/${row.id}?tab=ADDED`)}
       />
       <Pagination
         count={totalCount || 1}

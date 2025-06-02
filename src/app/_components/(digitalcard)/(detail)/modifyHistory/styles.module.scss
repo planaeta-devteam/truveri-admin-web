@@ -11,7 +11,14 @@
   }
 
   .date {
-    @include B-2-B;
+    > span {
+      @include B-2-B;
+
+      &.time {
+        margin-left: 10px;
+        @include B-2-R;
+      }
+    }
   }
 
   .history {
@@ -28,10 +35,11 @@
 
       .row {
         margin-top: 8px;
-        @include flex($justify: flex-start, $gap: 10px);
+        @include flex($justify: flex-start, $align: flex-start, $gap: 10px);
         color: $--gray-600;
 
         .type {
+          flex-shrink: 0;
           display: inline-block;
           @include flex;
           width: 50px;

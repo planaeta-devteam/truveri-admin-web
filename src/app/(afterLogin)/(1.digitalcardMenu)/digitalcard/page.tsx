@@ -18,24 +18,24 @@ const Digitalcard = async (params: Props) => {
   const page = searchParams?.page;
   if (!page) redirect("/digitalcard?page=1", "replace" as RedirectType);
 
-  const qc = getQueryClient();
+  // const qc = getQueryClient();
 
-  await qc.prefetchQuery({
-    queryKey: [
-      APIS.DIGITALCARD_LIST.queryKey,
-      getQueryObjectFromSearchParams(searchParams),
-      page,
-    ],
-    queryFn: () => getDigitalCardList(params.searchParams),
-  });
+  // await qc.prefetchQuery({
+  //   queryKey: [
+  //     APIS.DIGITALCARD_LIST.queryKey,
+  //     getQueryObjectFromSearchParams(searchParams),
+  //     page,
+  //   ],
+  //   queryFn: () => getDigitalCardList(params.searchParams),
+  // });
 
   return (
     <PageContainer>
       <PageTitle title="디지털카드 현황" />
       <DigitalCardFilter searchParams={searchParams} />
-      <HydrationBoundary state={dehydrate(qc)}>
-        <DigitalCardList searchParams={searchParams} />
-      </HydrationBoundary>
+      {/* <HydrationBoundary state={dehydrate(qc)}> */}
+      <DigitalCardList searchParams={searchParams} />
+      {/* </HydrationBoundary> */}
     </PageContainer>
   );
 };

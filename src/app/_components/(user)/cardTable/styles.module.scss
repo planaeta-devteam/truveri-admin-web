@@ -1,0 +1,11 @@
+.thumbnail {
+  position: relative;
+  margin: auto;
+  width: 120px;
+  height: 120px;
+  border: 1px solid $--border-300;
+
+  > img {
+    object-fit: contain;
+  }
+}

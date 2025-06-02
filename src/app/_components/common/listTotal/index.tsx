@@ -7,7 +7,7 @@ interface Props {
 const ListTotal = ({ total }: Props) => {
   return (
     <p className={S["total"]}>
-      총 <span>{formatNumber(total)}</span>건
+      총<span>{formatNumber(total)}</span>건
     </p>
   );
 };
