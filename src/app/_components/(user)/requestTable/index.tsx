@@ -95,7 +95,7 @@ const RequestTable = () => {
         return (
           <span className={S[`status-${status}`]}>
             {status === "PENDING"
-              ? "요청완료"
+              ? "요청 완료"
               : status === "APPROVED"
               ? "수락"
               : "거절"}

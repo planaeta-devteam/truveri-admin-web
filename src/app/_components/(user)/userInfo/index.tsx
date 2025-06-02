@@ -4,7 +4,11 @@ import { useQuery } from "@tanstack/react-query";
 import S from "./styles.module.scss";
 import APIS from "@/utils/apis";
 import { getUserDetail } from "@/service/user";
-import { formatDateTime } from "@/utils/format";
+import {
+  formatBirthDate,
+  formatDateTime,
+  formatPhoneNumber,
+} from "@/utils/format";
 
 interface Props {
   userId: string;
@@ -15,12 +19,6 @@ const UserInfo = ({ userId }: Props) => {
     queryKey: [APIS.USER_DETAIL.queryKey, userId],
     queryFn: () => getUserDetail(userId),
   });
-
-  const gender = !detailData?.gender
-    ? "-"
-    : detailData?.gender === "MALE"
-    ? "남자"
-    : "여자";
 
   return (
     <table className={S["info"]}>
@@ -39,9 +37,21 @@ const UserInfo = ({ userId }: Props) => {
         <tr>
           <td>{detailData?.loginId || "-"}</td>
           <td>{detailData?.name || "-"}</td>
-          <td>{detailData?.birthDate || "-"}</td>
-          <td>{gender}</td>
-          <td>{detailData?.phone || "-"}</td>
+          <td>
+            {detailData?.birthDate
+              ? formatBirthDate(detailData?.birthDate)
+              : "-"}
+          </td>
+          <td>
+            {!detailData?.gender
+              ? "-"
+              : detailData?.gender === "MALE"
+              ? "남자"
+              : "여자"}
+          </td>
+          <td>
+            {detailData?.phone ? formatPhoneNumber(detailData?.phone) : "-"}
+          </td>
           <td>
             {detailData?.createdAt
               ? formatDateTime(detailData?.createdAt).formattedDate
