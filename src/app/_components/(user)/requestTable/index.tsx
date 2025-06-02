@@ -15,7 +15,7 @@ import {
 } from "next/navigation";
 import { ListTotal, Pagination, Table } from "../../common";
 import { TableColumnsType } from "@/types/table";
-import { formatDateTime, getQueryObjectFromSearchParams } from "@/utils/format";
+import { formatDateTime } from "@/utils/format";
 import useDataPageLoading from "@/hooks/useDataPageLoading";
 import Image from "next/image";
 import S from "./styles.module.scss";
@@ -74,7 +74,6 @@ const RequestTable = () => {
         return (
           <div className={S["thumbnail"]}>
             <Image src={_row.thumbnailImageUrl} alt="thumbnail" fill />
-            {_row.thumbnailImageUrl}
           </div>
         );
       },
@@ -84,12 +83,7 @@ const RequestTable = () => {
       key: "title",
       width: "506px",
       render: (_row, index) => {
-        const { formattedDate, formattedTime } = formatDateTime(_row.title);
-        return (
-          <span>
-            {formattedDate} {formattedTime}
-          </span>
-        );
+        return <span>{_row.title}</span>;
       },
     },
     {

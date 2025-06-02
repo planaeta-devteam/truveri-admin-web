@@ -10,10 +10,6 @@
     background: url("/assets/images/login_bg.png") center center no-repeat;
     background-size: cover;
     color: $--base-white;
-
-    > svg {
-      filter: drop-shadow(0px 0px 50px #00000066);
-    }
   }
 
   .form {
