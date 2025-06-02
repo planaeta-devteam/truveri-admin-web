@@ -4,15 +4,9 @@ import UserInfo from "@/app/_components/(user)/userInfo";
 import PageContainer from "@/app/_components/common/pageContainer";
 import PageTitle from "@/app/_components/common/pageTitle";
 import { USER_DETAIL_TAB } from "@/constants/menu";
-import {
-  getUserCreateDigitalCardList,
-  getUserDetail,
-  getUserOpenRequestList,
-  getUserScanList,
-} from "@/service/user";
+import { getUserDetail } from "@/service/user";
 import { IdParams, PageSearchParams } from "@/types/params";
 import APIS from "@/utils/apis";
-import { getQueryObjectFromSearchParams } from "@/utils/format";
 import getQueryClient from "@/utils/queryClient";
 import { HydrationBoundary, dehydrate } from "@tanstack/react-query";
 import { RedirectType, redirect } from "next/navigation";

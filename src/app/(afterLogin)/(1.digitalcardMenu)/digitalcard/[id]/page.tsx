@@ -1,8 +1,6 @@
 import PageTitle from "@/app/_components/common/pageTitle";
-
 import { IdParams, PageSearchParams } from "@/types/params";
 import { RedirectType, redirect } from "next/navigation";
-
 import getQueryClient from "@/utils/queryClient";
 import APIS from "@/utils/apis";
 import { getDigitalCardDetail, getDigitalCardExtra } from "@/service/photocard";
