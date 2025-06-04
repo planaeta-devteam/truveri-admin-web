@@ -63,11 +63,14 @@ const ScanFilter = ({ searchParams }: Props) => {
     if (data.startDate) {
       searchParams.set(
         "startDate",
-        formatDateTime(data.startDate).formattedDate
+        formatDateTime(data.startDate, "-").formattedDate
       );
     }
     if (data.endDate) {
-      searchParams.set("endDate", formatDateTime(data.endDate).formattedDate);
+      searchParams.set(
+        "endDate",
+        formatDateTime(data.endDate, "-").formattedDate
+      );
     }
 
     searchParams.set("page", String(1));
@@ -78,12 +81,6 @@ const ScanFilter = ({ searchParams }: Props) => {
   const handleReset = () => {
     reset(SCAN_FILTER_DEFAULT_VALUE);
   };
-
-  useEffect(() => {
-    console.log("여기안돔?");
-    // todo : 셀렉트 박스 값 셋팅 해야함
-    // reset(searchParams);
-  }, [searchParams]);
 
   return (
     <FormProvider {...methods}>

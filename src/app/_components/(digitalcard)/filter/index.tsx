@@ -62,11 +62,14 @@ const DigitalCardFilter = ({ searchParams }: Props) => {
     if (data.startDate) {
       searchParams.set(
         "startDate",
-        formatDateTime(data.startDate).formattedDate
+        formatDateTime(data.startDate, "-").formattedDate
       );
     }
     if (data.endDate) {
-      searchParams.set("endDate", formatDateTime(data.endDate).formattedDate);
+      searchParams.set(
+        "endDate",
+        formatDateTime(data.endDate, "-").formattedDate
+      );
     }
 
     searchParams.set("page", String(1));
@@ -77,12 +80,6 @@ const DigitalCardFilter = ({ searchParams }: Props) => {
   const handleReset = () => {
     reset(DIGITALCARD_FILTER_DEFAULT_VALUE);
   };
-
-  useEffect(() => {
-    console.log("여기여기");
-    // todo : 셀렉트 박스 값 셋팅 해야함
-    // reset(searchParams);
-  }, [searchParams]);
 
   return (
     <FormProvider {...methods}>

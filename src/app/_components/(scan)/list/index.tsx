@@ -92,7 +92,9 @@ const ScanList = ({ searchParams }: Props) => {
   ];
 
   const pageHandler = ({ selected }: { selected: number }) => {
-    router.push(`${pathname}?page=${selected + 1}`);
+    const query = new URLSearchParams(searchParams);
+    query.set("page", String(selected + 1));
+    router.push(pathname + "?" + query);
   };
 
   return (

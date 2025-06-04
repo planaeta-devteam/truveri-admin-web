@@ -67,12 +67,15 @@ const UserFilter = ({ searchParams }: Props) => {
     if (data.startDate) {
       searchParams.set(
         "startDate",
-        formatDateTime(data.startDate).formattedDate
+        formatDateTime(data.startDate, "-").formattedDate
       );
     }
 
     if (data.endDate) {
-      searchParams.set("endDate", formatDateTime(data.endDate).formattedDate);
+      searchParams.set(
+        "endDate",
+        formatDateTime(data.endDate, "-").formattedDate
+      );
     }
 
     searchParams.set("page", String(1));

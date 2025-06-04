@@ -126,9 +126,10 @@ instance.interceptors.response.use(
           }
           break;
         default:
-          Toast({
-            title: `ERROR :: ${error.status}`,
-          });
+          console.error(`[axios error] ${error.status}`);
+          // Toast({
+          //   title: `ERROR :: ${error.status}`,
+          // });
           break;
       }
     }

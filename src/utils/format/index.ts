@@ -32,7 +32,10 @@ export const formatDate = ({
 
 export const KST = "Asia/Seoul";
 
-export const formatDateTime = (dateInput: Date | string | null) => {
+export const formatDateTime = (
+  dateInput: Date | string | null,
+  dateJoin?: string
+) => {
   if (!dateInput) {
     return { formattedDate: "-", formattedTime: "-" }; // 항상 객체 형태 유지
   }
@@ -40,8 +43,12 @@ export const formatDateTime = (dateInput: Date | string | null) => {
   const date = typeof dateInput === "string" ? new Date(dateInput) : dateInput;
   const zonedDate = toZonedTime(date, KST);
 
+  const joinStr = dateJoin || ".";
+
   return {
-    formattedDate: format(zonedDate, "yyyy.MM.dd", { timeZone: KST }),
+    formattedDate: format(zonedDate, `yyyy${joinStr}MM${joinStr}dd`, {
+      timeZone: KST,
+    }),
     formattedTime: format(zonedDate, "HH:mm", { timeZone: KST }),
     formattedFullTime: format(zonedDate, "HH:mm:ss", { timeZone: KST }),
   };
