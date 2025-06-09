@@ -3,9 +3,13 @@
   position: relative;
   width: 120px;
   height: 120px;
+  border: 1px solid $--border-300;
 
   > img {
     object-fit: contain;
-    border: 1px solid $--border-300;
+
+    &.delete {
+      opacity: 0.3;
+    }
   }
 }

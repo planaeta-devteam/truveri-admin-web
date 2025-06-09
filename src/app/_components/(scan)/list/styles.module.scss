@@ -15,6 +15,10 @@
 
   > img {
     object-fit: contain;
+
+    &.delete {
+      opacity: 0.3;
+    }
   }
 }
 

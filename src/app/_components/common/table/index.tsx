@@ -46,11 +46,14 @@ const Table = <T,>({
     column: TableColumnsType<T>,
     rowIndex: number
   ) => {
-    const cellContent = !!row[column.key]
-      ? column.render
+    const cellContent =
+      row[column.key] === undefined ||
+      row[column.key] === null ||
+      row[column.key] === ""
+        ? "-"
+        : column.render
         ? column.render(row, rowIndex)
-        : (row[column.key] as React.ReactNode)
-      : "-";
+        : (row[column.key] as React.ReactNode);
 
     return (
       <td

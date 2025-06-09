@@ -59,7 +59,12 @@ const ScanList = ({ searchParams }: Props) => {
       render: (_row, index) => {
         return (
           <div className={S["thumbnail"]}>
-            <Image src={_row.thumbnailImageUrl} alt="thumbnail" fill />
+            <Image
+              src={_row.thumbnailImageUrl}
+              className={_row?.isDeleted ? S["delete"] : ""}
+              alt="thumbnail"
+              fill
+            />
           </div>
         );
       },

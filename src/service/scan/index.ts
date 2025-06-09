@@ -8,6 +8,7 @@ export interface UserScanCardType {
   scannedAt: string;
   loginId: string;
   isWithdrawn: boolean;
+  isDeleted: boolean;
 }
 export interface UserScanListType {
   totalCount: number;

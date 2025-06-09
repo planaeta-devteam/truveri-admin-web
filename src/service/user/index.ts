@@ -58,6 +58,7 @@ export interface UserScanCardType {
   artistName: string[];
   thumbnailImageUrl: string;
   scannedAt: string;
+  isDeleted: boolean;
 }
 export interface UserScanListType {
   totalCount: number;
