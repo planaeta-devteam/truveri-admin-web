@@ -58,14 +58,20 @@ const ScanList = ({ searchParams }: Props) => {
       width: "200px",
       render: (_row, index) => {
         return (
-          <div className={S["thumbnail"]}>
-            <Image
-              src={_row.thumbnailImageUrl}
-              className={_row?.isDeleted ? S["delete"] : ""}
-              alt="thumbnail"
-              fill
-            />
-          </div>
+          <>
+            {_row?.isDeleted ? (
+              <span className={S["thumbnail-delete"]}>삭제된 디지털카드</span>
+            ) : (
+              <div className={S["thumbnail"]}>
+                <Image
+                  src={_row.thumbnailImageUrl}
+                  alt="thumbnail"
+                  fill
+                  sizes="120px"
+                />
+              </div>
+            )}
+          </>
         );
       },
     },

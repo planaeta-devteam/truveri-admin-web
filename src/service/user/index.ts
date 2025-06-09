@@ -89,6 +89,7 @@ export interface UserCreateDigitalCardCardType {
   thumbnailImageUrl: string;
   hasExtra: boolean;
   accessRequestCount: number;
+  isDeleted: boolean;
 }
 export interface UserCreateDigitalCardListType {
   totalCount: number;
@@ -118,6 +119,7 @@ export interface UserOpenRequestCardType {
   title: string;
   thumbnailImageUrl: string;
   status: OpenRequestStatus;
+  isDeleted: boolean;
 }
 export interface UserOpenRequestListType {
   totalCount: number;

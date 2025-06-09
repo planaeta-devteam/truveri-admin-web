@@ -8,4 +8,7 @@
   > img {
     object-fit: contain;
   }
+  &-delete {
+    color: $--gray-400;
+  }
 }
