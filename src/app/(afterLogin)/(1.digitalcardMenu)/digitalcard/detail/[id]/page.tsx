@@ -24,7 +24,7 @@ const DigitalCardDetail = async (params: Props) => {
     if (!tab) searchParams.set("tab", firstTabKey);
 
     redirect(
-      `/digitalcard/${id}?${searchParams.toString()}`,
+      `/digitalcard/detail/${id}?${searchParams.toString()}`,
       "replace" as RedirectType
     );
   }

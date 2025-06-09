@@ -35,7 +35,7 @@ const DigitalcardPage = ({ id, nowTab }: Props) => {
             <Link
               key={key}
               className={`${S["tab"]} ${nowTab === key ? S["active"] : ""}`}
-              href={`/digitalcard/${id}?tab=${key}`}
+              href={`/digitalcard/detail/${id}?tab=${key}`}
               replace={true}
             >
               {label}
