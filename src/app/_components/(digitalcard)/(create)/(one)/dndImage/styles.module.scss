@@ -1,0 +1,24 @@
+.wrap {
+  position: relative;
+  border: 1px dashed $--border;
+  @include in_1_R;
+  color: $--gray-600;
+  cursor: pointer;
+
+  .delete {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+    width: 26px;
+    height: 26px;
+    border-radius: 4px;
+    background-color: $--modal-50;
+    cursor: pointer;
+  }
+
+  &.highlight,
+  &:hover {
+    border-color: $--primary-600;
+  }
+}

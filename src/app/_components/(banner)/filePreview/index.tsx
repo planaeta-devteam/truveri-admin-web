@@ -12,7 +12,7 @@ const PreviewWrap = ({ handleDelete, children }: PreviewProps) => {
     <div className={S["preview"]}>
       {handleDelete && (
         <button className={S["delete"]} onClick={handleDelete}>
-          <CloseIcon />
+          <CloseIcon width={24} heigh={24} />
         </button>
       )}
       {children}

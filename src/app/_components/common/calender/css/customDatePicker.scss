@@ -27,16 +27,31 @@
     &__header {
     }
 
-    &__day {
-      &-names {
+    &__year {
+      &--container {
+        padding: 20px;
+      }
+      &-wrapper {
         margin-top: 20px;
-        @include flex($gap: 6px);
-        @include B-3-R;
-        text-align: center;
+        @include grid($repeat: 3, $gap: 4px);
       }
 
-      &-name {
-        width: 36px;
+      &-text {
+        width: 120px;
+        height: 40px;
+        @include flex;
+        border: 1px solid $--border;
+        border-radius: 4px;
+        @include B-2-R;
+
+        &--selected {
+          background-color: $--primary-600;
+          color: #fff;
+        }
+
+        &:not(&--selected):hover {
+          background-color: $--primary-100;
+        }
       }
     }
 
@@ -66,19 +81,28 @@
         color: red !important;
       }
 
+      &-names {
+        margin-top: 20px;
+        @include flex($gap: 6px);
+        @include B-3-R;
+        text-align: center;
+      }
+
+      &-name {
+        width: 36px;
+
+        &:first-child {
+          color: #ff0404;
+        }
+      }
+
       &--highlighted {
         position: relative;
         border-radius: 0;
         background-color: inherit;
         color: #111111;
       }
-    }
 
-    &__day-name:first-child {
-      color: #ff0404;
-    }
-
-    &__day {
       &--disabled {
         opacity: 0.2;
       }

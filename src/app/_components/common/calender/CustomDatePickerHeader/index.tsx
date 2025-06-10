@@ -2,22 +2,33 @@ import { ReactDatePickerCustomHeaderProps } from "react-datepicker";
 import S from "./styles.module.scss";
 import { CalendarArrowIcon } from "@icons/index";
 
-const CustomDatePickerHeader = (props: ReactDatePickerCustomHeaderProps) => {
+const CustomDatePickerHeader = (
+  props: ReactDatePickerCustomHeaderProps & { showYearPicker?: boolean }
+) => {
   const formatDate = (d: Date): string => {
     const date = new Date(d);
-    const monthIndex = date.getMonth() + 1;
-    const year = date.getFullYear();
-    return `${year}년 ${`0${monthIndex}`.slice(-2)}월`;
+    if (props.showYearPicker) {
+      const yearItemNumber = 12;
+      const currentYear = date.getFullYear();
+      const startYear = currentYear - (currentYear % yearItemNumber) + 1;
+      const endYear = startYear + yearItemNumber - 1;
+      return `${startYear}년 - ${endYear}년`;
+    } else {
+      const year = date.getFullYear();
+      return `${year}년 ${String(date.getMonth() + 1)
+        .padStart(2, "0")
+        .slice(-2)}월`;
+    }
   };
 
   const decrease = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     e.preventDefault();
-    props.decreaseMonth();
+    props.showYearPicker ? props.decreaseYear() : props.decreaseMonth();
   };
 
   const increase = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>) => {
     e.preventDefault();
-    props.increaseMonth();
+    props.showYearPicker ? props.increaseYear() : props.increaseMonth();
   };
 
   return (

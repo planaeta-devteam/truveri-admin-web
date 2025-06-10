@@ -11,5 +11,10 @@
     min-width: max-content;
     @include B_2_B;
     word-break: keep-all;
+
+    .required {
+      margin-left: 4px;
+      color: $--primary-600;
+    }
   }
 }

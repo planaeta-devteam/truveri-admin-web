@@ -1,4 +1,5 @@
 import DigitalCardFilter from "@/app/_components/(digitalcard)/filter";
+import CreateHandler from "@/app/_components/(digitalcard)/handler";
 import DigitalCardList from "@/app/_components/(digitalcard)/list";
 import PageContainer from "@/app/_components/common/pageContainer";
 import PageTitle from "@/app/_components/common/pageTitle";
@@ -15,7 +16,9 @@ const Digitalcard = async (params: Props) => {
 
   return (
     <PageContainer>
-      <PageTitle title="디지털카드 현황" />
+      <PageTitle title="디지털카드 현황">
+        <CreateHandler />
+      </PageTitle>
       <DigitalCardFilter searchParams={searchParams} />
       <DigitalCardList searchParams={searchParams} />
     </PageContainer>

@@ -23,3 +23,34 @@ export interface HasWatchInputProps<T = string> {
   readOnly?: boolean;
   customClass?: string;
 }
+
+export type ArtistDetailType = {
+  name: string;
+  nameEn: string;
+  nameEtc: string;
+  birthDate: Date | null;
+  deathDate: Date | null;
+  nationaliry: string;
+};
+
+export type DigitalCardFormType = {
+  title: string;
+  titleEn: string;
+  titleEtc: string;
+  artistList: ArtistDetailType[];
+  sizeWidth: number;
+  sizeHeight: number;
+  material: string;
+  productionYear: string;
+  thumbnailImageFile: File | null;
+  workProofFile: File | null;
+  artistProofFile: File | null;
+  workIndexImageFile: File | null;
+  additionalMediaList: File[];
+  artistResumeFile: File | null;
+  eCatalogFile: File | null;
+  price: number;
+  provenance: string;
+  contactType: string;
+  contactValue: string;
+};

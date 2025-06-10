@@ -22,6 +22,7 @@ interface Props {
   readOnly?: boolean;
   error?: boolean;
   placeholder?: string;
+  showYearPicker?: boolean;
 }
 /** Exemple date & time format
  * "yyyy-MM-dd hh:mm"
@@ -40,6 +41,7 @@ const Calendar = forwardRef<HTMLInputElement, Props>(
       readOnly = false,
       error = false,
       placeholder,
+      showYearPicker,
     },
     ref
   ) => {
@@ -93,8 +95,14 @@ const Calendar = forwardRef<HTMLInputElement, Props>(
           disabled={disabled}
           onCalendarClose={handleSetOpen}
           onCalendarOpen={handleSetOpen}
-          renderCustomHeader={(props) => <CustomDatePickerHeader {...props} />}
+          renderCustomHeader={(props) => (
+            <CustomDatePickerHeader
+              {...props}
+              showYearPicker={showYearPicker}
+            />
+          )}
           readOnly={readOnly}
+          showYearPicker={showYearPicker}
         />
       </div>
     );

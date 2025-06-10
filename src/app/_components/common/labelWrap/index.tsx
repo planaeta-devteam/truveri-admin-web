@@ -6,12 +6,14 @@ interface Props extends PropsWithChildren {
   full?: boolean;
   dir?: "row" | "column";
   labelW?: string;
+  required?: boolean;
 }
 const LabelWrap = ({
   label = "",
   full,
   dir = "row",
   labelW,
+  required,
   children,
 }: Props) => {
   return (
@@ -21,6 +23,7 @@ const LabelWrap = ({
     >
       <div className={S["label"]} style={{ minWidth: labelW || undefined }}>
         {label}
+        {required && <span className={S["required"]}>*</span>}
       </div>
       {children}
     </div>

@@ -80,3 +80,7 @@ export const ECHO_NAME = {
   VIDEO: "영상",
   PRINT: "판화",
 } as const;
+
+export const DIGITALCARD_FORM_DEFAULT_VALUE = {
+  artistList: [],
+};
