@@ -30,3 +30,4 @@ export { default as DeleteIcon } from "./delete.svg";
 export { default as ReorderIcon } from "./dnd_reorder.svg";
 export { default as UploadIcon } from "./upload.svg";
 export { default as CloseIcon } from "./close.svg";
+export { default as EmptyPhotoIcon } from "./empty_photo.svg";

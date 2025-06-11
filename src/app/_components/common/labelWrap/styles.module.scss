@@ -4,6 +4,12 @@
   }
 
   &.column {
+    @include flex(
+      $direction: column,
+      $justify: flex-start,
+      $align: stretch,
+      $gap: 16px
+    );
   }
 
   > .label {

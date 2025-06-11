@@ -131,3 +131,26 @@
   height: 100%;
   @include ellipsis;
 }
+
+.textarea {
+  width: 100%;
+  height: 100%;
+  @include inputBox;
+  padding: 10px 16px;
+  resize: none;
+
+  // 포커스 제거 (readonly일 때)
+  &[readonly]:focus {
+    outline: none;
+    box-shadow: none;
+  }
+
+  // 읽기 가능할 때만 포커스 스타일 적용
+  &:not([readonly]):hover,
+  &:not([readonly]):active,
+  &:not([readonly]):focus {
+    outline: none;
+    border-color: $--primary-600;
+    box-shadow: none;
+  }
+}

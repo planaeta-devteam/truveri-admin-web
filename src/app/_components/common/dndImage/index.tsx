@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import S from "./styles.module.scss";
-import { CloseIcon } from "@icons/index";
+import { CloseIcon, EmptyPhotoIcon } from "@icons/index";
 
 interface Props {
   customClass?: string;
@@ -11,6 +11,7 @@ interface Props {
   objectFit?: "cover" | "contain";
   setImage: (file: File) => void;
   onDelete: () => void;
+  readonly?: boolean;
 }
 const DndImage = ({
   customClass,
@@ -18,13 +19,13 @@ const DndImage = ({
   objectFit = "contain",
   setImage,
   onDelete,
+  readonly,
 }: Props) => {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [highlight, setHighlight] = useState(false);
 
   const handleFiles = (files: FileList) => {
     const file = Array.from(files)[0];
-
     setImage(file);
   };
 
@@ -41,17 +42,22 @@ const DndImage = ({
   return (
     <div
       className={`${S["wrap"]} ${customClass || ""} ${
-        highlight ? S["highlight"] : ""
-      }`}
+        readonly ? S["readonly"] : ""
+      } ${highlight ? S["highlight"] : ""}`}
       onDragOver={(e) => {
         e.preventDefault();
         setHighlight(true);
       }}
       onDragLeave={() => setHighlight(false)}
-      onDrop={handleDrop}
-      onClick={() => inputRef.current?.click()}
+      onDrop={readonly ? undefined : handleDrop}
+      onClick={readonly ? undefined : () => inputRef.current?.click()}
     >
-      {img ? (
+      {readonly ? (
+        <div className={S["empty"]}>
+          <EmptyPhotoIcon width={120} height={120} />
+          <p>등록된 이미지가 없습니다.</p>
+        </div>
+      ) : img ? (
         <>
           <button
             className={S["delete"]}

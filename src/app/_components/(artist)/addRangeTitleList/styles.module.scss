@@ -1,0 +1,30 @@
+.wrap {
+  @include flex($align: stretch, $gap: 10px);
+
+  .year {
+    width: 80px;
+    flex-shrink: 0;
+  }
+
+  .range {
+    display: inline-block;
+    @include flex;
+    height: inherit;
+  }
+
+  .handler {
+    @include flex($align: stretch, $gap: 4px);
+    > button {
+      @include flex;
+      flex-shrink: 0;
+      width: 50px;
+      height: inherit;
+      border-radius: 4px;
+      background-color: $--gray-100;
+      cursor: pointer;
+      &:hover {
+        background-color: $--gray-100;
+      }
+    }
+  }
+}

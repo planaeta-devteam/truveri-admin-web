@@ -1,0 +1,77 @@
+import APIS from "@/utils/apis";
+import { authGet, authPost } from "@/utils/axios/axios.common";
+import { headers } from "next/headers";
+
+export interface ArtistItemType {
+  id: number;
+  createdAt: string;
+  updatedAt: string;
+  isDeleted: boolean;
+  name: string;
+  nameEn: string;
+  nameEtc: string;
+  artistPhoto: string;
+  birthDate: string;
+  deathDate: string;
+  nationality: string;
+  email: string;
+  snsAdress: string;
+  youtubeUrl: string;
+  education: string;
+  awards: string;
+  collection: string;
+  literature: string;
+  soloExhibitions: string;
+  selectedExhibitions: string;
+  biennials: string;
+}
+// export interface ArtistListType {
+//   totalCount: number;
+//   data: ArtistItemType[];
+// }
+export const getArtistList = async (): Promise<ArtistItemType[]> => {
+  const response = await authGet(APIS.ARTIST_LIST.endpoint);
+  return response.data;
+};
+
+export interface CreateArtistParamsType {
+  name: string;
+  nameEn: string;
+  nameEtc: string;
+  birthDate: string;
+  deathDate: string;
+  nationality: string;
+  email: string;
+  snsAdress: string;
+  artistPhoto?: string;
+  youtubeUrl?: string;
+  education?: string;
+  awards?: string;
+  collection?: string;
+  literature?: string;
+  soloExhibitions?: string;
+  selectedExhibitions?: string;
+  biennials?: string;
+}
+export const createArtist = async (data: CreateArtistParamsType) => {
+  const response = await authPost(APIS.ARTIST_CREATE.endpoint, data);
+
+  return response.data;
+};
+
+export const getArtistDetail = async (id: number): Promise<ArtistItemType> => {
+  const response = await authGet(APIS.ARTIST_DETAIL.endpoint + id);
+  return response.data;
+};
+
+export const uploadFile = async (file: File) => {
+  const data = new FormData();
+  data.append("file", file);
+  const response = await authPost(APIS.FILE.endpoint, data, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
+
+  return response.data;
+};

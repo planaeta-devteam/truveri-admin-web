@@ -6,6 +6,7 @@ export interface CustomInputProps<T> {
   label?: string;
   icon?: React.ReactNode;
   customClass?: string;
+  onlyNumber?: boolean;
 }
 
 export type BaseInputProps<T = string> = CustomInputProps<T> &

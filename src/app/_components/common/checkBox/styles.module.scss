@@ -29,5 +29,6 @@
   .label {
     @include B_3_M;
     color: $--gray-900;
+    width: max-content;
   }
 }

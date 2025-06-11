@@ -12,7 +12,7 @@ $--input-height: 48px;
     overflow: hidden;
     @include inputBox;
 
-    &:hover {
+    &:not(.disabled, .readonly):hover {
       border-color: $--primary-600;
 
       .select-target-arrow {
@@ -20,8 +20,12 @@ $--input-height: 48px;
       }
     }
 
-    &.disabled {
+    &.disabled,
+    &.readonly {
       cursor: default;
+    }
+
+    &.disabled {
       color: $--gray-900;
       background-color: $--bg-gray;
     }

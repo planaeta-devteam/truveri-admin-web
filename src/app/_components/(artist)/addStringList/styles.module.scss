@@ -1,0 +1,14 @@
+.wrap {
+  @include flex($align: stretch, $gap: 10px);
+
+  > button {
+    @include flex;
+    width: 120px;
+    height: inherit;
+    border: 1px solid $--border;
+    cursor: pointer;
+    &:hover {
+      background-color: $--gray-100;
+    }
+  }
+}

@@ -2,7 +2,6 @@
   @include flex($direction: column, $justify: stretch, $align: stretch);
   min-width: $--menu-width;
   height: 100dvh;
-  z-index: 999;
   background-color: $--primary-900;
   overflow: hidden;
 

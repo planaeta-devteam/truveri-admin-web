@@ -1,0 +1,90 @@
+.form {
+  width: 100%;
+  min-width: 600px;
+  margin-top: 30px;
+  padding: 36px 30px;
+  background-color: $--base-white;
+  border: 1px solid $--border;
+  border-radius: 4px;
+
+  &-wrap {
+    @include flex($direction: column, $align: stretch, $gap: 26px);
+
+    .row {
+      @include flex($justify: stretch, $align: flex-start, $gap: 26px);
+    }
+
+    .column {
+      @include flex($direction: column, $align: flex-start, $gap: 10px);
+    }
+
+    .artistPhoto {
+      width: 300px;
+      height: 300px;
+    }
+
+    .birthAndDeath {
+      @include flex($gap: 20px);
+    }
+
+    .content {
+      @include flex($align: stretch, $gap: 10px);
+      padding: 10px 20px;
+      border: 1px solid $--border;
+      background-color: $--gray-50;
+      border-radius: 4px;
+
+      &-item {
+        width: 100%;
+        @include flex($justify: flex-start, $gap: 10px);
+
+        > span {
+          flex-shrink: 0;
+          width: 90px;
+          margin-right: 10px;
+        }
+        > a {
+          width: 100%;
+
+          &:hover {
+            color: $--primary-600;
+          }
+        }
+
+        > span,
+        > a {
+          @include flex($justify: flex-start);
+          height: 100%;
+          @include B_3_R;
+        }
+      }
+
+      > button {
+        height: 100%;
+        aspect-ratio: 1/1;
+        border-radius: 4px;
+        cursor: pointer;
+
+        &:hover {
+          background-color: $--gray-100;
+        }
+      }
+    }
+
+    .collection {
+      width: 100%;
+      height: 200px;
+    }
+  }
+
+  .handler {
+    margin-top: 32px;
+    @include flex($gap: 10px);
+  }
+}
+
+.empty {
+  padding-left: 10px;
+  color: $--gray-300;
+  @include B_3_R;
+}

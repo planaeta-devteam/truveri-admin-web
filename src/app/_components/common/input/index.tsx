@@ -20,11 +20,12 @@ export const TextInput = forwardRef<HTMLInputElement, BaseInputProps>(
       customClass,
       disabled,
       icon,
+      onlyNumber,
       ...rest
     },
     ref
   ) => (
-    <div className={S["textWrap"]}>
+    <div className={`${S["textWrap"]} ${customClass}`}>
       {label && <label>{label}</label>}
       <div
         className={`${S["input"]} ${rest.readOnly ? S["readOnly"] : ""} ${
@@ -33,8 +34,34 @@ export const TextInput = forwardRef<HTMLInputElement, BaseInputProps>(
       >
         <input
           ref={ref}
-          value={value as any} // HTMLInputElement는 value는 string만 받음
-          onChange={(e) => onChange(e.target.value)}
+          value={value as any}
+          onKeyDown={(e) => {
+            if (!onlyNumber) return;
+
+            const allowedKeys = [
+              "Backspace",
+              "Tab",
+              "ArrowLeft",
+              "ArrowRight",
+              "Delete",
+            ];
+
+            const isNumberKey = /^[0-9]$/.test(e.key);
+
+            if (!isNumberKey && !allowedKeys.includes(e.key)) {
+              e.preventDefault();
+            }
+          }}
+          onChange={(e) => {
+            const value = e.target.value;
+            if (onlyNumber) {
+              const numeric = value.replace(/[^0-9]/g, "");
+
+              onChange(numeric);
+            } else {
+              onChange(value);
+            }
+          }}
           onBlur={onBlur}
           disabled={disabled}
           {...rest}
@@ -53,13 +80,17 @@ export const TextAreaInput = ({
   error,
   label,
   customClass,
+  readOnly,
 }: TextareaProps) => (
   <div className={customClass}>
     {label && <label>{label}</label>}
     <textarea
+      className={S["textarea"]}
       value={value}
       onChange={(e) => onChange(e.target.value)}
       onBlur={onBlur}
+      disabled={readOnly}
+      readOnly={readOnly}
     />
     {error && <span style={{ color: "red" }}>{error}</span>}
   </div>

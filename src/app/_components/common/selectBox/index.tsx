@@ -16,6 +16,7 @@ interface SelectBoxProps<T> {
   width?: string;
   customContainerClassName?: string;
   customOptionClassName?: string;
+  readonly?: boolean;
 }
 
 const SelectBox = forwardRef(
@@ -32,6 +33,7 @@ const SelectBox = forwardRef(
       width,
       customContainerClassName,
       customOptionClassName,
+      readonly,
     }: SelectBoxProps<T>,
     ref: React.Ref<HTMLInputElement>
   ) => {
@@ -70,14 +72,17 @@ const SelectBox = forwardRef(
       setIsOpen((prev) => !prev);
     };
 
+    const noActive = isDisabled || readonly;
+
     return (
       <div className={S["select"]} style={{ width }} ref={containerRef}>
         <div
           className={`${S["select-target"]} ${customContainerClassName ?? ""}  
           ${isError ? S["error"] : isOpen ? S["open"] : ""} 
+           ${readonly ? S["readonly"] : ""}
           ${isDisabled ? S["disabled"] : ""}`}
           onClick={(e) => {
-            if (isDisabled) return;
+            if (noActive) return;
             e.preventDefault();
             toggleOpen(options.length);
           }}
@@ -97,7 +102,7 @@ const SelectBox = forwardRef(
             }}
           />
 
-          {!isDisabled && (
+          {!noActive && (
             <SelectboxArrowIcon
               width={20}
               height={20}

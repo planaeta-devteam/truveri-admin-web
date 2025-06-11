@@ -54,3 +54,23 @@ export type DigitalCardFormType = {
   contactType: string;
   contactValue: string;
 };
+
+export type ArtistFormType = {
+  name: string;
+  nameEn: string;
+  nameEtc: string;
+  birthDate: string;
+  deathDate: string | null;
+  nationality: { id: string; name: string };
+  email: string;
+  snsAdress: string;
+  artistPhoto: File | string | null;
+  youtubeUrl: { year: string; title: string; link: string }[];
+  education: { startYear: string; endYear: string; title: string }[];
+  awards: { year: string; title: string }[];
+  collection: string;
+  literature: { year: string; title: string; link: string }[];
+  soloExhibitions: { year: string; title: string }[];
+  selectedExhibitions: { year: string; title: string }[];
+  biennials: { year: string; title: string }[];
+};

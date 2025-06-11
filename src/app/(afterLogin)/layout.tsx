@@ -10,8 +10,8 @@ const Layout = ({ children }: PropsWithChildren) => {
 
   return (
     <div className={S["page_wrap"]}>
+      <Menu id={id} />
       <div className={S["content_wrap"]}>
-        <Menu id={id} />
         <main>
           <LoadingPage />
           {children}

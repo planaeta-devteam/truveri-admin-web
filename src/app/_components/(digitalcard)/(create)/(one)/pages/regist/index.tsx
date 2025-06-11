@@ -7,7 +7,7 @@ import { Controller, FormProvider, useForm } from "react-hook-form";
 import S from "./styles.module.scss";
 import AddArtist from "../../addArtist";
 import { DeleteIcon, SelectboxArrowIcon } from "@icons/index";
-import DndImage from "../../dndImage";
+import DndImage from "../../../../../common/dndImage";
 import Image from "next/image";
 
 const OneRegist = () => {

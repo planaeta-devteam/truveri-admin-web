@@ -1,9 +1,11 @@
 .button {
   width: 100%;
   @include flex($gap: 6px);
-  cursor: pointer;
   transition: all 0.3s ease;
   @include btn-2-B;
+  &:not(:disabled) {
+    cursor: pointer;
+  }
 
   &.FILL {
     color: $--base-white;
@@ -28,13 +30,13 @@
       color: $--gray-500;
       background-color: $--base-white;
 
-      &:hover {
+      &:not(:disabled):hover {
         border: 1px solid $--gray-400;
         color: $--gray-700;
         background-color: $--gray-100;
       }
 
-      &:active {
+      &:not(:disabled):active {
         border: 1px solid $--gray-500;
         color: $--gray-800;
         background-color: $--gray-200;

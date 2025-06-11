@@ -21,6 +21,7 @@ export const MENU_LIST: MENU_ITEM[] = [
     title: "스캔내역",
     path: "/scan",
   },
+  { id: "artist", title: "아티스트관리", path: "/artist" },
   {
     id: "banner",
     title: "배너관리",

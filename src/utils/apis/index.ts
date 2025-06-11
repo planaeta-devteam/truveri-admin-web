@@ -17,6 +17,8 @@ const QUERY_KEYS = {
   USER_CREATED: "userCreated",
   USER_REQUEST: "userRequest",
   SCAN_LIST: "scanList",
+  ARTIST_LIST: "artistList",
+  ARTIST_DETAIL: "artistDetail",
 };
 
 const DIGITALCARD_APIS = {
@@ -46,6 +48,20 @@ const SCAN_APIS = {
   SCAN_LIST: {
     endpoint: "/v1/admin",
     queryKey: QUERY_KEYS.SCAN_LIST,
+  },
+};
+
+const ARTIST_APIS = {
+  ARTIST_LIST: {
+    endpoint: "/artist",
+    queryKey: QUERY_KEYS.ARTIST_LIST,
+  },
+  ARTIST_CREATE: {
+    endpoint: "/artist",
+  },
+  ARTIST_DETAIL: {
+    endpoint: "/artist/",
+    queryKey: QUERY_KEYS.ARTIST_DETAIL,
   },
 };
 
@@ -105,10 +121,14 @@ const APIS: Record<string, ApiConfig> = {
   TOKEN_CHECK: {
     endpoint: "/v1/user/access-token",
   },
+  FILE: {
+    endpoint: "/v1/uploads/file",
+  },
   ...DIGITALCARD_APIS,
   ...BANNER_APIS,
   ...USER_APIS,
   ...SCAN_APIS,
+  ...ARTIST_APIS,
 } as const;
 
 export default APIS;
