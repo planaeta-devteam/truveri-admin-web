@@ -1,3 +1,6 @@
+import { ArtSizeType, PriceType } from "@/types/form";
+import { SELECT_SELF_WORD_OPTION } from "./form";
+
 export const DIGITALCARD_LABEL = {
   loginId: "생성자",
   createdAt: "생성일시",
@@ -55,7 +58,7 @@ export const DIGITALCARD_EXTRA: Record<string, string> = {
 const { thumbnailImageUrl, ...infoWithoutThumbnail } = DIGITALCARD_INFO;
 export const DIGITALCARD_HISTORY: Record<string, string> = {
   ...infoWithoutThumbnail,
-  thumbnailImageFileName: DIGITALCARD_LABEL.thumbnailImageFileName,
+  thumbnailImageUrl: DIGITALCARD_LABEL.thumbnailImageFileName,
   ...DIGITALCARD_EXTRA,
 };
 
@@ -81,6 +84,35 @@ export const ECHO_NAME = {
   PRINT: "판화",
 } as const;
 
+export const ART_SIZE_DEFAULT_VALUE: ArtSizeType = {
+  type: "WH",
+  sizeWidth: "",
+  sizeHeight: "",
+  sizeDepth: "",
+  sizeEtc: "",
+};
+
 export const DIGITALCARD_FORM_DEFAULT_VALUE = {
+  title: "",
+  titleEn: "",
+  titleEtc: "",
   artistList: [],
+  artType: null,
+  size: ART_SIZE_DEFAULT_VALUE,
+  material: "",
+  productionYear: "",
+  thumbnailImageFile: null,
+  workProofFile: null,
+  workIndexImageFile: null,
+  artistProofFile: null,
+  additionalMediaList: [],
+  artistResumeFile: null,
+  eCatalogFile: null,
+  price: {
+    type: "KRW" as PriceType,
+    price: 0,
+  },
+  provenance: [],
+  contactType: "",
+  contactValue: SELECT_SELF_WORD_OPTION, // @ 뒤에
 };

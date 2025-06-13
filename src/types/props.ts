@@ -2,11 +2,15 @@ export interface CustomInputProps<T> {
   value: T;
   onChange: (value: T) => void;
   onBlur?: () => void;
+  onDelete?: () => void;
   error?: string;
   label?: string;
+  multiple?: boolean;
   icon?: React.ReactNode;
   customClass?: string;
   onlyNumber?: boolean;
+  thousand?: boolean;
+  right?: boolean;
 }
 
 export type BaseInputProps<T = string> = CustomInputProps<T> &

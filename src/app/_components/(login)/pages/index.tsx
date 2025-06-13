@@ -73,15 +73,20 @@ const LoginPage = () => {
         JSON.stringify({ id: data.loginId, refreshToken: auth.refreshToken }),
         60 * 59 * 24 * 31
       );
+      router.push(MENU_LIST[0].path);
 
-      Toast({
-        title: "로그인 완료",
-        timer: 1000,
-        callBack: () => {
-          setIsLoading(false);
-          router.push(MENU_LIST[0].path);
-        },
-      });
+      // setTimeout(() => {
+      //   router.push(MENU_LIST[0].path);
+      // }, 0);
+
+      // Toast({
+      //   title: "로그인 완료",
+      //   timer: 1000,
+      //   callBack: () => {
+      //     setIsLoading(false);
+      //     router.push(MENU_LIST[0].path);
+      //   },
+      // });
     } catch (err) {
       if (isAxiosError(err)) {
         const msg = err.response?.data.message;

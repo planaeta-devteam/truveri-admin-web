@@ -20,10 +20,18 @@
       width: 50px;
       height: inherit;
       border-radius: 4px;
-      background-color: $--gray-100;
+      background-color: $--bg-gray;
       cursor: pointer;
       &:hover {
-        background-color: $--gray-100;
+        background-color: $--primary-100;
+      }
+
+      &.close {
+        color: $--error-500;
+      }
+
+      &.confirm {
+        color: $--primary-600;
       }
     }
   }

@@ -1,0 +1,85 @@
+.container {
+  width: 50%;
+
+  .wrap {
+    .searchBar {
+      width: 100%;
+      @include flex($justify: space-between);
+      @include inputBox;
+      padding: 0px 10px 0px 20px;
+
+      > input {
+        border: none;
+        @include flex($justify: stretch, $gap: 10px);
+        width: 100%;
+        height: 48px;
+      }
+    }
+  }
+
+  .divider {
+    padding-top: 16px;
+    border-bottom: 1px solid $--border;
+  }
+
+  .artistList {
+    margin-top: 16px;
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid $--border;
+
+    .artistCard {
+      @include flex($justify: space-between, $gap: 10px);
+      padding: 8px 16px;
+
+      &:not(:last-child) {
+        border-bottom: 1px dashed $--border;
+      }
+
+      .detail {
+        padding: 10px;
+        .name {
+          @include B_2_B;
+        }
+        .info {
+          @include flex($justify: flex-start, $gap: 10px);
+          margin-top: 4px;
+          @include B_3_R;
+        }
+      }
+
+      > button {
+        padding: 4px 10px;
+        color: $--primary-600;
+        border: 1px solid $--primary-300;
+        border-radius: 4px;
+        cursor: pointer;
+        @include B_3_M;
+
+        &:hover {
+          background-color: $--primary-100;
+        }
+      }
+    }
+  }
+  .loading {
+    @include flex;
+  }
+
+  .noData {
+    margin-top: 30px;
+    text-align: center;
+    padding: 16px;
+    background-color: $--bg-gray;
+
+    &-title {
+      @include B_3_B;
+      color: $--gray-600;
+    }
+
+    &-desc {
+      @include B_3_R;
+      color: $--gray-400;
+    }
+  }
+}

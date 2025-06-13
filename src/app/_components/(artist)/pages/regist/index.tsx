@@ -19,11 +19,9 @@ import {
   Toast,
 } from "@/app/_components/common";
 import RegistCancelBtn from "../../registCancelBtn";
-import DndImage from "@/app/_components/common/dndImage";
-import { DeleteIcon } from "@icons/index";
-import AddYearTitleLinkList from "../../addYearTitleLinkList";
-import AddRangeTitleList from "../../addRangeTitleList";
-import AddYearTitleList from "../../addYearTitleList";
+import DndImgPreview from "@/app/_components/common/dndImgPreview";
+import { DeleteIcon, EmptyPhotoIcon, UploadIcon } from "@icons/index";
+
 import Calendar from "@/app/_components/common/calender";
 import CheckBox from "@/app/_components/common/checkBox";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -38,6 +36,11 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import APIS from "@/utils/apis";
 import useDataPageLoading from "@/hooks/useDataPageLoading";
+import AddYearTitleLinkList from "@/app/_components/common/addYearTitleLinkList";
+import AddRangeTitleList from "@/app/_components/common/addRangeTitleList";
+import AddYearTitleList from "@/app/_components/common/addYearTitleList";
+import EmptyText from "@/app/_components/common/emptyText";
+import { parseJSONString } from "@/utils/handler";
 
 interface Props {
   artistId?: number;
@@ -77,10 +80,6 @@ const ArtistRegist = ({ artistId, type }: Props) => {
   const setJSONString = <T extends string | object>(
     data: T[]
   ): string | undefined => (data && data.length ? JSON.stringify(data) : "");
-
-  const parseJSONString = (data: string | null) => {
-    return data ? JSON.parse(data) : [];
-  };
 
   useEffect(() => {
     if (!detailData) return;
@@ -226,8 +225,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                 const img = field.value;
 
                 return (
-                  <DndImage
-                    customClass={S["artistPhoto"]}
+                  <DndImgPreview
                     img={
                       img === null
                         ? undefined
@@ -236,9 +234,27 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                         : URL.createObjectURL(img)
                     }
                     onDelete={() => field.onChange(null)}
-                    setImage={field.onChange}
+                    setFile={field.onChange}
                     readonly={isDetail}
-                  />
+                  >
+                    <div className={S["thumbnailEmpty"]}>
+                      {isDetail ? (
+                        <>
+                          <EmptyPhotoIcon width={120} height={120} />
+                          <p>등록된 이미지가 없습니다.</p>
+                        </>
+                      ) : (
+                        <>
+                          <UploadIcon width={60} height={60} />
+                          <p>
+                            여기에 파일을 드래그하거나
+                            <br />
+                            클릭해서 업로드하세요
+                          </p>
+                        </>
+                      )}
+                    </div>
+                  </DndImgPreview>
                 );
               }}
             />
@@ -521,7 +537,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                     value={field.value}
                     onChange={(v) => field.onChange(v)}
                     error={fieldState.error?.message}
-                    placeholder={isDetail ? "" : "내용을 입력해주세요."}
+                    placeholder={isDetail ? "" : "내용을 입력해 주세요."}
                     readOnly={isDetail}
                   />
                 )
@@ -734,7 +750,3 @@ const ArtistRegist = ({ artistId, type }: Props) => {
 };
 
 export default ArtistRegist;
-
-const EmptyText = ({ text }: { text?: string }) => (
-  <p className={S["empty"]}>{text || "등록된 정보가 없습니다."}</p>
-);

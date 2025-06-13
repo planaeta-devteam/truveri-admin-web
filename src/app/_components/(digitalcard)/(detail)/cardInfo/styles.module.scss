@@ -30,6 +30,16 @@
           margin-top: 6px;
         }
       }
+
+      .provinence {
+        &-item {
+          @include flex($justify: flex-start, $gap: 10px);
+
+          &:not(:first-child) {
+            margin-top: 6px;
+          }
+        }
+      }
     }
 
     a:hover {

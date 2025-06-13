@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button, TextInput } from "../../common";
 import S from "./styles.module.scss";
+import { CloseIcon, ConfirmIcon } from "@icons/index";
 
 const INIT_VALUE = { startYear: "", endYear: "", title: "" };
 
@@ -46,7 +47,7 @@ const AddRangeTitleList = ({ setValue }: Props) => {
         maxLength={4}
         onlyNumber
         placeholder="YYYY"
-        error={error.startYear ? "연도를 입력해주세요" : ""}
+        error={error.startYear ? "연도를 입력해 주세요" : ""}
         onChange={(v) => handleVideo("startYear", v)}
       />
       <span className={S["range"]}>~</span>
@@ -60,26 +61,28 @@ const AddRangeTitleList = ({ setValue }: Props) => {
       />
       <TextInput
         value={content.title}
-        placeholder="제목을 입력해주세요."
-        error={error.title ? "제목을 입력해주세요" : ""}
+        placeholder="제목을 입력해 주세요."
+        error={error.title ? "제목을 입력해 주세요" : ""}
         onChange={(v) => handleVideo("title", v)}
       />
       <div className={S["handler"]}>
         <button
+          className={S["close"]}
           onClick={(e) => {
             e.preventDefault();
             onClose();
           }}
         >
-          ❌
+          <CloseIcon width={24} height={24} />
         </button>
         <button
+          className={S["confirm"]}
           onClick={(e) => {
             e.preventDefault();
             handleSubmit();
           }}
         >
-          ✅
+          <ConfirmIcon width={24} height={24} />
         </button>
       </div>
     </div>

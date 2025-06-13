@@ -1,3 +1,6 @@
+import { ECHO_NAME } from "@/constants/digitalcard";
+import { GetSearchArtistType } from "@/service/artist";
+
 export type BannerFormType = {
   isDisplayed: boolean;
   isPeriodUnlimited: boolean;
@@ -24,35 +27,40 @@ export interface HasWatchInputProps<T = string> {
   customClass?: string;
 }
 
-export type ArtistDetailType = {
-  name: string;
-  nameEn: string;
-  nameEtc: string;
-  birthDate: Date | null;
-  deathDate: Date | null;
-  nationaliry: string;
+export type ArtSizeType = {
+  type: "WH" | "WHD" | "ETC";
+  sizeWidth: string;
+  sizeHeight: string;
+  sizeDepth: string;
+  sizeEtc: string;
 };
+export type UploadedFileType = {
+  url: string;
+  name: string;
+};
+export type PriceType = "KRW" | "USD";
 
 export type DigitalCardFormType = {
   title: string;
   titleEn: string;
   titleEtc: string;
-  artistList: ArtistDetailType[];
-  sizeWidth: number;
-  sizeHeight: number;
+  artistList: GetSearchArtistType[];
+  artType: keyof typeof ECHO_NAME | null;
+  size: ArtSizeType;
   material: string;
   productionYear: string;
-  thumbnailImageFile: File | null;
-  workProofFile: File | null;
-  artistProofFile: File | null;
-  workIndexImageFile: File | null;
-  additionalMediaList: File[];
-  artistResumeFile: File | null;
-  eCatalogFile: File | null;
-  price: number;
-  provenance: string;
+  thumbnailImageFile: UploadedFileType | null;
+  workProofFile: UploadedFileType | null;
+  workIndexImageFile: UploadedFileType | null;
+  additionalMediaList: UploadedFileType[];
+  eCatalogFile: UploadedFileType | null;
+  price: {
+    type: PriceType;
+    price: number;
+  };
+  provenance: { year: string; content: string }[];
   contactType: string;
-  contactValue: string;
+  contactValue: { id: string; name: string } | null; // @ 뒤에
 };
 
 export type ArtistFormType = {

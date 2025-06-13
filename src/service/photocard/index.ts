@@ -1,8 +1,10 @@
-import { DigitalCardField } from "@/constants/digitalcard";
+import { DigitalCardField, ECHO_NAME } from "@/constants/digitalcard";
 import { PageSearchParams } from "@/types/params";
 import APIS from "@/utils/apis";
 import { authGet, authPost } from "@/utils/axios/axios.common";
 import { pickFields } from "@/utils/format";
+import { uploadFile } from "../artist";
+import { UploadedFileType } from "@/types/form";
 
 export type OpenRequestStatus = "PENDING" | "REJECTED" | "APPROVED";
 export interface DigitalCardType {
@@ -38,13 +40,27 @@ export const getDigitalCardDetail = async (
   id: number
 ): Promise<GetDigitalCardDetailType> => {
   const response = await authGet(APIS.DIGITALCARD_DETAIL.endpoint + id);
-  const { sizeWidth, sizeHeight, ...res } = response.data;
+  const { sizeWidth, sizeHeight, sizeDepth, sizeEtc, ...res } = response.data;
+
+  let size = "";
+
+  if (!!sizeEtc) {
+    size = sizeEtc;
+  } else if (!!sizeDepth) {
+    size = `${sizeWidth.toLocaleString(
+      "ko-KR"
+    )}cm x ${sizeHeight.toLocaleString("ko-KR")}cm x ${sizeDepth.toLocaleString(
+      "ko-KR"
+    )}cm`;
+  } else {
+    size = `${sizeWidth.toLocaleString(
+      "ko-KR"
+    )}cm x ${sizeHeight.toLocaleString("ko-KR")}cm`;
+  }
 
   return {
     ...res,
-    size: `${(sizeWidth as number).toLocaleString()}cm x ${(
-      sizeHeight as number
-    ).toLocaleString()}cm`,
+    size,
   };
 };
 
@@ -53,7 +69,9 @@ export interface GetDigitalCardExtraType
 export const getDigitalCardExtra = async (
   id: number
 ): Promise<GetDigitalCardExtraType> => {
-  const response = await authGet(APIS.DIGITALCARD_EXTRA.endpoint + id);
+  const query = new URLSearchParams();
+  query.set("digitalCardId", String(id));
+  const response = await authGet(APIS.DIGITALCARD_EXTRA.endpoint + "?" + query);
   const { contactType, contactValue, ...rest } = response.data;
   const contact =
     contactType && contactValue ? `${contactType}@${contactValue}` : null;
@@ -98,4 +116,80 @@ export const getDigitalCardRequests = async (
   const response = await authGet(APIS.DIGITALCARD_REQUESTS.endpoint + id);
 
   return response.data;
+};
+
+export interface CreateDigitalCardDataType {
+  foxtrotId: number;
+  artistIds: number[];
+  userId: number;
+  title: string;
+  titleEn: string;
+  titleEtc: string;
+  sizeWidth: number | null;
+  sizeHeight: number | null;
+  sizeDepth: number | null;
+  sizeEtc: string;
+  material: string;
+  productionYear: string;
+  thumbnailImageUrl: string;
+  thumbnailImageFileName: string;
+  workProofFileUrl: string;
+  workProofFileName: string;
+  workIndexImageUrl: string;
+  workIndexImageFileName: string;
+  additionalMediaUrls: string[];
+  additionalMediaFileNames: string[];
+  eCatalogUrl: string;
+  eCatalogFileName: string;
+  price: number;
+  priceUsd: number;
+  provenance: string;
+  contactType: string;
+  contactValue: string;
+}
+export const createDigitalCard = async (data: CreateDigitalCardDataType) => {
+  const response = await authPost(APIS.DIGITALCARD_CREATE.endpoint, data);
+
+  return response.data;
+};
+
+export interface AToEType {
+  alphaId: number;
+  alphaCode: number;
+  bravoId: number;
+  bravoCode: number;
+  charlieId: number;
+  charlieCode: number;
+  deltaId: number;
+  deltaCode: number;
+  echoId: number;
+  echoCode: number;
+}
+export const getEcho = async (data: {
+  name: keyof typeof ECHO_NAME;
+}): Promise<AToEType> => {
+  const response = await authPost(APIS.DIGITALCARD_ECHO.endpoint, data);
+  return response.data;
+};
+
+export interface FoxtrotType {
+  id: number;
+  code: number;
+}
+export const getFoxtrot = async (data: {
+  echoId: number;
+  name: string;
+}): Promise<FoxtrotType> => {
+  const response = await authPost(APIS.DIGITALCARD_FOXTROT.endpoint, data);
+  return response.data;
+};
+
+export const getNameUrlForUploadFile = async (
+  file: File
+): Promise<UploadedFileType> => {
+  const data = await uploadFile(file);
+  return {
+    name: file.name,
+    url: data.url,
+  };
 };

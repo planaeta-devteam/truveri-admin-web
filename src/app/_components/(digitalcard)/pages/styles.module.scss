@@ -17,6 +17,7 @@
 
 .right {
   flex: 1;
+  min-height: 480px;
   @include flex($direction: column, $align: flex-start, $justify: flex-start);
 
   .tabbar {

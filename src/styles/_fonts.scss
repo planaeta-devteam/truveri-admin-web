@@ -54,6 +54,12 @@ $--bold: 700;
   letter-spacing: -0.2px;
 }
 
+@mixin B_3_B {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: $--bold;
+  letter-spacing: -0.2px;
+}
 @mixin B_3_M {
   font-size: 14px;
   line-height: 20px;

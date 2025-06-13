@@ -60,7 +60,7 @@ export function getQueryObjectFromSearchParams(
   const filtered: Record<string, string> = {};
 
   for (const key in rawParams) {
-    if (key === "page") continue; // ✅ page는 제외
+    if (key === "page") continue;
 
     const value = rawParams[key];
 

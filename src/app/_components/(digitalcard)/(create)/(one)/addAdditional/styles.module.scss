@@ -1,0 +1,58 @@
+.additional {
+  .loading {
+    @include flex;
+    width: 200px;
+    height: 200px;
+    border: 1px solid $--border;
+    border-radius: 4px;
+  }
+  .addedList {
+    margin-bottom: 30px;
+    max-width: 100%;
+    @include flex($justify: flex-start, $gap: 30px 10px);
+    flex-wrap: wrap;
+    // @include grid($repeat: 5, $size: max-content, $gap: 30px 10px);
+
+    .addedItem {
+      width: 200px;
+      &-thumbnail {
+        position: relative;
+        width: 100%;
+        height: 200px;
+        border: 1px solid $--border;
+        border-radius: 4px;
+
+        > img {
+          object-fit: contain;
+        }
+      }
+
+      .nameWrap {
+        margin-top: 16px;
+        @include flex($justify: space-between, $gap: 4px);
+
+        .name {
+          @include ellipsis;
+        }
+
+        .type {
+          color: $--gray-400;
+        }
+      }
+    }
+  }
+}
+.addFilesBtn {
+  @include flex;
+  width: 100%;
+  border: 1px solid $--border;
+  border-radius: 4px;
+  height: 48px;
+  color: $--gray-600;
+  @include B_3_M;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $--primary-600;
+  }
+}

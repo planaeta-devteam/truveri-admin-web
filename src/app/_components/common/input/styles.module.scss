@@ -93,6 +93,28 @@
   border: 1px dashed $--border;
   @include in_1_R;
   @include ellipsis;
+  cursor: pointer;
+
+  .preview {
+    @include flex($justify: space-between);
+
+    > button {
+      @include flex;
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      cursor: pointer;
+
+      &:hover {
+        background-color: $--bg-gray;
+      }
+    }
+  }
+
+  .empty {
+    @include flex($justify: flex-start, $gap: 8px);
+    cursor: pointer;
+  }
 
   &.active {
     border: 1px solid $--border-500;

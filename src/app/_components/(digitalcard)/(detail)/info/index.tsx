@@ -14,7 +14,6 @@ import useDataPageLoading from "@/hooks/useDataPageLoading";
 import NoData from "../noData";
 import {
   DIGITALCARD_INFO,
-  DIGITALCARD_LABEL,
   DigitalCardField,
   ECHO_NAME,
 } from "@/constants/digitalcard";
@@ -27,6 +26,7 @@ const DetailInfo = ({ id }: Props) => {
     queryKey: [APIS.DIGITALCARD_DETAIL.queryKey, id],
     queryFn: () => getDigitalCardDetail(Number(id)),
   });
+
   useDataPageLoading(isLoading);
 
   const setView = (key: DigitalCardField) => {

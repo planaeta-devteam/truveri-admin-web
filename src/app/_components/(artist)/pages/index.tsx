@@ -8,6 +8,8 @@ import { Table } from "../../common";
 import S from "./styles.module.scss";
 import { useRouter } from "next/navigation";
 import useDataPageLoading from "@/hooks/useDataPageLoading";
+import Image from "next/image";
+import { EmptyPhotoIcon } from "@icons/index";
 
 const ArtistList = () => {
   const router = useRouter();
@@ -21,8 +23,6 @@ const ArtistList = () => {
   // const totalCount = data?.totalCount || 0;
   const listData = data || [];
   // const LISTCOUNT = 10;
-
-  console.log("listData ::", listData);
 
   const columns: TableColumnsType<ArtistItemType>[] = [
     {

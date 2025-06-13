@@ -120,3 +120,60 @@ export const extractErrorCode = (errorMessage: string): string | null => {
   const match = errorMessage.match(/\(ERROR:(.*?)\)/);
   return match ? match[1] : null;
 };
+
+export const splitFilename = (filename: string) => {
+  const dotIndex = filename.lastIndexOf(".");
+  return {
+    name: dotIndex !== -1 ? filename.slice(0, dotIndex) : filename,
+    extension: dotIndex !== -1 ? filename.slice(dotIndex + 1) : "",
+  };
+};
+
+export const parseJwt = (token: string): any => {
+  try {
+    const base64Url = token.split(".")[1]; // payload 부분
+    const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+
+    const jsonPayload = decodeURIComponent(
+      atob(base64)
+        .split("")
+        .map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+        .join("")
+    );
+
+    return JSON.parse(jsonPayload);
+  } catch (e) {
+    return null;
+  }
+};
+
+export const parseJSONString = (data: string | null) => {
+  let parsedList: any[] = [];
+  try {
+    if (data) {
+      JSON.parse(data);
+    } else {
+      throw Error();
+    }
+  } catch {
+  } finally {
+    return parsedList;
+  }
+};
+
+export function debounce<T extends (...args: any[]) => void>(
+  callback: T,
+  delay: number
+): (...args: Parameters<T>) => void {
+  let timer: ReturnType<typeof setTimeout> | null = null;
+
+  return (...args: Parameters<T>) => {
+    if (timer) {
+      clearTimeout(timer);
+    }
+
+    timer = setTimeout(() => {
+      callback(...args);
+    }, delay);
+  };
+}

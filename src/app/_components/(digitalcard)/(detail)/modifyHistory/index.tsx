@@ -40,7 +40,6 @@ const ModifyHistory = ({ id }: Props) => {
             <ul className={S["history"]}>
               {changes?.map((updateData, index) => (
                 <Fragment key={`${updateData.field}_${index}`}>
-                  {" "}
                   {setUpdateListView(updateData)}
                 </Fragment>
               ))}

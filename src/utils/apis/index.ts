@@ -19,6 +19,7 @@ const QUERY_KEYS = {
   SCAN_LIST: "scanList",
   ARTIST_LIST: "artistList",
   ARTIST_DETAIL: "artistDetail",
+  ARTIST_SEARCH: "artistSearch",
 };
 
 const DIGITALCARD_APIS = {
@@ -31,7 +32,7 @@ const DIGITALCARD_APIS = {
     queryKey: QUERY_KEYS.DIGITALCARD_DETAIL,
   },
   DIGITALCARD_EXTRA: {
-    endpoint: "/v1/admin-digital-card/extra/",
+    endpoint: "/v1/admin/digital-card-extra",
     queryKey: QUERY_KEYS.DIGITALCARD_EXTRA,
   },
   DIGITALCARD_HISTORY: {
@@ -41,6 +42,15 @@ const DIGITALCARD_APIS = {
   DIGITALCARD_REQUESTS: {
     endpoint: "/v1/admin-digital-card/requests/",
     queryKey: QUERY_KEYS.DIGITALCARD_REQUESTS,
+  },
+  DIGITALCARD_CREATE: {
+    endpoint: "/v1/digital-card/foxtrot/create",
+  },
+  DIGITALCARD_ECHO: {
+    endpoint: "/alpha-to-echo/echo",
+  },
+  DIGITALCARD_FOXTROT: {
+    endpoint: "/foxtrot",
   },
 } as const;
 
@@ -62,6 +72,10 @@ const ARTIST_APIS = {
   ARTIST_DETAIL: {
     endpoint: "/artist/",
     queryKey: QUERY_KEYS.ARTIST_DETAIL,
+  },
+  ARTIST_SEARCH: {
+    endpoint: "/artist/search",
+    queryKey: QUERY_KEYS.ARTIST_SEARCH,
   },
 };
 

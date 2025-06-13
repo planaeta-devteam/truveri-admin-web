@@ -1,3 +1,5 @@
+"use client";
+
 import {
   BaseInputProps,
   CalendarInputProps,
@@ -7,7 +9,8 @@ import {
 import S from "./styles.module.scss";
 import { forwardRef, useRef } from "react";
 import Calendar from "../calender";
-import { UploadIcon } from "@icons/index";
+import { CloseIcon, UploadIcon } from "@icons/index";
+import Dnd from "../dnd";
 
 export const TextInput = forwardRef<HTMLInputElement, BaseInputProps>(
   (
@@ -21,56 +24,106 @@ export const TextInput = forwardRef<HTMLInputElement, BaseInputProps>(
       disabled,
       icon,
       onlyNumber,
+      right,
+      thousand,
       ...rest
     },
     ref
-  ) => (
-    <div className={`${S["textWrap"]} ${customClass}`}>
-      {label && <label>{label}</label>}
-      <div
-        className={`${S["input"]} ${rest.readOnly ? S["readOnly"] : ""} ${
-          disabled ? S["disabled"] : ""
-        } ${error ? S["error"] : ""}`}
-      >
-        <input
-          ref={ref}
-          value={value as any}
-          onKeyDown={(e) => {
-            if (!onlyNumber) return;
+  ) => {
+    const inputRef = useRef<HTMLInputElement | null>(null);
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+      const raw = e.target.value;
 
-            const allowedKeys = [
-              "Backspace",
-              "Tab",
-              "ArrowLeft",
-              "ArrowRight",
-              "Delete",
-            ];
+      // 🔹 일반 텍스트 입력일 경우
+      if (!onlyNumber) {
+        onChange(raw);
+        return;
+      }
 
-            const isNumberKey = /^[0-9]$/.test(e.key);
+      // 🔹 숫자 전용 처리
+      const caret = e.target.selectionStart || 0;
+      const numeric = raw.replace(/[^0-9]/g, "");
+      onChange(numeric);
 
-            if (!isNumberKey && !allowedKeys.includes(e.key)) {
-              e.preventDefault();
+      if (!thousand) return; // 쉼표 포맷을 안 쓸 경우 커서 보정 생략
+
+      // 다음 렌더링 후 커서 복구
+      requestAnimationFrame(() => {
+        if (inputRef.current) {
+          const formatted = new Intl.NumberFormat().format(Number(numeric));
+
+          // 이전 커서 위치 기반 offset 조정
+          const leftChars = raw.slice(0, caret).replace(/[^0-9]/g, "").length;
+          let pos = 0;
+          let digitsSeen = 0;
+
+          for (let i = 0; i < formatted.length; i++) {
+            if (/\d/.test(formatted[i])) digitsSeen++;
+            if (digitsSeen === leftChars) {
+              pos = i + 1;
+              break;
             }
-          }}
-          onChange={(e) => {
-            const value = e.target.value;
-            if (onlyNumber) {
-              const numeric = value.replace(/[^0-9]/g, "");
+          }
 
-              onChange(numeric);
-            } else {
-              onChange(value);
+          inputRef.current.setSelectionRange(pos, pos);
+        }
+      });
+    };
+    return (
+      <div className={`${S["textWrap"]} ${customClass}`}>
+        {label && <label>{label}</label>}
+        <div
+          className={`${S["input"]} ${rest.readOnly ? S["readOnly"] : ""} ${
+            disabled ? S["disabled"] : ""
+          } ${error ? S["error"] : ""}`}
+        >
+          <input
+            ref={(el) => {
+              inputRef.current = el;
+              if (typeof ref === "function") ref(el);
+              else if (ref)
+                (
+                  ref as React.MutableRefObject<HTMLInputElement | null>
+                ).current = el;
+            }}
+            value={
+              onlyNumber
+                ? thousand && value
+                  ? value === "0"
+                    ? ""
+                    : new Intl.NumberFormat().format(Number(value))
+                  : value
+                : value
             }
-          }}
-          onBlur={onBlur}
-          disabled={disabled}
-          {...rest}
-          className={S["defaultInput"]}
-        />
-        {icon && <div className={S["icon"]}>{icon}</div>}
+            onKeyDown={(e) => {
+              if (!onlyNumber) return;
+
+              const allowedKeys = [
+                "Backspace",
+                "Tab",
+                "ArrowLeft",
+                "ArrowRight",
+                "Delete",
+              ];
+
+              const isNumberKey = /^[0-9]$/.test(e.key);
+
+              if (!isNumberKey && !allowedKeys.includes(e.key)) {
+                e.preventDefault();
+              }
+            }}
+            onChange={handleChange}
+            onBlur={onBlur}
+            disabled={disabled}
+            {...rest}
+            style={{ textAlign: right ? "right" : "left" }}
+            className={S["defaultInput"]}
+          />
+          {icon && <div className={S["icon"]}>{icon}</div>}
+        </div>
       </div>
-    </div>
-  )
+    );
+  }
 );
 
 export const TextAreaInput = ({
@@ -155,43 +208,69 @@ export const CalenderInput = forwardRef<
 
 export const FileInput = forwardRef<
   HTMLInputElement,
-  BaseInputProps<File | string | null>
->(({ onChange, onBlur, error, label, value, id, ...rest }, ref) => {
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files?.[0]) {
-      onChange(e.target.files[0]);
-      e.target.value = "";
-    }
-  };
+  BaseInputProps<File[] | File | string | null>
+>(
+  (
+    {
+      onChange,
+      onBlur,
+      onDelete,
+      error,
+      multiple,
+      placeholder,
+      label,
+      value,
+      id,
+      accept,
+      ...rest
+    },
+    ref
+  ) => {
+    const handleChange = (files: File[]) => {
+      onChange(multiple ? files : files[0]);
+    };
 
-  const isFile = value instanceof File;
-  return (
-    <label
-      htmlFor={id}
-      className={`${S["fileWrap"]} ${value ? S["active"] : ""} ${
-        rest.readOnly ? S["readOnly"] : ""
-      } ${!value ? S["placeholder"] : ""} ${error ? S["error"] : ""}`}
-      style={{ cursor: rest.readOnly || rest.readOnly ? "default" : "pointer" }}
-    >
-      {isFile
-        ? value?.name
-        : value || (
-            <>
-              <UploadIcon />
-              <span>파일업로드</span>
-            </>
-          )}
-      <input
-        type="file"
-        id={id}
-        onChange={handleChange}
-        onBlur={onBlur}
-        style={{
-          display: "none",
-        }}
-        disabled={rest.readOnly}
-        {...rest}
-      />
-    </label>
-  );
-});
+    const isFile =
+      typeof window !== "undefined" &&
+      typeof File !== "undefined" &&
+      value instanceof File;
+
+    const fileLabel = isFile
+      ? value.name
+      : typeof value === "string"
+      ? value
+      : "";
+    return (
+      <Dnd
+        accept={accept}
+        customClass={`${S["fileWrap"]} ${value ? S["active"] : ""} ${
+          rest.readOnly ? S["readOnly"] : ""
+        } ${!value ? S["placeholder"] : ""} ${error ? S["error"] : ""}`}
+        handleFiles={handleChange}
+      >
+        {value ? (
+          <div className={S["preview"]}>
+            {fileLabel}
+            {onDelete && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onDelete();
+                }}
+              >
+                <CloseIcon width={18} height={18} />
+              </button>
+            )}
+          </div>
+        ) : (
+          <div className={S["empty"]}>
+            <UploadIcon width={24} height={24} />
+            <span>{placeholder || "파일업로드"}</span>
+          </div>
+        )}
+      </Dnd>
+    );
+  }
+);

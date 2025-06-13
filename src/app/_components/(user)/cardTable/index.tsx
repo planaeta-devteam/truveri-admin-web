@@ -101,7 +101,7 @@ const CardTable = () => {
       key: "accessRequestCount",
       width: "200px",
       render: (_row, index) => {
-        return <span>{_row.accessRequestCount.toLocaleString()}</span>;
+        return <span>{_row.accessRequestCount.toLocaleString("ko-KR")}</span>;
       },
     },
   ];

@@ -1,0 +1,95 @@
+import { Toast } from "@/app/_components/common";
+import Dnd from "@/app/_components/common/dnd";
+import { getNameUrlForUploadFile } from "@/service/photocard";
+import { DigitalCardFormType, UploadedFileType } from "@/types/form";
+import FilePreview from "../filePreview";
+import { splitFilename } from "@/utils/handler";
+import { useFormContext } from "react-hook-form";
+import S from "./styles.module.scss";
+import { useState } from "react";
+import { LoadingSpinner } from "@icons/index";
+
+const AddAditional = () => {
+  const [isLoading, setIsLoading] = useState(0);
+  const { watch, setValue } = useFormContext<DigitalCardFormType>();
+  const fileList = watch("additionalMediaList");
+  const handleAddingFile = (
+    fileList: DigitalCardFormType["additionalMediaList"]
+  ) => {
+    setValue("additionalMediaList", fileList);
+  };
+
+  const loadingArr = new Array(isLoading).fill(null);
+  return (
+    <div className={S["additional"]}>
+      <ul className={S["addedList"]}>
+        {!!fileList.length &&
+          fileList.map((file, index) => {
+            const { name, extension } = splitFilename(file.name);
+            const handleDelete = () => {
+              handleAddingFile(fileList.filter((_, i) => i !== index));
+            };
+
+            return (
+              <li key={`${index}_${file.name}`} className={S["addedItem"]}>
+                <FilePreview file={file.url} handleDelete={handleDelete} />
+                <p className={S["nameWrap"]}>
+                  <span className={S["name"]}>{name}</span>
+                  <span className={S["type"]}>.{extension}</span>
+                </p>
+              </li>
+            );
+          })}
+        {!!isLoading &&
+          loadingArr.map(() => {
+            return (
+              <li className={S["loading"]}>
+                <LoadingSpinner />
+              </li>
+            );
+          })}
+      </ul>
+      <Dnd
+        accept="image/*,video/*"
+        multiple
+        handleFiles={async (files) => {
+          setIsLoading(files.length);
+          const fileArray = files.filter(
+            (file): file is File => file instanceof File
+          );
+
+          const results = await Promise.allSettled(
+            fileArray.map((file) => getNameUrlForUploadFile(file))
+          );
+
+          const successfulUploads = results
+            .filter(
+              (r): r is PromiseFulfilledResult<UploadedFileType> =>
+                r.status === "fulfilled"
+            )
+            .map((r) => r.value);
+
+          if (successfulUploads.length > 0) {
+            handleAddingFile([...fileList, ...successfulUploads]);
+          }
+
+          setIsLoading(0);
+
+          // 실패한 파일 로깅 또는 알림 (선택)
+          const failedCount = results.filter(
+            (r) => r.status === "rejected"
+          ).length;
+          if (failedCount > 0) {
+            Toast({
+              title: `${failedCount}개의 파일 업로드에 실패했습니다.`,
+            });
+          }
+        }}
+      >
+        <div className={S["addFilesBtn"]}>+ 작품 추가</div>
+      </Dnd>
+    </div>
+  );
+};
+
+export default AddAditional;

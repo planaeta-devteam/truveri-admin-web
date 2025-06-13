@@ -1,7 +1,10 @@
 import ArtistRegist from "@/app/_components/(artist)/pages/regist";
 import { PageContainer, PageTitle } from "@/app/_components/common";
+import { getArtistDetail } from "@/service/artist";
 import { IdParams } from "@/types/params";
-import getQueryClient from "@/utils/queryClient";
+import APIS from "@/utils/apis";
+import getQueryClient, { STALE_TIME } from "@/utils/queryClient";
+import { HydrationBoundary, dehydrate } from "@tanstack/react-query";
 
 interface Props {
   params: IdParams;
@@ -11,15 +14,17 @@ const ArtistDetail = async (params: Props) => {
   const id = Number(params.params.id);
   const qc = getQueryClient();
 
-  // await qc.prefetchQuery({
-  //   queryKey: [APIS.BANNER_DETAIL.queryKey, id],
-  //   queryFn: () => getBannerDetail(id),
-  //   staleTime: STALE_TIME,
-  // });
+  await qc.prefetchQuery({
+    queryKey: [APIS.ARTIST_DETAIL.queryKey, id],
+    queryFn: () => getArtistDetail(id),
+    staleTime: STALE_TIME,
+  });
   return (
     <PageContainer>
       <PageTitle title="아티스트 상세" />
-      <ArtistRegist artistId={id} type="DETAIL" />
+      <HydrationBoundary state={dehydrate(qc)}>
+        <ArtistRegist artistId={id} type="DETAIL" />
+      </HydrationBoundary>
     </PageContainer>
   );
 };

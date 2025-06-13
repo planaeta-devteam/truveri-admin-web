@@ -17,28 +17,32 @@
       @include flex($direction: column, $align: flex-start, $gap: 10px);
     }
 
-    .thumbnail {
-      margin-top: 10px;
-      height: 400px;
-      aspect-ratio: 1/1;
-      @include flex;
-
-      > image {
-        object-fit: contain;
-      }
+    .thumbnailEmpty {
+      @include flex($direction: column);
+      width: 100%;
+      height: 100%;
+      color: $--gray-400;
+      background-color: $--bg-gray;
+      text-align: center;
     }
 
-    .artistList {
-      margin-top: 30px;
-      width: 100%;
-      @include flex(
-        $direction: column,
-        $align: flex-start,
-        $justify: flex-start,
-        $gap: 10px
-      );
+    .artist {
+      @include flex($justify: stretch, $align: stretch, $gap: 30px);
 
-      .artist {
+      &-list {
+        width: 50%;
+        @include flex(
+          $direction: column,
+          $align: flex-start,
+          $justify: flex-start,
+          $gap: 10px
+        );
+
+        &.error {
+          border: 1px solid $--status-error;
+        }
+      }
+      &-item {
         @include flex($justify: stretch, $gap: 10px);
         width: 100%;
         height: 48px;
@@ -52,6 +56,114 @@
           cursor: pointer;
         }
       }
+
+      .empty {
+        @include flex;
+        flex: 1;
+        width: 100%;
+        background-color: $--bg-gray;
+      }
     }
+
+    .artType {
+      @include flex($justify: flex-start, $gap: 10px);
+      > button {
+        width: 120px;
+        height: 36px;
+        border-radius: 18px;
+        border: 1px solid $--border;
+        color: $--gray-600;
+        cursor: pointer;
+        @include B_3_R;
+
+        &:hover {
+          border-color: $--primary-300;
+        }
+
+        &.active {
+          background-color: $--primary-600;
+          color: $--base-white;
+          @include B_3_B;
+        }
+
+        &.error {
+          border-color: $--status-error;
+        }
+      }
+    }
+
+    .contact {
+      @include flex;
+
+      .at {
+        width: 50px;
+        text-align: center;
+        @include B_1_M;
+        color: $--gray-600;
+      }
+    }
+
+    .content {
+      @include flex($align: stretch, $gap: 10px);
+      padding: 10px 20px;
+      border: 1px solid $--border;
+      background-color: $--gray-50;
+      border-radius: 4px;
+
+      &-item {
+        width: 100%;
+        @include flex($justify: flex-start, $gap: 10px);
+
+        > span {
+          flex-shrink: 0;
+          width: 90px;
+          margin-right: 10px;
+        }
+        > a {
+          width: 100%;
+
+          &:hover {
+            color: $--primary-600;
+          }
+        }
+
+        > span,
+        > a {
+          @include flex($justify: flex-start);
+          height: 100%;
+          @include B_3_R;
+        }
+      }
+
+      > button {
+        height: 100%;
+        aspect-ratio: 1/1;
+        border-radius: 4px;
+        cursor: pointer;
+
+        &:hover {
+          background-color: $--gray-100;
+        }
+      }
+    }
+
+    .addFilesBtn {
+      @include flex;
+      width: 100%;
+      border: 1px solid $--border;
+      border-radius: 4px;
+      height: 48px;
+      color: $--gray-600;
+      @include B_3_M;
+      cursor: pointer;
+
+      &:hover {
+        border-color: $--primary-600;
+      }
+    }
+  }
+  .handler {
+    margin-top: 60px;
+    @include flex($gap: 10px);
   }
 }

@@ -1,11 +1,18 @@
 import { useState } from "react";
 import S from "./styles.module.scss";
-import { ArtistDetailType } from "@/types/form";
+
 import Calendar from "@/app/_components/common/calender";
 import { Button, LabelWrap, Modal, TextInput } from "@/app/_components/common";
+import {
+  CreateArtistParamsType,
+  GetSearchArtistType,
+  createArtist,
+} from "@/service/artist";
+import { format } from "date-fns";
+import { useMutation } from "@tanstack/react-query";
 
 interface Props {
-  onAdd: (newArtist: ArtistDetailType) => void;
+  onAdd: (newArtist: GetSearchArtistType) => void;
 }
 
 type FormItem<T = string> = {
@@ -19,7 +26,7 @@ type ArtistDetailFormType = {
   nameEtc: FormItem;
   birthDate: FormItem<Date | null>;
   deathDate: FormItem<Date | null>;
-  nationaliry: FormItem;
+  nationality: FormItem;
 };
 
 const INITIAL_STATE: ArtistDetailFormType = {
@@ -28,12 +35,25 @@ const INITIAL_STATE: ArtistDetailFormType = {
   nameEtc: { value: "", error: false },
   birthDate: { value: null, error: false },
   deathDate: { value: null, error: false },
-  nationaliry: { value: "", error: false },
+  nationality: { value: "", error: false },
 };
 
 const AddArtist = ({ onAdd }: Props) => {
   const [visible, setVisible] = useState(false);
   const [artist, setArtist] = useState<ArtistDetailFormType>(INITIAL_STATE);
+
+  const { mutate: artistMutate } = useMutation({
+    mutationFn: (data: CreateArtistParamsType) => createArtist(data),
+    onSuccess: (data, variables) => {
+      onAdd({
+        id: data.id,
+        name: data.name,
+        nationality: data.nationality,
+        birthDate: data.birthDate,
+        deathDate: data.deathDate,
+      });
+    },
+  });
 
   const handleValue = <K extends keyof ArtistDetailFormType>(
     key: K,
@@ -51,7 +71,7 @@ const AddArtist = ({ onAdd }: Props) => {
   const REQUIRED_KEYS: (keyof ArtistDetailFormType)[] = [
     "name",
     "birthDate",
-    "nationaliry",
+    "nationality",
   ];
 
   const onClose = () => {
@@ -75,15 +95,17 @@ const AddArtist = ({ onAdd }: Props) => {
     Modal.confirm({
       title: "작가를 등록하시겠습니까?",
       onConfirm: () => {
-        const formatted: ArtistDetailType = {
+        const formatted: CreateArtistParamsType = {
           name: artist.name.value,
           nameEn: artist.nameEn.value,
           nameEtc: artist.nameEtc.value,
-          birthDate: artist.birthDate.value,
-          deathDate: artist.deathDate.value,
-          nationaliry: artist.nationaliry.value,
+          birthDate: format(artist.birthDate.value!, "yyyy"),
+          deathDate: artist.deathDate.value
+            ? format(artist.deathDate.value, "yyyy")
+            : "활동중",
+          nationality: artist.nationality.value,
         };
-        onAdd(formatted);
+        artistMutate(formatted);
         onClose();
       },
     });
@@ -153,10 +175,10 @@ const AddArtist = ({ onAdd }: Props) => {
         <LabelWrap label="국적" labelW="80px" required>
           <TextInput
             type="text"
-            value={artist.nationaliry.value}
-            error={artist.nationaliry.error ? "required" : ""}
+            value={artist.nationality.value}
+            error={artist.nationality.error ? "required" : ""}
             placeholder="국적"
-            onChange={(v) => handleValue("nationaliry", v)}
+            onChange={(v) => handleValue("nationality", v)}
           />
         </LabelWrap>
       </div>

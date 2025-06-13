@@ -25,10 +25,11 @@ export const BANNER_FORM_DEFAULT_VALUE = {
 };
 
 // 이미지 확장자 (파일명 기반)
-export const IMAGE_EXTENSION_REGEX = /\.(jpg|jpeg|png|webp)$/i;
+export const IMAGE_EXTENSION_REGEX = /\.(jpe?g|png|webp|bmp|tiff?)$/i;
 
 // 비디오 확장자 (파일명 기반)
-export const VIDEO_EXTENSION_REGEX = /\.(mp4|webm|mov|avi|mkv)$/i;
+export const VIDEO_EXTENSION_REGEX =
+  /\.(mp4|m4v|webm|ogg|ogv|mov|avi|mkv|3gp|3g2|flv|m3u8|ts)$/i;
 
 export const ARTIST_FORM_DEFAULT_VALUE = {
   name: "",
@@ -50,6 +51,17 @@ export const ARTIST_FORM_DEFAULT_VALUE = {
   biennials: [],
 };
 
+export const SELECT_SELF_WORD_OPTION = { id: "self", name: "직접입력" };
+
+export const EMAIL_LIST = [
+  "naver.com",
+  "google.com",
+  "daum.net",
+  "nate.com",
+].map((name) => ({
+  id: name,
+  name,
+}));
 export const NATIONAL_LIST = [
   "대한민국",
   "가나",

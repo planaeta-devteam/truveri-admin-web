@@ -17,6 +17,7 @@ interface SelectBoxProps<T> {
   customContainerClassName?: string;
   customOptionClassName?: string;
   readonly?: boolean;
+  selfValue?: React.ReactNode;
 }
 
 const SelectBox = forwardRef(
@@ -34,6 +35,7 @@ const SelectBox = forwardRef(
       customContainerClassName,
       customOptionClassName,
       readonly,
+      selfValue,
     }: SelectBoxProps<T>,
     ref: React.Ref<HTMLInputElement>
   ) => {
@@ -74,6 +76,8 @@ const SelectBox = forwardRef(
 
     const noActive = isDisabled || readonly;
 
+    const isSelf = !!selfValue && selected?.id === "self";
+
     return (
       <div className={S["select"]} style={{ width }} ref={containerRef}>
         <div
@@ -82,32 +86,46 @@ const SelectBox = forwardRef(
            ${readonly ? S["readonly"] : ""}
           ${isDisabled ? S["disabled"] : ""}`}
           onClick={(e) => {
-            if (noActive) return;
+            if (noActive || isSelf) return;
             e.preventDefault();
             toggleOpen(options.length);
           }}
         >
-          <input
-            type="text"
-            className={`${S["select-target-value"]} ${
-              !selected ? S["placeholder"] : ""
-            }`}
-            readOnly
-            disabled={isDisabled}
-            value={selectedLabel}
-            placeholder={placeholder}
-            ref={ref}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") e.preventDefault();
-            }}
-          />
+          {isSelf ? (
+            selfValue
+          ) : (
+            <input
+              type="text"
+              className={`${S["select-target-value"]} ${
+                !selected ? S["placeholder"] : ""
+              }`}
+              readOnly
+              disabled={isDisabled}
+              value={selectedLabel}
+              placeholder={placeholder}
+              ref={ref}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") e.preventDefault();
+              }}
+            />
+          )}
 
           {!noActive && (
-            <SelectboxArrowIcon
-              width={20}
-              height={20}
-              className={`${S["select-target-arrow"]} ${isOpen ? S.open : ""}`}
-            />
+            <button
+              className={S["select-target-arrow"]}
+              type="button"
+              onClick={(e) => {
+                if (!isSelf) return;
+                e.preventDefault();
+                toggleOpen(options.length);
+              }}
+            >
+              <SelectboxArrowIcon
+                width={20}
+                height={20}
+                className={isOpen ? S["open"] : ""}
+              />
+            </button>
           )}
         </div>
 

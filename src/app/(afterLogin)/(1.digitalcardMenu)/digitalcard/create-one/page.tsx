@@ -5,7 +5,7 @@ const DigitalcardCreate = () => {
   return (
     <PageContainer>
       <PageTitle title="디지털카드 등록" />
-      <OneRegist />
+      <OneRegist type="CREATE" />
     </PageContainer>
   );
 };

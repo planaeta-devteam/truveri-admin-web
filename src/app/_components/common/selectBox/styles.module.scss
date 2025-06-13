@@ -38,7 +38,8 @@ $--input-height: 48px;
       border-color: $--status-error;
     }
 
-    &-value {
+    // &-value {
+    > input {
       flex: 1;
       @include ellipsis;
       z-index: 11;
@@ -54,10 +55,11 @@ $--input-height: 48px;
     }
 
     &-arrow {
-      pointer-events: none;
+      cursor: pointer;
+      // pointer-events: none;
       color: $--gray-400;
 
-      &.open {
+      .open {
         transform: scale(-1);
         color: $--primary-600;
       }

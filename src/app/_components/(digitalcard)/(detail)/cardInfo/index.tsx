@@ -10,6 +10,7 @@ import {
 import useDataPageLoading from "@/hooks/useDataPageLoading";
 import { DIGITALCARD_EXTRA, DigitalCardField } from "@/constants/digitalcard";
 import NoData from "../noData";
+import { parseJSONString } from "@/utils/handler";
 
 interface Props {
   id: string;
@@ -27,7 +28,27 @@ const CardInfo = ({ id }: Props) => {
     if (!val || (Array.isArray(val) && !val.length)) return "-";
 
     if (key === "price") {
-      return <p>{val.toLocaleString()} 원</p>;
+      return <p>{val.toLocaleString("ko-KR")} 원</p>;
+    }
+
+    if (key === "provenance") {
+      const provenanceList: { year: string; content: string }[] =
+        parseJSONString(val);
+      return provenanceList.length ? (
+        <ul className={S["provinence"]}>
+          {provenanceList.map((provenance, index) => (
+            <li
+              key={`${index}_${provenance.content}`}
+              className={S["provinence-item"]}
+            >
+              <span>{provenance.year}</span>
+              <p>{provenance.content}</p>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        "-"
+      );
     }
 
     if (typeof val === "string") {
@@ -35,7 +56,7 @@ const CardInfo = ({ id }: Props) => {
     }
 
     if (typeof val === "number") {
-      return <p>{val.toLocaleString()}</p>;
+      return <p>{val.toLocaleString("ko-KR")}</p>;
     }
 
     if (val as string[]) {

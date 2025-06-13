@@ -36,13 +36,13 @@ export const getArtistList = async (): Promise<ArtistItemType[]> => {
 
 export interface CreateArtistParamsType {
   name: string;
-  nameEn: string;
-  nameEtc: string;
+  nameEn?: string;
+  nameEtc?: string;
   birthDate: string;
   deathDate: string;
   nationality: string;
-  email: string;
-  snsAdress: string;
+  email?: string;
+  snsAdress?: string;
   artistPhoto?: string;
   youtubeUrl?: string;
   education?: string;
@@ -53,7 +53,9 @@ export interface CreateArtistParamsType {
   selectedExhibitions?: string;
   biennials?: string;
 }
-export const createArtist = async (data: CreateArtistParamsType) => {
+export const createArtist = async (
+  data: CreateArtistParamsType
+): Promise<ArtistItemType> => {
   const response = await authPost(APIS.ARTIST_CREATE.endpoint, data);
 
   return response.data;
@@ -64,7 +66,24 @@ export const getArtistDetail = async (id: number): Promise<ArtistItemType> => {
   return response.data;
 };
 
-export const uploadFile = async (file: File) => {
+export interface GetSearchArtistType {
+  id: number;
+  name: string;
+  nationality: string;
+  birthDate: string;
+  deathDate: string;
+}
+export const getSearchArtist = async (
+  name: string
+): Promise<GetSearchArtistType[]> => {
+  const query = new URLSearchParams();
+  query.set("keyword", name);
+  const response = await authGet(APIS.ARTIST_SEARCH.endpoint + "?" + query);
+
+  return response.data;
+};
+
+export const uploadFile = async (file: File): Promise<{ url: string }> => {
   const data = new FormData();
   data.append("file", file);
   const response = await authPost(APIS.FILE.endpoint, data, {

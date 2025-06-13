@@ -20,7 +20,6 @@ import DateInput from "../dateInput";
 import { PageSearchParams } from "@/types/params";
 import { usePathname, useRouter } from "next/navigation";
 import { formatDateTime } from "@/utils/format";
-import { useEffect } from "react";
 
 interface Props {
   searchParams?: PageSearchParams;
