@@ -23,7 +23,7 @@ const BannerModify = async (params: Props) => {
     <PageContainer>
       <PageTitle title="배너 수정" />
       <HydrationBoundary state={dehydrate(qc)}>
-        <BannerRegist bannerId={Number(id)} type="MODIFY" />
+        <BannerRegist bannerId={id} type="MODIFY" />
       </HydrationBoundary>
     </PageContainer>
   );

@@ -11,7 +11,7 @@ import { DIGITALCARD_DETAIL_TAB } from "@/constants/menu";
 
 const tabList = Object.entries(DIGITALCARD_DETAIL_TAB);
 interface Props {
-  id: string;
+  id: number;
   nowTab: string;
 }
 const DigitalcardPage = ({ id, nowTab }: Props) => {

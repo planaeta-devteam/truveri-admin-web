@@ -44,26 +44,60 @@ import { getServerCookie } from "@/utils/serverCookie";
 import EmptyText from "@/app/_components/common/emptyText";
 import { useRouter } from "next/navigation";
 import AddAditional from "../../addAdditional";
+import { useQuery } from "@tanstack/react-query";
+import APIS from "@/utils/apis";
+import { useEffect } from "react";
 
 interface Props {
-  artistId?: number;
+  digitalCardId?: number;
   type: "DETAIL" | "MODIFY" | "CREATE";
 }
 
-const OneRegist = ({ artistId, type }: Props) => {
+const OneRegist = ({ digitalCardId, type }: Props) => {
   const isDetail = type === "DETAIL";
 
   const router = useRouter();
+
+  const { data: detailData } = useQuery({
+    queryKey: [APIS.DIGITALCARD_FULL_DETAIL.endpoint, digitalCardId],
+    queryFn: () => {},
+  });
 
   const methods = useForm<DigitalCardFormType>({
     mode: "onChange",
     defaultValues: DIGITALCARD_FORM_DEFAULT_VALUE,
     shouldFocusError: true,
   });
-  const { handleSubmit, control, setValue, clearErrors, reset, getValues } =
-    methods;
+  const { handleSubmit, control, reset } = methods;
 
-  console.log("--error ::", methods.formState.errors);
+  useEffect(() => {
+    if (!detailData) return;
+    if (type === "CREATE") return;
+
+    // const setData: DigitalCardFormType = {
+    //   title: "",
+    //   titleEn: "",
+    //   titleEtc: "",
+    //   artistList: [],
+    //   artType: null,
+    //   size: ART_SIZE_DEFAULT_VALUE,
+    //   material: "",
+    //   productionYear: "",
+    //   thumbnailImageFile: null,
+    //   workProofFile: null,
+    //   workIndexImageFile: null,
+    //   additionalMediaList: [],
+    //   eCatalogFile: null,
+    //   price: {
+    //     type: "KRW" as PriceType,
+    //     price: 0,
+    //   },
+    //   provenance: [],
+    //   contactType: "",
+    //   contactValue: SELECT_SELF_WORD_OPTION, // @ 뒤에
+    // };
+    // reset(setData);
+  }, [type]);
 
   const onSubmit: SubmitHandler<DigitalCardFormType> = async (data) => {
     try {

@@ -25,7 +25,8 @@ export const DIGITALCARD_LABEL = {
   additionalMediaFileNames: "추가 이미지/영상",
   artistResumeFileName: "작가약력",
   eCatalogFileName: "E-도록",
-  price: "작품 가격",
+  price: "작품 가격(KWR)",
+  priceUsd: "작품 가격(USD)",
   provenance: "작품 프로비넌스",
 } as const;
 
@@ -48,6 +49,7 @@ export const DIGITALCARD_EXTRA: Record<string, string> = {
   workIndexImageFileName: DIGITALCARD_LABEL.workIndexImageFileName,
   additionalMediaFileNames: DIGITALCARD_LABEL.additionalMediaFileNames,
   price: DIGITALCARD_LABEL.price,
+  priceUsd: DIGITALCARD_LABEL.priceUsd,
   artistProofFileName: DIGITALCARD_LABEL.artistProofFileName,
   artistResumeFileName: DIGITALCARD_LABEL.artistResumeFileName,
   eCatalogFileName: DIGITALCARD_LABEL.eCatalogFileName,
@@ -104,7 +106,6 @@ export const DIGITALCARD_FORM_DEFAULT_VALUE = {
   thumbnailImageFile: null,
   workProofFile: null,
   workIndexImageFile: null,
-  artistProofFile: null,
   additionalMediaList: [],
   artistResumeFile: null,
   eCatalogFile: null,

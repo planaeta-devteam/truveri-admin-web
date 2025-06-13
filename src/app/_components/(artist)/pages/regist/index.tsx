@@ -40,7 +40,7 @@ import AddYearTitleLinkList from "@/app/_components/common/addYearTitleLinkList"
 import AddRangeTitleList from "@/app/_components/common/addRangeTitleList";
 import AddYearTitleList from "@/app/_components/common/addYearTitleList";
 import EmptyText from "@/app/_components/common/emptyText";
-import { parseJSONString } from "@/utils/handler";
+import { parseJSONString, setJSONString } from "@/utils/handler";
 
 interface Props {
   artistId?: number;
@@ -74,12 +74,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
     },
   });
 
-  const { handleSubmit, control, setValue, clearErrors, reset, getValues } =
-    methods;
-
-  const setJSONString = <T extends string | object>(
-    data: T[]
-  ): string | undefined => (data && data.length ? JSON.stringify(data) : "");
+  const { handleSubmit, control, reset } = methods;
 
   useEffect(() => {
     if (!detailData) return;

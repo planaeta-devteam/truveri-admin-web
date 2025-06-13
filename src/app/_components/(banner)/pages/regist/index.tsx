@@ -116,10 +116,10 @@ const BannerRegist = ({ bannerId, type }: Props) => {
     mutationFn: (body: BannerType) => createBanner(body),
     onSuccess: async (data) => {
       await queryClient.invalidateQueries({
-        queryKey: [APIS.BANNER_LIST.queryKey],
-      });
-      await queryClient.invalidateQueries({
         queryKey: [APIS.BANNER_DETAIL.queryKey, bannerId],
+      });
+      queryClient.invalidateQueries({
+        queryKey: [APIS.BANNER_LIST.queryKey],
       });
       Toast({
         title: "등록되었습니다.",
@@ -147,12 +147,12 @@ const BannerRegist = ({ bannerId, type }: Props) => {
   const modifyMutate = bannerId
     ? useMutation({
         mutationFn: (body: BannerType) => updateBanner(bannerId, body),
-        onSuccess: () => {
-          queryClient.invalidateQueries({
-            queryKey: [APIS.BANNER_LIST.queryKey],
+        onSuccess: async () => {
+          await queryClient.invalidateQueries({
+            queryKey: [APIS.BANNER_DETAIL.queryKey, bannerId],
           });
           queryClient.invalidateQueries({
-            queryKey: [APIS.BANNER_DETAIL.queryKey, bannerId],
+            queryKey: [APIS.BANNER_LIST.queryKey],
           });
           Toast({
             title: "수정되었습니다.",

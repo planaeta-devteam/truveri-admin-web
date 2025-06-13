@@ -10,12 +10,12 @@ import useDataPageLoading from "@/hooks/useDataPageLoading";
 import { DIGITALCARD_OPEN_REQUEST, REQ_STATUS } from "@/constants/digitalcard";
 
 interface Props {
-  id: string;
+  id: number;
 }
 const OpenRequest = ({ id }: Props) => {
   const { data, isLoading, isError } = useQuery({
     queryKey: [APIS.DIGITALCARD_REQUESTS.queryKey, id],
-    queryFn: () => getDigitalCardRequests(Number(id)),
+    queryFn: () => getDigitalCardRequests(id),
   });
 
   useDataPageLoading(isLoading);

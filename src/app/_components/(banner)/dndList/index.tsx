@@ -45,8 +45,8 @@ const DndList = () => {
 
   const { mutate: deleteMutate } = useMutation({
     mutationFn: (id: number) => deleteBanner(id),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
+    onSuccess: () => {
+      queryClient.invalidateQueries({
         queryKey: [APIS.BANNER_LIST.queryKey],
       });
     },

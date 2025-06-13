@@ -1,10 +1,11 @@
 "use client";
 
 import S from "./styles.module.scss";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import APIS from "@/utils/apis";
 import {
   GetDigitalCardDetailType,
+  deleteDigitalCard,
   getDigitalCardDetail,
 } from "@/service/photocard";
 import Image from "next/image";
@@ -17,14 +18,29 @@ import {
   DigitalCardField,
   ECHO_NAME,
 } from "@/constants/digitalcard";
+import { Button, Modal } from "@/app/_components/common";
+import { useRouter } from "next/navigation";
 
 interface Props {
-  id: string;
+  id: number;
 }
 const DetailInfo = ({ id }: Props) => {
+  const queryClient = useQueryClient();
+  const router = useRouter();
+
   const { data, isLoading, isError } = useQuery({
     queryKey: [APIS.DIGITALCARD_DETAIL.queryKey, id],
-    queryFn: () => getDigitalCardDetail(Number(id)),
+    queryFn: () => getDigitalCardDetail(id),
+  });
+
+  const { mutate: deleteMutate } = useMutation({
+    mutationFn: (id: number) => deleteDigitalCard(id),
+    onSuccess: () => {
+      router.push("/digitalcard");
+      queryClient.invalidateQueries({
+        queryKey: [APIS.BANNER_LIST.queryKey],
+      });
+    },
   });
 
   useDataPageLoading(isLoading);
@@ -79,6 +95,16 @@ const DetailInfo = ({ id }: Props) => {
     );
   };
 
+  const handleDelete = () => {
+    Modal.confirm({
+      title: "디지털카드 삭제",
+      content: "정말 삭제하시겠습니까?",
+      onConfirm: () => {
+        deleteMutate(id);
+      },
+    });
+  };
+
   return isLoading ? (
     <div>Loading ...</div>
   ) : isError ? (
@@ -98,6 +124,19 @@ const DetailInfo = ({ id }: Props) => {
             <React.Fragment key={key}>{setView(key)}</React.Fragment>
           ))}
         </ul>
+        <div className={S["handler"]}>
+          <Button
+            type="LINE"
+            color="ERROR"
+            text="삭제"
+            onClick={handleDelete}
+          />
+          <Button
+            type="LINE"
+            text="수정"
+            onClick={() => router.push(`/digitalcard/modify/${id}`)}
+          />
+        </div>
       </div>
     </>
   );

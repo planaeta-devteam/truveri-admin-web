@@ -8,6 +8,7 @@ import { useEffect, useState, useRef } from "react";
 import S from "./styles.module.scss";
 import { deleteServerCookie } from "@/utils/serverCookie";
 import { Modal } from "../modal";
+import getQueryClient from "@/utils/queryClient";
 interface Props {
   id?: string;
 }
@@ -54,9 +55,11 @@ const Menu = ({ id }: Props) => {
   };
 
   const handleLogout = async () => {
+    const queryClient = getQueryClient();
     try {
       await deleteServerCookie("accessToken");
       await deleteServerCookie("auth");
+      queryClient.clear();
       router.replace("/");
     } catch (error) {
       console.error("로그아웃 실패:", error);

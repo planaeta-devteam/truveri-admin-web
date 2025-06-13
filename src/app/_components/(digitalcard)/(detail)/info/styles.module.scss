@@ -5,8 +5,6 @@
 
 .infoWrap {
   margin-top: 20px;
-  // height: calc(100% - 20px - 18px);
-  // min-width: max-content;
 
   .info {
     @include flex($direction: column, $align: flex-start, $gap: 16px);
@@ -38,5 +36,10 @@
         @include B_3_R;
       }
     }
+  }
+
+  .handler {
+    margin-top: 60px;
+    @include flex($gap: 10px);
   }
 }

@@ -1,7 +1,7 @@
 import { DigitalCardField, ECHO_NAME } from "@/constants/digitalcard";
 import { PageSearchParams } from "@/types/params";
 import APIS from "@/utils/apis";
-import { authGet, authPost } from "@/utils/axios/axios.common";
+import { authGet, authPatch, authPost } from "@/utils/axios/axios.common";
 import { pickFields } from "@/utils/format";
 import { uploadFile } from "../artist";
 import { UploadedFileType } from "@/types/form";
@@ -192,4 +192,21 @@ export const getNameUrlForUploadFile = async (
     name: file.name,
     url: data.url,
   };
+};
+
+export const deleteDigitalCard = async (digitalCardId: number) => {
+  await authPost(APIS.DIGITALCARD_DELETE.endpoint, {
+    digitalCardIds: [digitalCardId],
+  });
+};
+
+export interface ModifyDigitalCardDataType
+  extends Omit<CreateDigitalCardDataType, "foxtrotId" | "userId"> {
+  echoName: string;
+}
+
+export const modifyDigitalCard = async (data: ModifyDigitalCardDataType) => {
+  const response = await authPatch(APIS.DIGITALCARD_UPDATE.endpoint, data);
+
+  return response.data;
 };

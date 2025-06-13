@@ -13,12 +13,12 @@ import NoData from "../noData";
 import { parseJSONString } from "@/utils/handler";
 
 interface Props {
-  id: string;
+  id: number;
 }
 const CardInfo = ({ id }: Props) => {
   const { data, isLoading, isError } = useQuery({
     queryKey: [APIS.DIGITALCARD_EXTRA.queryKey, id],
-    queryFn: () => getDigitalCardExtra(Number(id)),
+    queryFn: () => getDigitalCardExtra(id),
   });
   useDataPageLoading(isLoading);
 

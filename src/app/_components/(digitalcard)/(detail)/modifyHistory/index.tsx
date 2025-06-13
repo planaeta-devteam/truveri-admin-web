@@ -9,14 +9,15 @@ import NoData from "../noData";
 import useDataPageLoading from "@/hooks/useDataPageLoading";
 import { DIGITALCARD_HISTORY, DigitalCardField } from "@/constants/digitalcard";
 import { Fragment } from "react";
+import { parseJSONString } from "@/utils/handler";
 
 interface Props {
-  id: string;
+  id: number;
 }
 const ModifyHistory = ({ id }: Props) => {
   const { data, isLoading, isError } = useQuery({
     queryKey: [APIS.DIGITALCARD_HISTORY.queryKey, id],
-    queryFn: () => getDigitalCardHistory(Number(id)),
+    queryFn: () => getDigitalCardHistory(id),
   });
   useDataPageLoading(isLoading);
 
@@ -52,11 +53,29 @@ const ModifyHistory = ({ id }: Props) => {
 };
 
 function setHistoryType<T>(from: string, to: string) {
+  const fixedContentFormat = (txt: string) => {
+    const parsed: any[] = parseJSONString(txt);
+
+    const fixedFrom =
+      typeof parsed === "string" || typeof parsed === "number"
+        ? parsed
+        : parsed?.map((content) => (
+            <>
+              <span>{content?.year}</span>
+              <span>
+                {content?.title || content?.content || content?.value}
+              </span>
+            </>
+          ));
+
+    return fixedFrom;
+  };
+
   if (!to) {
     return (
       <div className={S["row"]}>
         <span className={`${S["type"]} ${S["delete"]}`}>삭제</span>
-        <p className={S["value"]}>{from}</p>
+        <p className={S["value"]}>{fixedContentFormat(from)}</p>
       </div>
     );
   }
@@ -64,7 +83,7 @@ function setHistoryType<T>(from: string, to: string) {
     return (
       <div className={S["row"]}>
         <span className={`${S["type"]} ${S["add"]}`}>추가</span>
-        <p className={S["value"]}>{to}</p>
+        <p className={S["value"]}>{fixedContentFormat(to)}</p>
       </div>
     );
   }
@@ -72,11 +91,13 @@ function setHistoryType<T>(from: string, to: string) {
     <>
       <div className={S["row"]}>
         <span className={`${S["type"]} ${S["before"]}`}>수정 전</span>
-        <p className={`${S["value"]} ${S["before"]}`}>{from}</p>
+        <p className={`${S["value"]} ${S["before"]}`}>
+          {fixedContentFormat(from)}
+        </p>
       </div>
       <div className={S["row"]}>
         <span className={`${S["type"]} ${S["after"]}`}>수정 후</span>
-        <p className={S["value"]}>{to}</p>
+        <p className={S["value"]}>{fixedContentFormat(to)}</p>
       </div>
     </>
   );

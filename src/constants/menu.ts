@@ -4,10 +4,12 @@ interface SUB_MENU {
   path: string;
 }
 
+type role = "super" | "admin";
 interface MENU_ITEM {
   id: string;
   title: string;
   path: string;
+  level: role[];
 }
 
 export const MENU_LIST: MENU_ITEM[] = [
@@ -15,22 +17,26 @@ export const MENU_LIST: MENU_ITEM[] = [
     id: "digital_card",
     title: "디지털카드 현황",
     path: "/digitalcard",
+    level: ["admin"],
   },
   {
     id: "scan",
     title: "스캔내역",
     path: "/scan",
+    level: ["admin"],
   },
-  { id: "artist", title: "아티스트관리", path: "/artist" },
+  { id: "artist", title: "아티스트관리", path: "/artist", level: ["admin"] },
   {
     id: "banner",
     title: "배너관리",
     path: "/banner",
+    level: [],
   },
   {
     id: "user",
     title: "회원관리",
     path: "/user",
+    level: [],
   },
 ];
 

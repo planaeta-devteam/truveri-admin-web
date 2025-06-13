@@ -1,5 +1,22 @@
 import { IMAGE_EXTENSION_REGEX, VIDEO_EXTENSION_REGEX } from "@/constants/form";
 import { uploadBannerFile } from "@/service/banner";
+import { getServerCookie } from "../serverCookie";
+import { MENU_LIST } from "@/constants/menu";
+
+export const getAdminLevelFilterMenu = async () => {
+  const auth = await getServerCookie("auth");
+  if (auth) {
+    const parsed = JSON.parse(auth) as { id: string; refreshToken: string };
+    // todo :: 권한값 가져오기
+    let role = "super";
+
+    if (role === "admin") {
+      return MENU_LIST.filter((menu) => menu.level.includes("admin"));
+    }
+
+    return MENU_LIST;
+  }
+};
 
 const dataURLToFile = (dataUrl: string, filename: string): File => {
   const arr = dataUrl.split(",");
@@ -147,17 +164,21 @@ export const parseJwt = (token: string): any => {
   }
 };
 
-export const parseJSONString = (data: string | null) => {
-  let parsedList: any[] = [];
+export const setJSONString = <T extends string | object>(
+  data: T[]
+): string | undefined => (data && data.length ? JSON.stringify(data) : "");
+
+export const parseJSONString = (data: string | number | null) => {
   try {
-    if (data) {
-      JSON.parse(data);
+    if (typeof data === "string") {
+      return JSON.parse(data);
+    } else if (typeof data === "number") {
+      return data;
     } else {
-      throw Error();
+      return "";
     }
   } catch {
-  } finally {
-    return parsedList;
+    return data;
   }
 };
 

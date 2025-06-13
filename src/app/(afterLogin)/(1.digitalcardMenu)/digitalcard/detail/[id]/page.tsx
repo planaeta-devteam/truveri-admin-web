@@ -15,7 +15,7 @@ interface Props {
 }
 const DigitalCardDetail = async (params: Props) => {
   const tab = params.searchParams?.tab;
-  const id = params.params.id;
+  const id = Number(params.params.id);
 
   if (!tab) {
     const searchParams = new URLSearchParams();

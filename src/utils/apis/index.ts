@@ -52,6 +52,15 @@ const DIGITALCARD_APIS = {
   DIGITALCARD_FOXTROT: {
     endpoint: "/foxtrot",
   },
+  DIGITALCARD_FULL_DETAIL: {
+    endpoint: "/v1/update-digital-card/UpdateFullProcess/", // TODO : API 대기
+  },
+  DIGITALCARD_UPDATE: {
+    endpoint: "/v1/update-digital-card/UpdateFullProcess/",
+  },
+  DIGITALCARD_DELETE: {
+    endpoint: "/v1/folder/delete-digital-cards",
+  },
 } as const;
 
 const SCAN_APIS = {
