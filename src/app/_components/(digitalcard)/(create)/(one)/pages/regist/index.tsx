@@ -69,7 +69,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
     defaultValues: DIGITALCARD_FORM_DEFAULT_VALUE,
     shouldFocusError: true,
   });
-  const { handleSubmit, control, reset, getValues, formState } = methods;
+  const { handleSubmit, control } = methods;
 
   // useEffect(() => {
   //   if (!detailData) return;
@@ -308,7 +308,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                 <Controller
                   name="titleEn"
                   control={control}
-                  render={({ field, fieldState }) => (
+                  render={({ field }) => (
                     <TextInput
                       {...field}
                       placeholder="작품 영문명을 입력해 주세요.(선택)"
@@ -318,7 +318,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                 <Controller
                   name="titleEtc"
                   control={control}
-                  render={({ field, fieldState }) => (
+                  render={({ field }) => (
                     <TextInput
                       {...field}
                       placeholder="작품 한문명을 입력해 주세요.(선택)"
@@ -418,6 +418,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                     {Object.entries(ECHO_NAME).map(([key, value]) => (
                       <button
                         key={key}
+                        ref={field.ref}
                         type="button"
                         className={`${
                           fieldState.error?.message ? S["error"] : ""
@@ -447,42 +448,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                 );
               }}
             />
-            <Controller
-              name="size"
-              rules={{
-                validate: (value) => {
-                  const sizeType = getValues().sizeType;
-                  const { sizeWidth, sizeHeight, sizeDepth, sizeEtc } =
-                    value as ArtSizeType;
-
-                  if (sizeType === "WH" && (!sizeWidth || !sizeHeight))
-                    return "가로,세로는 필수입니다.";
-                  if (
-                    sizeType === "WHD" &&
-                    (!sizeWidth || !sizeHeight || !sizeDepth)
-                  )
-                    return "가로,세로,높이는 필수입니다.";
-                  if (sizeType === "ETC" && !sizeEtc)
-                    return "사이즈는 필수입니다.";
-
-                  return true;
-                },
-              }}
-              render={({ field, fieldState }) => {
-                const size = field.value;
-
-                return (
-                  <SelectSize
-                    size={size}
-                    error={!!fieldState.error?.message}
-                    setSize={(key, value) => {
-                      const newSize = { ...size, [key]: value };
-                      field.onChange(newSize);
-                    }}
-                  />
-                );
-              }}
-            />
+            <SelectSize />
           </LabelWrap>
           <LabelWrap label="Materials" dir="column" required>
             <Controller

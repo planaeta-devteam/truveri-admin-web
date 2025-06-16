@@ -6,24 +6,26 @@ import APIS from "@/utils/apis";
 import { GetSearchArtistType, getSearchArtist } from "@/service/artist";
 import AddArtist from "../addArtist";
 import { debounce } from "@/utils/handler";
+import { Controller, useFormContext } from "react-hook-form";
 
 interface Props {
   selectedIds: number[];
   onSelected: (selected: GetSearchArtistType) => void;
 }
 const SearchArtist = ({ selectedIds, onSelected }: Props) => {
+  const { control, register } = useFormContext();
   const ref = useRef<HTMLInputElement | null>(null);
   const [searchName, setSearchName] = useState("");
 
   const { data: artistList, isLoading } = useQuery({
     queryKey: [APIS.ARTIST_SEARCH.queryKey, searchName],
-    queryFn: () => (searchName ? getSearchArtist(searchName) : undefined),
-    enabled: !!searchName,
+    queryFn: () => getSearchArtist(searchName),
   });
 
   const handleSelected = (artist: GetSearchArtistType) => {
     if (ref.current) {
       ref.current.value = "";
+      setSearchName("");
     }
     onSelected(artist);
   };
@@ -38,18 +40,29 @@ const SearchArtist = ({ selectedIds, onSelected }: Props) => {
     <div className={S["container"]}>
       <div className={S["wrap"]}>
         <label className={S["searchBar"]}>
-          <input
-            ref={ref}
-            type="text"
-            placeholder="작가명을 검색해 주세요."
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-              }
-            }}
-            onChange={(e) => {
-              const value = e.target.value;
-              debouncedSearch(value);
+          <Controller
+            name="artistList"
+            control={control}
+            render={() => {
+              return (
+                <input
+                  ref={(el) => {
+                    ref.current = el;
+                    register("artistList").ref(el); // react-hook-form 등록도 잊지 말기
+                  }}
+                  type="text"
+                  placeholder="작가명을 검색해 주세요."
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                    }
+                  }}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    debouncedSearch(value);
+                  }}
+                />
+              );
             }}
           />
           <SearchIcon />

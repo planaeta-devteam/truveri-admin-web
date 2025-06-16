@@ -1,14 +1,14 @@
 import S from "./styles.module.scss";
 import { TextInput } from "@/app/_components/common";
-import { ArtSizeType, DigitalCardFormType } from "@/types/form";
-import { useFormContext } from "react-hook-form";
+import { ArtSizeType } from "@/types/form";
+import { Controller, useFormContext } from "react-hook-form";
 
 interface Props {
   size: ArtSizeType;
   error?: boolean;
   setSize: (key: string, value: string) => void;
 }
-const SelectSize = ({ size, error, setSize }: Props) => {
+const SelectSize = () => {
   const { getValues } = useFormContext();
   const type = getValues().sizeType;
 
@@ -18,25 +18,63 @@ const SelectSize = ({ size, error, setSize }: Props) => {
         {type === "WH" && (
           <>
             <div className={S["input-wrap"]}>
-              <TextInput
-                className={S["input-item"]}
-                value={size.sizeWidth}
-                onlyNumber
-                error={error && !size.sizeWidth ? "사이즈는 필수입니다." : ""}
-                onChange={(v) => setSize("sizeWidth", v)}
-                placeholder="가로"
+              <Controller
+                name="size.sizeWidth"
+                rules={{
+                  validate: (value) => {
+                    const sizeType = getValues().sizeType;
+                    if (sizeType === "WH" && !value)
+                      return "가로 사이즈는 필수입니다.";
+
+                    return true;
+                  },
+                }}
+                render={({ field, fieldState }) => {
+                  return (
+                    <TextInput
+                      {...field}
+                      className={S["input-item"]}
+                      onlyNumber
+                      error={
+                        fieldState.error?.message
+                          ? "가로 사이즈는 필수입니다."
+                          : ""
+                      }
+                      placeholder="가로"
+                    />
+                  );
+                }}
               />
               cm
             </div>
             <div>x</div>
             <div className={S["input-wrap"]}>
-              <TextInput
-                className={S["input-item"]}
-                value={size.sizeHeight}
-                onlyNumber
-                error={error && !size.sizeHeight ? "사이즈는 필수입니다." : ""}
-                onChange={(v) => setSize("sizeHeight", v)}
-                placeholder="세로"
+              <Controller
+                name="size.sizeHeight"
+                rules={{
+                  validate: (value) => {
+                    const sizeType = getValues().sizeType;
+                    if (sizeType === "WH" && !value)
+                      return "세로 사이즈는 필수입니다.";
+
+                    return true;
+                  },
+                }}
+                render={({ field, fieldState }) => {
+                  return (
+                    <TextInput
+                      {...field}
+                      className={S["input-item"]}
+                      onlyNumber
+                      error={
+                        fieldState.error?.message
+                          ? "세로 사이즈는 필수입니다."
+                          : ""
+                      }
+                      placeholder="세로"
+                    />
+                  );
+                }}
               />
               cm
             </div>
@@ -45,49 +83,125 @@ const SelectSize = ({ size, error, setSize }: Props) => {
         {type === "WHD" && (
           <>
             <div className={S["input-wrap"]}>
-              <TextInput
-                className={S["input-item"]}
-                value={size.sizeWidth}
-                onlyNumber
-                error={error && !size.sizeWidth ? "사이즈는 필수입니다." : ""}
-                onChange={(v) => setSize("sizeWidth", v)}
-                placeholder="가로"
+              <Controller
+                name="size.sizeWidth"
+                rules={{
+                  validate: (value) => {
+                    const sizeType = getValues().sizeType;
+                    if (sizeType === "WHD" && !value)
+                      return "가로 사이즈는 필수입니다.";
+
+                    return true;
+                  },
+                }}
+                render={({ field, fieldState }) => {
+                  return (
+                    <TextInput
+                      {...field}
+                      className={S["input-item"]}
+                      onlyNumber
+                      error={
+                        fieldState.error?.message
+                          ? "가로 사이즈는 필수입니다."
+                          : ""
+                      }
+                      placeholder="가로"
+                    />
+                  );
+                }}
               />
               cm
             </div>
             <div>x</div>
             <div className={S["input-wrap"]}>
-              <TextInput
-                className={S["input-item"]}
-                value={size.sizeHeight}
-                onlyNumber
-                error={error && !size.sizeHeight ? "사이즈는 필수입니다." : ""}
-                onChange={(v) => setSize("sizeHeight", v)}
-                placeholder="세로"
+              <Controller
+                name="size.sizeHeight"
+                rules={{
+                  validate: (value) => {
+                    const sizeType = getValues().sizeType;
+                    if (sizeType === "WHD" && !value)
+                      return "세로 사이즈는 필수입니다.";
+
+                    return true;
+                  },
+                }}
+                render={({ field, fieldState }) => {
+                  const sizeHeight = field.value;
+                  return (
+                    <TextInput
+                      {...field}
+                      className={S["input-item"]}
+                      onlyNumber
+                      error={
+                        fieldState.error?.message
+                          ? "세로 사이즈는 필수입니다."
+                          : ""
+                      }
+                      placeholder="세로"
+                    />
+                  );
+                }}
               />
               cm
             </div>
             <div>x</div>
             <div className={S["input-wrap"]}>
-              <TextInput
-                className={S["input-item"]}
-                value={size.sizeDepth}
-                onlyNumber
-                error={error && !size.sizeDepth ? "사이즈는 필수입니다." : ""}
-                onChange={(v) => setSize("sizeDepth", v)}
-                placeholder="높이"
+              <Controller
+                name="size.sizeDepth"
+                rules={{
+                  validate: (value) => {
+                    const sizeType = getValues().sizeType;
+                    if (sizeType === "WHD" && !value)
+                      return "높이 사이즈는 필수입니다.";
+
+                    return true;
+                  },
+                }}
+                render={({ field, fieldState }) => {
+                  const sizeDepth = field.value;
+                  return (
+                    <TextInput
+                      {...field}
+                      className={S["input-item"]}
+                      onlyNumber
+                      error={
+                        fieldState.error?.message
+                          ? "높이 사이즈는 필수입니다."
+                          : ""
+                      }
+                      placeholder="높이"
+                    />
+                  );
+                }}
               />
               cm
             </div>
           </>
         )}
         {type === "ETC" && (
-          <TextInput
-            className={S["input-item"]}
-            value={size.sizeEtc}
-            error={error && !size.sizeEtc ? "사이즈는 필수입니다." : ""}
-            onChange={(v) => setSize("sizeEtc", v)}
-            placeholder="직접입력"
+          <Controller
+            name="size.sizeEtc"
+            rules={{
+              validate: (value) => {
+                const sizeType = getValues().sizeType;
+                if (sizeType === "ETC" && !value) return "사이즈는 필수입니다.";
+
+                return true;
+              },
+            }}
+            render={({ field, fieldState }) => {
+              const sizeEtc = field.value;
+              return (
+                <TextInput
+                  {...field}
+                  className={S["input-item"]}
+                  error={
+                    fieldState.error?.message ? "가로 사이즈는 필수입니다." : ""
+                  }
+                  placeholder="직접입력"
+                />
+              );
+            }}
           />
         )}
       </div>
