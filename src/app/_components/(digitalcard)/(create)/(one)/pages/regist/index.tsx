@@ -69,7 +69,9 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
     defaultValues: DIGITALCARD_FORM_DEFAULT_VALUE,
     shouldFocusError: true,
   });
-  const { handleSubmit, control, reset, getValues } = methods;
+  const { handleSubmit, control, reset, getValues, formState } = methods;
+
+  console.log("에러!!", formState.errors);
 
   // useEffect(() => {
   //   if (!detailData) return;
@@ -101,6 +103,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
   // }, [type]);
 
   const onSubmit: SubmitHandler<DigitalCardFormType> = async (data) => {
+    console.log("---data ::", data);
     try {
       const token = await getServerCookie("accessToken");
       if (!token) throw Error("[ token 가져오기 실패 ]");
@@ -163,15 +166,15 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
 
       const setPrice = (
         price: DigitalCardFormType["price"]
-      ): { price: number; priceUsd: number } => {
+      ): { price: number | null; priceUsd: number | null } => {
         if (price.type === "KRW") {
           return {
             price: price.price,
-            priceUsd: 0,
+            priceUsd: null,
           };
         } else {
           return {
-            price: 0,
+            price: null,
             priceUsd: price.price,
           };
         }
@@ -189,12 +192,12 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
         artistIds: setData.artistList.map((artist) => artist.id),
         userId: userId,
         title: setData.title,
-        titleEn: setData.titleEn,
-        titleEtc: setData.titleEtc,
+        titleEn: setData.titleEn || "",
+        titleEtc: setData.titleEtc || "",
         sizeWidth,
         sizeHeight,
         sizeDepth,
-        sizeEtc,
+        sizeEtc: sizeEtc || "",
         material: setData.material,
         productionYear: setData.productionYear,
         thumbnailImageUrl: setData.thumbnailImageFile?.url || "",
@@ -210,17 +213,18 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
         price,
         priceUsd,
         provenance: setJSONString(setData.provenance),
-        contactType: setData.contactType,
-        contactValue: setData.contactValue?.name!,
+        contactType: setData.contactType || "",
+        contactValue: setData.contactValue?.name || "",
       };
 
-      Modal.confirm({
-        title: "디지털카드 등록",
-        onConfirm: async () => {
-          await createDigitalCard(newData);
-          router.push("/digitalcard");
-        },
-      });
+      console.log("-- 디지털카드 등록 ::", newData);
+      // Modal.confirm({
+      //   title: "디지털카드 등록",
+      //   onConfirm: async () => {
+      //     await createDigitalCard(newData);
+      //     router.push("/digitalcard");
+      //   },
+      // });
     } catch (err) {
       console.error("CUSTOM_ERROR ::" + err);
     }

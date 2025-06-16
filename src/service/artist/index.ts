@@ -36,22 +36,22 @@ export const getArtistList = async (): Promise<ArtistItemType[]> => {
 
 export interface CreateArtistParamsType {
   name: string;
-  nameEn?: string;
-  nameEtc?: string;
+  nameEn?: string | null;
+  nameEtc?: string | null;
   birthDate: string;
   deathDate: string;
   nationality: string;
-  email?: string;
-  snsAdress?: string;
-  artistPhoto?: string;
-  youtubeUrl?: string;
-  education?: string;
-  awards?: string;
-  collection?: string;
-  literature?: string;
-  soloExhibitions?: string;
-  selectedExhibitions?: string;
-  biennials?: string;
+  email?: string | null;
+  snsAdress?: string | null;
+  artistPhoto?: string | null;
+  youtubeUrl?: string | null;
+  education?: string | null;
+  awards?: string | null;
+  collection?: string | null;
+  literature?: string | null;
+  soloExhibitions?: string | null;
+  selectedExhibitions?: string | null;
+  biennials?: string | null;
 }
 export const createArtist = async (
   data: CreateArtistParamsType
@@ -63,6 +63,8 @@ export const createArtist = async (
 
 export const getArtistDetail = async (id: number): Promise<ArtistItemType> => {
   const response = await authGet(APIS.ARTIST_DETAIL.endpoint + id);
+
+  console.log("--아티스트 정보 ::", response.data);
   return response.data;
 };
 

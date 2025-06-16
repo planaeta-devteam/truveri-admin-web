@@ -112,19 +112,19 @@ const ArtistRegist = ({ artistId, type }: Props) => {
         try {
           const setData: CreateArtistParamsType = {
             name: data.name,
-            nameEn: data.nameEn,
-            nameEtc: data.nameEtc,
+            nameEn: data.nameEn || "",
+            nameEtc: data.nameEtc || "",
             birthDate: format(data.birthDate, "yyyy"),
             deathDate: data.deathDate
               ? format(data.deathDate, "yyyy")
               : "활동중",
             nationality: data.nationality.id,
-            email: data.email,
-            snsAdress: data.snsAdress,
+            email: data.email || "",
+            snsAdress: data.snsAdress || "",
             youtubeUrl: setJSONString(data.youtubeUrl),
             education: setJSONString(data.education),
             awards: setJSONString(data.awards),
-            collection: data.collection,
+            collection: data.collection || "",
             literature: setJSONString(data.literature),
             soloExhibitions: setJSONString(data.soloExhibitions),
             selectedExhibitions: setJSONString(data.selectedExhibitions),
@@ -138,6 +138,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
             setData.artistPhoto = data.artistPhoto;
           }
 
+          console.log("---아티스트 등록 ::", setData);
           mutate(setData);
         } catch (err) {
           Toast({ title: "등록 실패" });

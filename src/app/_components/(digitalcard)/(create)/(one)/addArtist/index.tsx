@@ -116,8 +116,8 @@ const AddArtist = ({ onAdd }: Props) => {
       onConfirm: () => {
         const formatted: CreateArtistParamsType = {
           name: artist.name.value,
-          nameEn: artist.nameEn.value,
-          nameEtc: artist.nameEtc.value,
+          nameEn: artist.nameEn.value || null,
+          nameEtc: artist.nameEtc.value || null,
           birthDate: format(artist.birthDate.value!, "yyyy"),
           deathDate: artist.deathDate.value
             ? format(artist.deathDate.value, "yyyy")

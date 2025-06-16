@@ -164,8 +164,9 @@ export const parseJwt = (token: string): any => {
   }
 };
 
-export const setJSONString = <T extends string | object>(data: T[]): string =>
-  data && data.length ? JSON.stringify(data) : "";
+export const setJSONString = <T extends string | object>(
+  data: T[]
+): string | null => (data && data.length ? JSON.stringify(data) : "");
 
 export const parseJSONString = (data: string | number | null) => {
   try {
