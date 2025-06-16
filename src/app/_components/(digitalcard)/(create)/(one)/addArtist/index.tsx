@@ -2,7 +2,13 @@ import { useState } from "react";
 import S from "./styles.module.scss";
 
 import Calendar from "@/app/_components/common/calender";
-import { Button, LabelWrap, Modal, TextInput } from "@/app/_components/common";
+import {
+  Button,
+  LabelWrap,
+  Modal,
+  SelectBox,
+  TextInput,
+} from "@/app/_components/common";
 import {
   CreateArtistParamsType,
   GetSearchArtistType,
@@ -10,6 +16,9 @@ import {
 } from "@/service/artist";
 import { format } from "date-fns";
 import { useMutation } from "@tanstack/react-query";
+import { NATIONAL_LIST } from "@/constants/form";
+import getQueryClient from "@/utils/queryClient";
+import APIS from "@/utils/apis";
 
 interface Props {
   onAdd: (newArtist: GetSearchArtistType) => void;
@@ -42,9 +51,19 @@ const AddArtist = ({ onAdd }: Props) => {
   const [visible, setVisible] = useState(false);
   const [artist, setArtist] = useState<ArtistDetailFormType>(INITIAL_STATE);
 
+  const queryClient = getQueryClient();
+
   const { mutate: artistMutate } = useMutation({
     mutationFn: (data: CreateArtistParamsType) => createArtist(data),
-    onSuccess: (data, variables) => {
+    onSuccess: async (data, variables) => {
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: [APIS.ARTIST_LIST.queryKey],
+        }),
+        queryClient.invalidateQueries({
+          queryKey: [APIS.ARTIST_SEARCH.queryKey],
+        }),
+      ]);
       onAdd({
         id: data.id,
         name: data.name,
@@ -173,12 +192,14 @@ const AddArtist = ({ onAdd }: Props) => {
       </div>
       <div className={S["wrap"]}>
         <LabelWrap label="국적" labelW="80px" required>
-          <TextInput
-            type="text"
-            value={artist.nationality.value}
-            error={artist.nationality.error ? "required" : ""}
-            placeholder="국적"
-            onChange={(v) => handleValue("nationality", v)}
+          <SelectBox
+            options={NATIONAL_LIST}
+            selected={{
+              id: artist.nationality.value,
+              name: artist.nationality.value,
+            }}
+            isError={!!artist.nationality.error}
+            onChange={(v) => handleValue("nationality", v.name)}
           />
         </LabelWrap>
       </div>

@@ -29,7 +29,7 @@ import { DeleteIcon, EmptyPhotoIcon, UploadIcon } from "@icons/index";
 import DndImgPreview from "../../../../../common/dndImgPreview";
 import SearchArtist from "../../searchArtist";
 import SelectSize from "../../selectSize";
-import { parseJwt } from "@/utils/handler";
+import { parseJwt, setJSONString } from "@/utils/handler";
 import SelectPrice from "../../selectPrice";
 import { EMAIL_LIST, SELECT_SELF_WORD_OPTION } from "@/constants/form";
 import AddYearTitleList from "@/app/_components/common/addYearTitleList";
@@ -47,6 +47,7 @@ import AddAditional from "../../addAdditional";
 import { useQuery } from "@tanstack/react-query";
 import APIS from "@/utils/apis";
 import { useEffect } from "react";
+import SelectSizeType from "../../selectSizeType";
 
 interface Props {
   digitalCardId?: number;
@@ -58,46 +59,46 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
 
   const router = useRouter();
 
-  const { data: detailData } = useQuery({
-    queryKey: [APIS.DIGITALCARD_FULL_DETAIL.endpoint, digitalCardId],
-    queryFn: () => {},
-  });
+  // const { data: detailData } = useQuery({
+  //   queryKey: [APIS.DIGITALCARD_FULL_DETAIL.endpoint, digitalCardId],
+  //   queryFn: () => {},
+  // });
 
   const methods = useForm<DigitalCardFormType>({
     mode: "onChange",
     defaultValues: DIGITALCARD_FORM_DEFAULT_VALUE,
     shouldFocusError: true,
   });
-  const { handleSubmit, control, reset } = methods;
+  const { handleSubmit, control, reset, getValues } = methods;
 
-  useEffect(() => {
-    if (!detailData) return;
-    if (type === "CREATE") return;
+  // useEffect(() => {
+  //   if (!detailData) return;
+  //   if (type === "CREATE") return;
 
-    // const setData: DigitalCardFormType = {
-    //   title: "",
-    //   titleEn: "",
-    //   titleEtc: "",
-    //   artistList: [],
-    //   artType: null,
-    //   size: ART_SIZE_DEFAULT_VALUE,
-    //   material: "",
-    //   productionYear: "",
-    //   thumbnailImageFile: null,
-    //   workProofFile: null,
-    //   workIndexImageFile: null,
-    //   additionalMediaList: [],
-    //   eCatalogFile: null,
-    //   price: {
-    //     type: "KRW" as PriceType,
-    //     price: 0,
-    //   },
-    //   provenance: [],
-    //   contactType: "",
-    //   contactValue: SELECT_SELF_WORD_OPTION, // @ 뒤에
-    // };
-    // reset(setData);
-  }, [type]);
+  //   // const setData: DigitalCardFormType = {
+  //   //   title: "",
+  //   //   titleEn: "",
+  //   //   titleEtc: "",
+  //   //   artistList: [],
+  //   //   artType: null,
+  //   //   size: ART_SIZE_DEFAULT_VALUE,
+  //   //   material: "",
+  //   //   productionYear: "",
+  //   //   thumbnailImageFile: null,
+  //   //   workProofFile: null,
+  //   //   workIndexImageFile: null,
+  //   //   additionalMediaList: [],
+  //   //   eCatalogFile: null,
+  //   //   price: {
+  //   //     type: "KRW" as PriceType,
+  //   //     price: 0,
+  //   //   },
+  //   //   provenance: [],
+  //   //   contactType: "",
+  //   //   contactValue: SELECT_SELF_WORD_OPTION, // @ 뒤에
+  //   // };
+  //   // reset(setData);
+  // }, [type]);
 
   const onSubmit: SubmitHandler<DigitalCardFormType> = async (data) => {
     try {
@@ -127,6 +128,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
       }
 
       const setSizeFormat = <T extends DigitalCardFormType["size"]>(
+        type: DigitalCardFormType["sizeType"],
         size: T
       ): {
         sizeWidth: number | null;
@@ -134,7 +136,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
         sizeDepth: number | null;
         sizeEtc: string;
       } => {
-        if (size.type === "WH") {
+        if (type === "WH") {
           return {
             sizeWidth: Number(size.sizeWidth),
             sizeHeight: Number(size.sizeHeight),
@@ -142,7 +144,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
             sizeEtc: "",
           };
         }
-        if (size.type === "WHD") {
+        if (type === "WHD") {
           return {
             sizeWidth: Number(size.sizeWidth),
             sizeHeight: Number(size.sizeHeight),
@@ -176,11 +178,11 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
       };
 
       const { sizeWidth, sizeHeight, sizeDepth, sizeEtc } = setSizeFormat(
+        data.sizeType,
         setData.size
       );
 
       const { price, priceUsd } = setPrice(setData.price);
-      // console.log("---setData ::", price, priceUsd);
 
       const newData: CreateDigitalCardDataType = {
         foxtrotId: foxtrotData.id,
@@ -207,15 +209,18 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
         eCatalogFileName: setData.eCatalogFile?.name || "",
         price,
         priceUsd,
-        provenance: JSON.stringify(setData.provenance),
+        provenance: setJSONString(setData.provenance),
         contactType: setData.contactType,
         contactValue: setData.contactValue?.name!,
       };
 
-      // console.log("---newData ::", newData);
-
-      await createDigitalCard(newData);
-      router.push("/digitalcard");
+      Modal.confirm({
+        title: "디지털카드 등록",
+        onConfirm: async () => {
+          await createDigitalCard(newData);
+          router.push("/digitalcard");
+        },
+      });
     } catch (err) {
       console.error("CUSTOM_ERROR ::" + err);
     }
@@ -325,7 +330,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
           </div>
         </div>
         <div className={S["form-wrap"]}>
-          <LabelWrap label="Artist" dir="column">
+          <LabelWrap label="Artist" dir="column" required>
             <Controller
               name="artistList"
               control={control}
@@ -429,20 +434,38 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
           </LabelWrap>
           <LabelWrap label="Size" dir="column" required>
             <Controller
+              name="sizeType"
+              render={({ field }) => {
+                const type = field.value;
+                return (
+                  <SelectSizeType
+                    type={type}
+                    selectType={(selected) => {
+                      field.onChange(selected);
+                    }}
+                  />
+                );
+              }}
+            />
+            <Controller
               name="size"
               rules={{
                 validate: (value) => {
-                  const { type, sizeWidth, sizeHeight, sizeDepth, sizeEtc } =
+                  const sizeType = getValues().sizeType;
+                  const { sizeWidth, sizeHeight, sizeDepth, sizeEtc } =
                     value as ArtSizeType;
-                  const isWH = type === "WH" && !!sizeWidth && !!sizeHeight;
-                  const isWHD =
-                    type === "WHD" &&
-                    !!sizeWidth &&
-                    !!sizeHeight &&
-                    !!sizeDepth;
-                  const isETC = type === "ETC" && !!sizeEtc;
 
-                  return isWH || isWHD || isETC || "사이즈는 필수입니다";
+                  if (sizeType === "WH" && (!sizeWidth || !sizeHeight))
+                    return "가로,세로는 필수입니다.";
+                  if (
+                    sizeType === "WHD" &&
+                    (!sizeWidth || !sizeHeight || !sizeDepth)
+                  )
+                    return "가로,세로,높이는 필수입니다.";
+                  if (sizeType === "ETC" && !!sizeEtc)
+                    return "사이즈는 필수입니다.";
+
+                  return true;
                 },
               }}
               render={({ field, fieldState }) => {
@@ -452,12 +475,6 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                   <SelectSize
                     size={size}
                     error={!!fieldState.error?.message}
-                    selectType={(selected) => {
-                      field.onChange({
-                        ...ART_SIZE_DEFAULT_VALUE,
-                        type: selected,
-                      });
-                    }}
                     setSize={(key, value) => {
                       const newSize = { ...size, [key]: value };
                       field.onChange(newSize);
@@ -602,12 +619,6 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
           </LabelWrap>
           <LabelWrap label="Artwork 추가 이미지/영상" dir="column">
             <AddAditional />
-            {/* <Controller
-              name="additionalMediaList"
-              render={({ field }) => {
-                return <AddAditional />;
-              }}
-            /> */}
           </LabelWrap>
           <LabelWrap label="Price" dir="column">
             <Controller

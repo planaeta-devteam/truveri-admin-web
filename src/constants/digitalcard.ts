@@ -1,4 +1,4 @@
-import { ArtSizeType, PriceType } from "@/types/form";
+import { ArtSizeType, DigitalCardFormType, PriceType } from "@/types/form";
 import { SELECT_SELF_WORD_OPTION } from "./form";
 
 export const DIGITALCARD_LABEL = {
@@ -87,7 +87,6 @@ export const ECHO_NAME = {
 } as const;
 
 export const ART_SIZE_DEFAULT_VALUE: ArtSizeType = {
-  type: "WH",
   sizeWidth: "",
   sizeHeight: "",
   sizeDepth: "",
@@ -100,6 +99,7 @@ export const DIGITALCARD_FORM_DEFAULT_VALUE = {
   titleEtc: "",
   artistList: [],
   artType: null,
+  sizeType: "WH" as DigitalCardFormType["sizeType"],
   size: ART_SIZE_DEFAULT_VALUE,
   material: "",
   productionYear: "",

@@ -21,16 +21,23 @@ const SearchArtist = ({ selectedIds, onSelected }: Props) => {
     enabled: !!searchName,
   });
 
+  const handleSelected = (artist: GetSearchArtistType) => {
+    if (ref.current) {
+      ref.current.value = "";
+    }
+    onSelected(artist);
+  };
+
   const debouncedSearch = useRef(
     debounce((value: string) => {
       setSearchName(value);
-    }, 500)
+    }, 700)
   ).current;
 
   return (
     <div className={S["container"]}>
       <div className={S["wrap"]}>
-        <div className={S["searchBar"]}>
+        <label className={S["searchBar"]}>
           <input
             ref={ref}
             type="text"
@@ -46,7 +53,7 @@ const SearchArtist = ({ selectedIds, onSelected }: Props) => {
             }}
           />
           <SearchIcon />
-        </div>
+        </label>
       </div>
       {artistList?.length ? (
         <>
@@ -73,7 +80,7 @@ const SearchArtist = ({ selectedIds, onSelected }: Props) => {
                     <button
                       onClick={(e) => {
                         e.preventDefault();
-                        onSelected(artist);
+                        handleSelected(artist);
                       }}
                     >
                       추가
@@ -96,7 +103,7 @@ const SearchArtist = ({ selectedIds, onSelected }: Props) => {
               <p className={S["noData-desc"]}>New Artist를 생성해주세요.</p>
             </div>
           )}
-          <AddArtist onAdd={onSelected} />
+          <AddArtist onAdd={handleSelected} />
         </>
       )}
     </div>

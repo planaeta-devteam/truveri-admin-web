@@ -1,27 +1,4 @@
 .container {
-  .handler {
-    @include flex($justify: flex-start, $gap: 10px);
-    > button {
-      width: 120px;
-      height: 36px;
-      border-radius: 18px;
-      border: 1px solid $--border;
-      color: $--gray-600;
-      cursor: pointer;
-      @include B_3_R;
-
-      &:hover {
-        border-color: $--primary-300;
-      }
-
-      &.active {
-        background-color: $--primary-600;
-        color: $--base-white;
-        @include B_3_B;
-      }
-    }
-  }
-
   .input {
     margin-top: 10px;
     @include flex($justify: flex-start, $gap: 20px);

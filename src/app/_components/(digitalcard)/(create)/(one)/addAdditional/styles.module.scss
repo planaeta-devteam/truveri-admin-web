@@ -9,7 +9,7 @@
   .addedList {
     margin-bottom: 30px;
     max-width: 100%;
-    @include flex($justify: flex-start, $gap: 30px 10px);
+    @include flex($justify: flex-start, $align: flex-start, $gap: 30px 10px);
     flex-wrap: wrap;
     // @include grid($repeat: 5, $size: max-content, $gap: 30px 10px);
 

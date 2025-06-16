@@ -124,7 +124,7 @@ const DetailInfo = ({ id }: Props) => {
             <React.Fragment key={key}>{setView(key)}</React.Fragment>
           ))}
         </ul>
-        <div className={S["handler"]}>
+        {/* <div className={S["handler"]}>
           <Button
             type="LINE"
             color="ERROR"
@@ -136,7 +136,7 @@ const DetailInfo = ({ id }: Props) => {
             text="수정"
             onClick={() => router.push(`/digitalcard/modify/${id}`)}
           />
-        </div>
+        </div> */}
       </div>
     </>
   );

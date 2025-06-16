@@ -1,46 +1,19 @@
-import { useState } from "react";
 import S from "./styles.module.scss";
 import { TextInput } from "@/app/_components/common";
-import { ArtSizeType } from "@/types/form";
+import { ArtSizeType, DigitalCardFormType } from "@/types/form";
+import { useFormContext } from "react-hook-form";
 
 interface Props {
   size: ArtSizeType;
   error?: boolean;
-  selectType: (selected: ArtSizeType["type"]) => void;
   setSize: (key: string, value: string) => void;
 }
-const SelectSize = ({ size, error, selectType, setSize }: Props) => {
-  const type = size.type;
-
-  const SIZE_CHIPS: { id: ArtSizeType["type"]; name: string }[] = [
-    {
-      id: "WH",
-      name: "가로x세로",
-    },
-    {
-      id: "WHD",
-      name: "높이",
-    },
-    {
-      id: "ETC",
-      name: "직접입력",
-    },
-  ];
+const SelectSize = ({ size, error, setSize }: Props) => {
+  const { getValues } = useFormContext();
+  const type = getValues().sizeType;
 
   return (
     <div className={S["container"]}>
-      <div className={S["handler"]}>
-        {SIZE_CHIPS.map(({ id, name }) => (
-          <button
-            key={id}
-            type="button"
-            className={id === type ? S["active"] : ""}
-            onClick={() => selectType(id)}
-          >
-            {name}
-          </button>
-        ))}
-      </div>
       <div className={S["input"]}>
         {type === "WH" && (
           <>

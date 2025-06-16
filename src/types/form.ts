@@ -28,7 +28,6 @@ export interface HasWatchInputProps<T = string> {
 }
 
 export type ArtSizeType = {
-  type: "WH" | "WHD" | "ETC";
   sizeWidth: string;
   sizeHeight: string;
   sizeDepth: string;
@@ -46,6 +45,7 @@ export type DigitalCardFormType = {
   titleEtc: string;
   artistList: GetSearchArtistType[];
   artType: keyof typeof ECHO_NAME | null;
+  sizeType: "WH" | "WHD" | "ETC";
   size: ArtSizeType;
   material: string;
   productionYear: string;
