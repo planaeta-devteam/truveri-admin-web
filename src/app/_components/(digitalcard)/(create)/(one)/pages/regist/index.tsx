@@ -71,8 +71,6 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
   });
   const { handleSubmit, control, reset, getValues, formState } = methods;
 
-  console.log("에러!!", formState.errors);
-
   // useEffect(() => {
   //   if (!detailData) return;
   //   if (type === "CREATE") return;
@@ -103,7 +101,6 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
   // }, [type]);
 
   const onSubmit: SubmitHandler<DigitalCardFormType> = async (data) => {
-    console.log("---data ::", data);
     try {
       const token = await getServerCookie("accessToken");
       if (!token) throw Error("[ token 가져오기 실패 ]");
@@ -217,7 +214,6 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
         contactValue: setData.contactValue?.name || "",
       };
 
-      console.log("-- 디지털카드 등록 ::", newData);
       Modal.confirm({
         title: "디지털카드 등록",
         onConfirm: async () => {
@@ -466,7 +462,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                     (!sizeWidth || !sizeHeight || !sizeDepth)
                   )
                     return "가로,세로,높이는 필수입니다.";
-                  if (sizeType === "ETC" && !!sizeEtc)
+                  if (sizeType === "ETC" && !sizeEtc)
                     return "사이즈는 필수입니다.";
 
                   return true;

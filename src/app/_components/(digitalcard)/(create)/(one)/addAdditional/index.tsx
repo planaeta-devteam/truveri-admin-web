@@ -41,9 +41,9 @@ const AddAditional = () => {
             );
           })}
         {!!isLoading &&
-          loadingArr.map(() => {
+          loadingArr.map((index) => {
             return (
-              <li className={S["loading"]}>
+              <li key={index} className={S["loading"]}>
                 <LoadingSpinner />
               </li>
             );

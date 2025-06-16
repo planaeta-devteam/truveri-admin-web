@@ -64,7 +64,6 @@ export const createArtist = async (
 export const getArtistDetail = async (id: number): Promise<ArtistItemType> => {
   const response = await authGet(APIS.ARTIST_DETAIL.endpoint + id);
 
-  console.log("--아티스트 정보 ::", response.data);
   return response.data;
 };
 

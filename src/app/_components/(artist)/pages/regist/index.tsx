@@ -138,7 +138,6 @@ const ArtistRegist = ({ artistId, type }: Props) => {
             setData.artistPhoto = data.artistPhoto;
           }
 
-          console.log("---아티스트 등록 ::", setData);
           mutate(setData);
         } catch (err) {
           Toast({ title: "등록 실패" });
@@ -297,7 +296,6 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                     <Calendar
                       date={field.value}
                       setDate={(v) => {
-                        console.log("되냐 ??", v);
                         field.onChange(v);
                       }}
                       maxDate={new Date()}
