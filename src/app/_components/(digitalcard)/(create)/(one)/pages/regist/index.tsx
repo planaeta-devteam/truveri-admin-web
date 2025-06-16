@@ -218,13 +218,13 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
       };
 
       console.log("-- 디지털카드 등록 ::", newData);
-      // Modal.confirm({
-      //   title: "디지털카드 등록",
-      //   onConfirm: async () => {
-      //     await createDigitalCard(newData);
-      //     router.push("/digitalcard");
-      //   },
-      // });
+      Modal.confirm({
+        title: "디지털카드 등록",
+        onConfirm: async () => {
+          await createDigitalCard(newData);
+          router.push("/digitalcard");
+        },
+      });
     } catch (err) {
       console.error("CUSTOM_ERROR ::" + err);
     }
