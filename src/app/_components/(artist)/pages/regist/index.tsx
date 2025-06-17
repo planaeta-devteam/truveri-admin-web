@@ -82,23 +82,24 @@ const ArtistRegist = ({ artistId, type }: Props) => {
 
     const setData: ArtistFormType = {
       name: detailData.name,
-      nameEn: detailData.nameEn,
+      nameEn: detailData.nameEn || "",
       nameEtc: detailData.nameEtc || "",
       birthDate: detailData.birthDate,
       deathDate:
         detailData.deathDate === "활동중" ? null : detailData.deathDate,
       nationality: { id: detailData.nationality, name: detailData.nationality },
-      email: detailData.email,
-      snsAdress: detailData.snsAdress,
+      email: detailData.email || "",
+      snsAdress: detailData.snsAdress || "",
       artistPhoto: detailData.artistPhoto,
-      youtubeUrl: parseJSONString(detailData.youtubeUrl),
-      education: parseJSONString(detailData.education),
-      awards: parseJSONString(detailData.awards),
-      collection: detailData.collection,
-      literature: parseJSONString(detailData.literature),
-      soloExhibitions: parseJSONString(detailData.soloExhibitions),
-      selectedExhibitions: parseJSONString(detailData.selectedExhibitions),
-      biennials: parseJSONString(detailData.biennials),
+      youtubeUrl: parseJSONString(detailData.youtubeUrl) || [],
+      education: parseJSONString(detailData.education) || [],
+      awards: parseJSONString(detailData.awards) || [],
+      collection: detailData.collection || "",
+      literature: parseJSONString(detailData.literature) || [],
+      soloExhibitions: parseJSONString(detailData.soloExhibitions) || [],
+      selectedExhibitions:
+        parseJSONString(detailData.selectedExhibitions) || [],
+      biennials: parseJSONString(detailData.biennials) || [],
     };
 
     reset(setData);
@@ -112,19 +113,19 @@ const ArtistRegist = ({ artistId, type }: Props) => {
         try {
           const setData: CreateArtistParamsType = {
             name: data.name,
-            nameEn: data.nameEn || "",
-            nameEtc: data.nameEtc || "",
+            nameEn: data.nameEn || null,
+            nameEtc: data.nameEtc || null,
             birthDate: format(data.birthDate, "yyyy"),
             deathDate: data.deathDate
               ? format(data.deathDate, "yyyy")
               : "활동중",
             nationality: data.nationality.id,
-            email: data.email || "",
-            snsAdress: data.snsAdress || "",
+            email: data.email || null,
+            snsAdress: data.snsAdress || null,
             youtubeUrl: setJSONString(data.youtubeUrl),
             education: setJSONString(data.education),
             awards: setJSONString(data.awards),
-            collection: data.collection || "",
+            collection: data.collection || null,
             literature: setJSONString(data.literature),
             soloExhibitions: setJSONString(data.soloExhibitions),
             selectedExhibitions: setJSONString(data.selectedExhibitions),

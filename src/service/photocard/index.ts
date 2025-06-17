@@ -64,6 +64,67 @@ export const getDigitalCardDetail = async (
   };
 };
 
+interface GetDigitalCardDetailAllType {
+  id: number;
+  foxtrotId: number;
+  userId: number;
+  title: string;
+  titleEn: string;
+  titleEtc: string;
+  artistName: string[];
+  artistNameEn: string[];
+  artistNameEtc: string[];
+  birthDate: number[];
+  deathDate: number[];
+  nationality: string[];
+  sizeWidth: number | null;
+  sizeHeight: number | null;
+  sizeDepth: number | null;
+  sizeEtc: string | null;
+  material: string | null;
+  productionYear: number;
+  thumbnailImageUrl: string;
+  thumbnailImageFileName: string;
+  echoName: keyof typeof ECHO_NAME;
+  extra: {
+    id: number;
+    workProofFileUrl: string;
+    workProofFileName: string;
+    workIndexImageUrl: string;
+    workIndexImageFileName: string;
+    additionalMediaUrls: string[];
+    additionalMediaFileNames: string[];
+    eCatalogUrl: string;
+    eCatalogFileName: string;
+    price: number | null;
+    priceUsd: number | null;
+    provenance: string | null; // json
+    contactType: string | null;
+    contactValue: string | null;
+  };
+  artists: {
+    id: number;
+    name: string;
+    nameEn: string;
+    nameEtc: string;
+    birthData: string;
+    deathData: string;
+    nationality: string;
+    artistPhoto: string | null;
+  }[];
+}
+export const getDigitalCardDetailAll = async (
+  id: number
+): Promise<GetDigitalCardDetailAllType> => {
+  const query = new URLSearchParams();
+  query.set("digitalCardId", String(id));
+  const response = await authGet(
+    APIS.DIGITALCARD_DETAIL_ALL.endpoint + "?" + query
+  );
+
+  return response.data;
+};
+
 export interface GetDigitalCardExtraType
   extends Partial<Record<DigitalCardField, any>> {}
 export const getDigitalCardExtra = async (
@@ -195,9 +256,7 @@ export const getNameUrlForUploadFile = async (
 };
 
 export const deleteDigitalCard = async (digitalCardId: number) => {
-  await authPost(APIS.DIGITALCARD_DELETE.endpoint, {
-    digitalCardIds: [digitalCardId],
-  });
+  await authPost(APIS.DIGITALCARD_DELETE.endpoint(digitalCardId));
 };
 
 export interface ModifyDigitalCardDataType
@@ -205,8 +264,14 @@ export interface ModifyDigitalCardDataType
   echoName: string;
 }
 
-export const modifyDigitalCard = async (data: ModifyDigitalCardDataType) => {
-  const response = await authPatch(APIS.DIGITALCARD_UPDATE.endpoint, data);
+export const modifyDigitalCard = async (
+  digitalCardId: number,
+  data: ModifyDigitalCardDataType
+) => {
+  const response = await authPatch(
+    APIS.DIGITALCARD_UPDATE.endpoint + digitalCardId,
+    data
+  );
 
   return response.data;
 };

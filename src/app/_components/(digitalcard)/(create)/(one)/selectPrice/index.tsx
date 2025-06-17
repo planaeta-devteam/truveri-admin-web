@@ -26,12 +26,12 @@ const SelectPrice = ({ type, price, setPrice }: Props) => {
       </div>
       <TextInput
         customClass={S["input"]}
-        value={String(price)}
+        value={String(price || "")}
         onlyNumber
         thousand
         right
         placeholder={`가격을 입력해 주세요.`}
-        onChange={(v) => setPrice({ type, price: Number(v) })}
+        onChange={(v) => setPrice({ type, price: v.length ? Number(v) : null })}
         icon={type}
       />
     </div>

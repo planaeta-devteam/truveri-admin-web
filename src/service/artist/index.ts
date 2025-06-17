@@ -8,22 +8,22 @@ export interface ArtistItemType {
   updatedAt: string;
   isDeleted: boolean;
   name: string;
-  nameEn: string;
-  nameEtc: string;
-  artistPhoto: string;
+  nameEn: string | null;
+  nameEtc: string | null;
+  artistPhoto: string | null;
   birthDate: string;
   deathDate: string;
   nationality: string;
-  email: string;
-  snsAdress: string;
-  youtubeUrl: string;
-  education: string;
-  awards: string;
-  collection: string;
-  literature: string;
-  soloExhibitions: string;
-  selectedExhibitions: string;
-  biennials: string;
+  email: string | null;
+  snsAdress: string | null;
+  youtubeUrl: string | null;
+  education: string | null;
+  awards: string | null;
+  collection: string | null;
+  literature: string | null;
+  soloExhibitions: string | null;
+  selectedExhibitions: string | null;
+  biennials: string | null;
 }
 // export interface ArtistListType {
 //   totalCount: number;

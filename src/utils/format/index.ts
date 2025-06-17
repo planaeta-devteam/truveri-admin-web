@@ -37,12 +37,20 @@ export const formatDateTime = (
   dateJoin?: string
 ) => {
   if (!dateInput) {
-    return { formattedDate: "-", formattedTime: "-" }; // 항상 객체 형태 유지
+    return { formattedDate: "-", formattedTime: "-", formattedFullTime: "-" };
   }
 
-  const date = typeof dateInput === "string" ? new Date(dateInput) : dateInput;
-  const zonedDate = toZonedTime(date, KST);
+  let date: Date;
 
+  if (typeof dateInput === "string") {
+    // 타임존 미포함 문자열일 경우(예: "2025-06-17T02:50:49"), UTC 기준으로 파싱
+    const isUTCString = /Z$/.test(dateInput);
+    date = isUTCString ? new Date(dateInput) : new Date(dateInput + "Z"); // UTC로 보정
+  } else {
+    date = dateInput;
+  }
+
+  const zonedDate = toZonedTime(date, KST);
   const joinStr = dateJoin || ".";
 
   return {

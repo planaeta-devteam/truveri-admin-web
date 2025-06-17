@@ -126,7 +126,6 @@ const SelectSize = () => {
                   },
                 }}
                 render={({ field, fieldState }) => {
-                  const sizeHeight = field.value;
                   return (
                     <TextInput
                       {...field}
@@ -158,7 +157,6 @@ const SelectSize = () => {
                   },
                 }}
                 render={({ field, fieldState }) => {
-                  const sizeDepth = field.value;
                   return (
                     <TextInput
                       {...field}

@@ -1,5 +1,5 @@
 export type ApiConfig = {
-  endpoint: string;
+  endpoint: string | ((params: Record<string, string | number>) => string);
   queryKey?: string;
 };
 
@@ -8,6 +8,7 @@ const QUERY_KEYS = {
   BANNER_DETAIL: "bannerDetail",
   DIGITALCARD_LIST: "digitalcardList",
   DIGITALCARD_DETAIL: "digitalcardDetail",
+  DIGITALCARD_DETAIL_ALL: "digitalcardDetailAll",
   DIGITALCARD_EXTRA: "digitalcardExtra",
   DIGITALCARD_HISTORY: "digitalcardHistory",
   DIGITALCARD_REQUESTS: "digitalcardRequests",
@@ -31,6 +32,10 @@ const DIGITALCARD_APIS = {
     endpoint: "/v1/admin-digital-card/card/",
     queryKey: QUERY_KEYS.DIGITALCARD_DETAIL,
   },
+  DIGITALCARD_DETAIL_ALL: {
+    endpoint: "/v1/admin/digital-card-all",
+    queryKey: QUERY_KEYS.DIGITALCARD_DETAIL_ALL,
+  },
   DIGITALCARD_EXTRA: {
     endpoint: "/v1/admin/digital-card-extra",
     queryKey: QUERY_KEYS.DIGITALCARD_EXTRA,
@@ -53,13 +58,13 @@ const DIGITALCARD_APIS = {
     endpoint: "/foxtrot",
   },
   DIGITALCARD_FULL_DETAIL: {
-    endpoint: "/v1/update-digital-card/UpdateFullProcess/", // TODO : API 대기
+    endpoint: "/v1/update-digital-card/UpdateFullProcess/",
   },
   DIGITALCARD_UPDATE: {
     endpoint: "/v1/update-digital-card/UpdateFullProcess/",
   },
   DIGITALCARD_DELETE: {
-    endpoint: "/v1/folder/delete-digital-cards",
+    endpoint: (id: number) => `/v1/folder/${id}/delete-card`,
   },
 } as const;
 
@@ -137,7 +142,7 @@ const USER_APIS = {
   },
 } as const;
 
-const APIS: Record<string, ApiConfig> = {
+const APIS = {
   LOGIN: {
     endpoint: "/v1/user/admin/login",
   },

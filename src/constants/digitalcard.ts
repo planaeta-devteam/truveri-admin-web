@@ -111,7 +111,7 @@ export const DIGITALCARD_FORM_DEFAULT_VALUE = {
   eCatalogFile: null,
   price: {
     type: "KRW" as PriceType,
-    price: 0,
+    price: null,
   },
   provenance: [],
   contactType: "",

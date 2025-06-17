@@ -27,7 +27,7 @@ export const SCAN_FILTER_DEFAULT_VALUE: ScanFilterType = {
 
 export const USER_SEARCH_TYPE_FILTER = [
   {
-    id: "loginId",
+    id: "userId",
     name: "회원 아이디",
   },
   {

@@ -22,33 +22,35 @@ const AddAditional = () => {
   const loadingArr = new Array(isLoading).fill(null);
   return (
     <div className={S["additional"]}>
-      <ul className={S["addedList"]}>
-        {!!fileList.length &&
-          fileList.map((file, index) => {
-            const { name, extension } = splitFilename(file.name);
-            const handleDelete = () => {
-              handleAddingFile(fileList.filter((_, i) => i !== index));
-            };
+      {(!!fileList.length || !!isLoading) && (
+        <ul className={S["addedList"]}>
+          {!!fileList.length &&
+            fileList.map((file, index) => {
+              const { name, extension } = splitFilename(file.name);
+              const handleDelete = () => {
+                handleAddingFile(fileList.filter((_, i) => i !== index));
+              };
 
-            return (
-              <li key={`${index}_${file.name}`} className={S["addedItem"]}>
-                <FilePreview file={file.url} handleDelete={handleDelete} />
-                <p className={S["nameWrap"]}>
-                  <span className={S["name"]}>{name}</span>
-                  <span className={S["type"]}>.{extension}</span>
-                </p>
-              </li>
-            );
-          })}
-        {!!isLoading &&
-          loadingArr.map((index) => {
-            return (
-              <li key={index} className={S["loading"]}>
-                <LoadingSpinner />
-              </li>
-            );
-          })}
-      </ul>
+              return (
+                <li key={`${index}_${file.name}`} className={S["addedItem"]}>
+                  <FilePreview file={file.url} handleDelete={handleDelete} />
+                  <p className={S["nameWrap"]}>
+                    <span className={S["name"]}>{name}</span>
+                    <span className={S["type"]}>.{extension}</span>
+                  </p>
+                </li>
+              );
+            })}
+          {!!isLoading &&
+            loadingArr.map(() => {
+              return (
+                <li className={S["loading"]}>
+                  <LoadingSpinner />
+                </li>
+              );
+            })}
+        </ul>
+      )}
       <Dnd
         accept="image/*,video/*"
         multiple

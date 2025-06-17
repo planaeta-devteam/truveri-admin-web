@@ -13,11 +13,7 @@ import {
   DIGITALCARD_FORM_DEFAULT_VALUE,
   ECHO_NAME,
 } from "@/constants/digitalcard";
-import {
-  ArtSizeType,
-  DigitalCardFormType,
-  UploadedFileType,
-} from "@/types/form";
+import { DigitalCardFormType, UploadedFileType } from "@/types/form";
 import {
   Controller,
   FormProvider,
@@ -29,76 +25,151 @@ import { DeleteIcon, EmptyPhotoIcon, UploadIcon } from "@icons/index";
 import DndImgPreview from "../../../../../common/dndImgPreview";
 import SearchArtist from "../../searchArtist";
 import SelectSize from "../../selectSize";
-import { parseJwt, setJSONString } from "@/utils/handler";
+import { parseJSONString, parseJwt, setJSONString } from "@/utils/handler";
 import SelectPrice from "../../selectPrice";
 import { EMAIL_LIST, SELECT_SELF_WORD_OPTION } from "@/constants/form";
 import AddYearTitleList from "@/app/_components/common/addYearTitleList";
 import {
   CreateDigitalCardDataType,
+  ModifyDigitalCardDataType,
   createDigitalCard,
+  getDigitalCardDetailAll,
   getEcho,
   getFoxtrot,
   getNameUrlForUploadFile,
+  modifyDigitalCard,
 } from "@/service/photocard";
 import { getServerCookie } from "@/utils/serverCookie";
 import EmptyText from "@/app/_components/common/emptyText";
 import { useRouter } from "next/navigation";
 import AddAditional from "../../addAdditional";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import APIS from "@/utils/apis";
 import { useEffect } from "react";
 import SelectSizeType from "../../selectSizeType";
+import { buildDigitalCardPayload } from "@/utils/digitalCard";
 
 interface Props {
-  digitalCardId?: number;
+  digitalCardId: number;
   type: "DETAIL" | "MODIFY" | "CREATE";
 }
 
 const OneRegist = ({ digitalCardId, type }: Props) => {
+  const router = useRouter();
+  const queryClient = useQueryClient();
+
   const isDetail = type === "DETAIL";
 
-  const router = useRouter();
+  const { data: detailData } = useQuery({
+    queryKey: [APIS.DIGITALCARD_DETAIL_ALL.queryKey, digitalCardId],
+    queryFn: () => getDigitalCardDetailAll(digitalCardId),
+    enabled: !!digitalCardId,
+  });
 
-  // const { data: detailData } = useQuery({
-  //   queryKey: [APIS.DIGITALCARD_FULL_DETAIL.endpoint, digitalCardId],
-  //   queryFn: () => {},
-  // });
+  const { mutate } = useMutation({
+    mutationFn: (data: ModifyDigitalCardDataType) =>
+      modifyDigitalCard(digitalCardId, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: [APIS.DIGITALCARD_DETAIL_ALL.queryKey],
+      });
+      queryClient.invalidateQueries({
+        queryKey: [APIS.DIGITALCARD_DETAIL.queryKey, digitalCardId],
+      });
+      queryClient.invalidateQueries({
+        queryKey: [APIS.DIGITALCARD_EXTRA.queryKey, digitalCardId],
+      });
+      queryClient.invalidateQueries({
+        queryKey: [APIS.DIGITALCARD_HISTORY.queryKey, digitalCardId],
+      });
+      router.push("/digitalcard/detail/" + digitalCardId);
+    },
+  });
 
   const methods = useForm<DigitalCardFormType>({
     mode: "onChange",
     defaultValues: DIGITALCARD_FORM_DEFAULT_VALUE,
     shouldFocusError: true,
   });
-  const { handleSubmit, control } = methods;
+  const { handleSubmit, control, reset } = methods;
 
-  // useEffect(() => {
-  //   if (!detailData) return;
-  //   if (type === "CREATE") return;
+  useEffect(() => {
+    if (!detailData) return;
+    if (type === "CREATE") return;
 
-  //   // const setData: DigitalCardFormType = {
-  //   //   title: "",
-  //   //   titleEn: "",
-  //   //   titleEtc: "",
-  //   //   artistList: [],
-  //   //   artType: null,
-  //   //   size: ART_SIZE_DEFAULT_VALUE,
-  //   //   material: "",
-  //   //   productionYear: "",
-  //   //   thumbnailImageFile: null,
-  //   //   workProofFile: null,
-  //   //   workIndexImageFile: null,
-  //   //   additionalMediaList: [],
-  //   //   eCatalogFile: null,
-  //   //   price: {
-  //   //     type: "KRW" as PriceType,
-  //   //     price: 0,
-  //   //   },
-  //   //   provenance: [],
-  //   //   contactType: "",
-  //   //   contactValue: SELECT_SELF_WORD_OPTION, // @ 뒤에
-  //   // };
-  //   // reset(setData);
-  // }, [type]);
+    const { extra, artists, ...detail } = detailData;
+
+    const artistList = artists.map((artist) => ({
+      id: artist.id,
+      name: artist.name,
+      nationality: artist.nationality,
+      birthDate: artist.birthData,
+      deathDate: artist.deathData,
+    }));
+
+    let sizeType: DigitalCardFormType["sizeType"] = "WH";
+    const size = { ...ART_SIZE_DEFAULT_VALUE };
+
+    if (detail.sizeEtc) {
+      sizeType = "ETC";
+      size.sizeEtc = detail.sizeEtc;
+    } else if (detail.sizeDepth) {
+      sizeType = "WHD";
+      size.sizeDepth = String(detail.sizeDepth);
+    } else {
+      size.sizeWidth = String(detail.sizeWidth);
+      size.sizeHeight = String(detail.sizeHeight);
+    }
+
+    const additionalMediaList = extra.additionalMediaFileNames.map(
+      (media, index) => ({
+        name: media,
+        url: extra.additionalMediaUrls[index],
+      })
+    );
+
+    const priceType = extra.price ? "KRW" : "USD";
+
+    const setData: DigitalCardFormType = {
+      title: detail.title || "",
+      titleEn: detail.titleEn || "",
+      titleEtc: detail.titleEtc || "",
+      artistList,
+      artType: detail.echoName,
+      sizeType,
+      size,
+      material: detail.material || "",
+      productionYear: String(detail.productionYear),
+      thumbnailImageFile: {
+        url: detail.thumbnailImageUrl,
+        name: detail.thumbnailImageFileName,
+      },
+      workProofFile: {
+        url: extra.workProofFileUrl,
+        name: extra.workProofFileName,
+      },
+      workIndexImageFile: {
+        url: extra.workIndexImageUrl,
+        name: extra.workIndexImageFileName,
+      },
+      additionalMediaList,
+      eCatalogFile: {
+        name: extra.eCatalogFileName,
+        url: extra.eCatalogUrl,
+      },
+      price: {
+        type: priceType,
+        price: (priceType === "KRW" ? extra.price : extra.priceUsd) || 0,
+      },
+      provenance: parseJSONString(extra.provenance) || [],
+      contactType: extra.contactType || "",
+      contactValue: {
+        id: extra.contactValue || "",
+        name: extra.contactValue || "",
+      },
+    };
+    reset(setData);
+  }, [type, detailData]);
 
   const onSubmit: SubmitHandler<DigitalCardFormType> = async (data) => {
     try {
@@ -109,7 +180,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
       if (!userId)
         throw Error("[ user id 가져오기 실패 ]" + `token : ${token}`);
 
-      if (!data.artType) throw Error();
+      if (!data.artType) throw Error(`artType = ${data.artType}`);
 
       const echoData = await getEcho({ name: data.artType });
       const foxtrotData = await getFoxtrot({
@@ -117,102 +188,12 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
         name: data.title,
       });
 
-      const setData = { ...data };
-
-      const additionalMediaUrls = [];
-      const additionalMediaFileNames = [];
-
-      for (const media of setData.additionalMediaList) {
-        additionalMediaUrls.push(media.url);
-        additionalMediaFileNames.push(media.name);
-      }
-
-      const setSizeFormat = <T extends DigitalCardFormType["size"]>(
-        type: DigitalCardFormType["sizeType"],
-        size: T
-      ): {
-        sizeWidth: number | null;
-        sizeHeight: number | null;
-        sizeDepth: number | null;
-        sizeEtc: string;
-      } => {
-        if (type === "WH") {
-          return {
-            sizeWidth: Number(size.sizeWidth),
-            sizeHeight: Number(size.sizeHeight),
-            sizeDepth: null,
-            sizeEtc: "",
-          };
-        }
-        if (type === "WHD") {
-          return {
-            sizeWidth: Number(size.sizeWidth),
-            sizeHeight: Number(size.sizeHeight),
-            sizeDepth: Number(size.sizeDepth),
-            sizeEtc: "",
-          };
-        }
-
-        return {
-          sizeWidth: null,
-          sizeHeight: null,
-          sizeDepth: null,
-          sizeEtc: size.sizeEtc,
-        };
-      };
-
-      const setPrice = (
-        price: DigitalCardFormType["price"]
-      ): { price: number | null; priceUsd: number | null } => {
-        if (price.type === "KRW") {
-          return {
-            price: price.price,
-            priceUsd: null,
-          };
-        } else {
-          return {
-            price: null,
-            priceUsd: price.price,
-          };
-        }
-      };
-
-      const { sizeWidth, sizeHeight, sizeDepth, sizeEtc } = setSizeFormat(
-        data.sizeType,
-        setData.size
-      );
-
-      const { price, priceUsd } = setPrice(setData.price);
-
-      const newData: CreateDigitalCardDataType = {
+      const newData = buildDigitalCardPayload(data, {
+        mode: "create",
+        userId,
         foxtrotId: foxtrotData.id,
-        artistIds: setData.artistList.map((artist) => artist.id),
-        userId: userId,
-        title: setData.title,
-        titleEn: setData.titleEn || "",
-        titleEtc: setData.titleEtc || "",
-        sizeWidth,
-        sizeHeight,
-        sizeDepth,
-        sizeEtc: sizeEtc || "",
-        material: setData.material,
-        productionYear: setData.productionYear,
-        thumbnailImageUrl: setData.thumbnailImageFile?.url || "",
-        thumbnailImageFileName: setData.thumbnailImageFile?.name || "",
-        workProofFileUrl: setData.workProofFile?.url || "",
-        workProofFileName: setData.workProofFile?.name || "",
-        workIndexImageUrl: setData.workIndexImageFile?.url || "",
-        workIndexImageFileName: setData.workIndexImageFile?.name || "",
-        additionalMediaUrls,
-        additionalMediaFileNames,
-        eCatalogUrl: setData.eCatalogFile?.url || "",
-        eCatalogFileName: setData.eCatalogFile?.name || "",
-        price,
-        priceUsd,
-        provenance: setJSONString(setData.provenance),
-        contactType: setData.contactType || "",
-        contactValue: setData.contactValue?.name || "",
-      };
+        echoName: data.artType,
+      }) as CreateDigitalCardDataType;
 
       Modal.confirm({
         title: "디지털카드 등록",
@@ -222,10 +203,29 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
         },
       });
     } catch (err) {
-      console.error("CUSTOM_ERROR ::" + err);
+      console.error(":: CUSTOM_ERROR :: 디지털카드 생성\n" + err);
     }
   };
-  const onModify = () => {};
+
+  const onModify: SubmitHandler<DigitalCardFormType> = async (data) => {
+    if (!data.artType) throw Error(`artType = ${data.artType}`);
+
+    try {
+      const newData = buildDigitalCardPayload(data, {
+        mode: "modify",
+        echoName: data.artType,
+      }) as ModifyDigitalCardDataType;
+
+      Modal.confirm({
+        title: "디지털카드 수정",
+        onConfirm: () => {
+          mutate(newData);
+        },
+      });
+    } catch (err) {
+      console.error(":: CUSTOM_ERROR :: 디지털카드 수정\n" + err);
+    }
+  };
   return (
     <FormProvider {...methods}>
       <form
@@ -630,6 +630,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
               render={({ field }) => {
                 const contentList: DigitalCardFormType["provenance"] =
                   field.value;
+
                 return isDetail && !contentList.length ? (
                   <EmptyText />
                 ) : (
@@ -667,8 +668,18 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
           </LabelWrap>
         </div>
         <div className={S["handler"]}>
-          <Button width="160px" type="FILL" submit text="취소" />
-          <Button width="160px" type="FILL" submit text="디지털카드 등록" />
+          <Button
+            width="160px"
+            type="FILL"
+            text="취소"
+            onClick={() => router.back()}
+          />
+          <Button
+            width="160px"
+            type="FILL"
+            submit
+            text={isDetail ? "디지털카드 등록" : "디지털카드 수정"}
+          />
         </div>
       </form>
     </FormProvider>

@@ -10,6 +10,7 @@ import useDataPageLoading from "@/hooks/useDataPageLoading";
 import { DIGITALCARD_HISTORY, DigitalCardField } from "@/constants/digitalcard";
 import { Fragment } from "react";
 import { parseJSONString } from "@/utils/handler";
+import React from "react";
 
 interface Props {
   id: number;
@@ -59,13 +60,13 @@ function setHistoryType<T>(from: string, to: string) {
     const fixedFrom =
       typeof parsed === "string" || typeof parsed === "number"
         ? parsed
-        : parsed?.map((content) => (
-            <>
+        : parsed?.map((content, index) => (
+            <React.Fragment key={`${content.title}_${index}`}>
               <span>{content?.year}</span>
               <span>
                 {content?.title || content?.content || content?.value}
               </span>
-            </>
+            </React.Fragment>
           ));
 
     return fixedFrom;

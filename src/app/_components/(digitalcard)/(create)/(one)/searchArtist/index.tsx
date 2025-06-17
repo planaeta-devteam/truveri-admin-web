@@ -1,6 +1,6 @@
 import { ConfirmIcon, LoadingSpinner, SearchIcon } from "@icons/index";
 import S from "./styles.module.scss";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import APIS from "@/utils/apis";
 import { GetSearchArtistType, getSearchArtist } from "@/service/artist";
@@ -13,8 +13,11 @@ interface Props {
   onSelected: (selected: GetSearchArtistType) => void;
 }
 const SearchArtist = ({ selectedIds, onSelected }: Props) => {
-  const { control, register } = useFormContext();
-  const ref = useRef<HTMLInputElement | null>(null);
+  const {
+    formState: { errors },
+    setValue,
+  } = useFormContext();
+  const inputRef = useRef<HTMLInputElement | null>(null);
   const [searchName, setSearchName] = useState("");
 
   const { data: artistList, isLoading } = useQuery({
@@ -22,12 +25,19 @@ const SearchArtist = ({ selectedIds, onSelected }: Props) => {
     queryFn: () => getSearchArtist(searchName),
   });
 
+  useEffect(() => {
+    if (errors.artistList) {
+      inputRef.current?.focus();
+    }
+  }, [errors.artistList]);
+
   const handleSelected = (artist: GetSearchArtistType) => {
-    if (ref.current) {
-      ref.current.value = "";
+    onSelected(artist);
+
+    if (inputRef.current) {
+      inputRef.current.value = "";
       setSearchName("");
     }
-    onSelected(artist);
   };
 
   const debouncedSearch = useRef(
@@ -40,29 +50,18 @@ const SearchArtist = ({ selectedIds, onSelected }: Props) => {
     <div className={S["container"]}>
       <div className={S["wrap"]}>
         <label className={S["searchBar"]}>
-          <Controller
-            name="artistList"
-            control={control}
-            render={() => {
-              return (
-                <input
-                  ref={(el) => {
-                    ref.current = el;
-                    register("artistList").ref(el); // react-hook-form 등록도 잊지 말기
-                  }}
-                  type="text"
-                  placeholder="작가명을 검색해 주세요."
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.preventDefault();
-                    }
-                  }}
-                  onChange={(e) => {
-                    const value = e.target.value;
-                    debouncedSearch(value);
-                  }}
-                />
-              );
+          <input
+            ref={inputRef}
+            type="text"
+            placeholder="작가명을 검색해 주세요."
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+              }
+            }}
+            onChange={(e) => {
+              const value = e.target.value;
+              debouncedSearch(value);
             }}
           />
           <SearchIcon />
@@ -72,7 +71,7 @@ const SearchArtist = ({ selectedIds, onSelected }: Props) => {
         <>
           <div className={S["divider"]} />
           <ul className={S["artistList"]}>
-            {artistList?.map((artist) => {
+            {artistList.map((artist) => {
               const isSelected = selectedIds.includes(artist.id);
               return (
                 <li key={artist.id} className={S["artistCard"]}>

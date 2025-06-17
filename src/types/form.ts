@@ -56,7 +56,7 @@ export type DigitalCardFormType = {
   eCatalogFile: UploadedFileType | null;
   price: {
     type: PriceType;
-    price: number;
+    price: number | null;
   };
   provenance: { year: string; content: string }[];
   contactType: string;
