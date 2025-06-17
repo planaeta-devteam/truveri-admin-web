@@ -117,6 +117,8 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
     } else if (detail.sizeDepth) {
       sizeType = "WHD";
       size.sizeDepth = String(detail.sizeDepth);
+      size.sizeWidth = String(detail.sizeWidth);
+      size.sizeHeight = String(detail.sizeHeight);
     } else {
       size.sizeWidth = String(detail.sizeWidth);
       size.sizeHeight = String(detail.sizeHeight);
