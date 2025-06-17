@@ -9,9 +9,9 @@ import LoginInput from "../common/loginInput";
 import { MENU_LIST } from "@/constants/menu";
 import { LoginGra1, LoginGra2, LoginLogoIcon } from "@icons/index";
 import { UserLoginParamsType, userLogin } from "@/service/auth";
-import Toast from "../../common/toast";
 import { isAxiosError } from "axios";
 import { extractErrorCode } from "@/utils/handler";
+import { ACCESS_MAX_AGE, REFRESH_MAX_AGE } from "@/constants/auth";
 
 const ERROR_MSG = {
   loginId: "아이디를 확인해 주세요.",
@@ -67,11 +67,11 @@ const LoginPage = () => {
     try {
       const auth = await userLogin(data);
 
-      await setServerCookie("accessToken", auth.accessToken);
+      await setServerCookie("accessToken", auth.accessToken, ACCESS_MAX_AGE);
       await setServerCookie(
         "auth",
         JSON.stringify({ id: data.loginId, refreshToken: auth.refreshToken }),
-        60 * 59 * 24 * 31
+        REFRESH_MAX_AGE
       );
       router.push(MENU_LIST[0].path);
     } catch (err) {

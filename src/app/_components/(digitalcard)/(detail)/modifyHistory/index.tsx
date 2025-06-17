@@ -55,21 +55,28 @@ const ModifyHistory = ({ id }: Props) => {
 
 function setHistoryType<T>(from: string, to: string) {
   const fixedContentFormat = (txt: string) => {
-    const parsed: any[] = parseJSONString(txt);
+    const parsed = parseJSONString(txt);
 
-    const fixedFrom =
-      typeof parsed === "string" || typeof parsed === "number"
-        ? parsed
-        : parsed?.map((content, index) => (
-            <React.Fragment key={`${content.title}_${index}`}>
-              <span>{content?.year}</span>
-              <span>
-                {content?.title || content?.content || content?.value}
-              </span>
-            </React.Fragment>
-          ));
+    if (typeof parsed === "string") {
+      return parsed;
+    }
 
-    return fixedFrom;
+    if (typeof parsed === "number") {
+      return parsed.toLocaleString("ko-KR");
+    }
+
+    if (Array.isArray(parsed)) {
+      return parsed.map((content, index) => (
+        <React.Fragment
+          key={`${content?.title || content?.value || "item"}_${index}`}
+        >
+          <span>{content?.year}</span>
+          <span>{content?.title || content?.content || content?.value}</span>
+        </React.Fragment>
+      ));
+    }
+
+    return "-";
   };
 
   if (!to) {

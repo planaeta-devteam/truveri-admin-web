@@ -10,7 +10,7 @@ import {
   setServerCookie,
 } from "../serverCookie";
 import { Modal } from "@/app/_components/common/modal";
-import Toast from "@/app/_components/common/toast";
+import { ACCESS_MAX_AGE } from "@/constants/auth";
 
 declare module "axios" {
   interface InternalAxiosRequestConfig {
@@ -99,7 +99,11 @@ instance.interceptors.response.use(
 
             const newAccessToken = res.data?.accessToken;
 
-            await setServerCookie("accessToken", newAccessToken);
+            await setServerCookie(
+              "accessToken",
+              newAccessToken,
+              ACCESS_MAX_AGE
+            );
 
             requestQueue.forEach((cb) => cb(newAccessToken));
             requestQueue = [];

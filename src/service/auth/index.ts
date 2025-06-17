@@ -8,8 +8,8 @@ export interface UserLoginParamsType {
 }
 
 interface LoginType {
-  accessToken: string; // 만료기간 : 1d
-  refreshToken: string; // 만료기간 : 31d
+  accessToken: string;
+  refreshToken: string;
 }
 
 export const userLogin = async ({

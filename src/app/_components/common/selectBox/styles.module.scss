@@ -55,8 +55,8 @@ $--input-height: 48px;
     }
 
     &-arrow {
+      @include flex;
       cursor: pointer;
-      // pointer-events: none;
       color: $--gray-400;
 
       .open {

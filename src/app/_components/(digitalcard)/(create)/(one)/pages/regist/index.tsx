@@ -131,7 +131,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
       })
     );
 
-    const priceType = extra.price ? "KRW" : "USD";
+    const priceType = extra.priceUsd ? "USD" : "KRW";
 
     const setData: DigitalCardFormType = {
       title: detail.title || "",
@@ -166,10 +166,13 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
       },
       provenance: parseJSONString(extra.provenance) || [],
       contactType: extra.contactType || "",
-      contactValue: {
-        id: extra.contactValue || "",
-        name: extra.contactValue || "",
-      },
+      contactValue:
+        EMAIL_LIST.findIndex((email) => email.id === extra.contactValue) < 0
+          ? { ...SELECT_SELF_WORD_OPTION, name: extra.contactValue || "" }
+          : {
+              id: extra.contactValue || "",
+              name: extra.contactValue || "",
+            },
     };
     reset(setData);
   }, [type, detailData]);
