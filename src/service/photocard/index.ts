@@ -47,17 +47,24 @@ export const getDigitalCardDetail = async (
   if (!!sizeEtc) {
     size = sizeEtc;
   } else if (!!sizeDepth) {
-    size = `${sizeWidth.toLocaleString(
-      "ko-KR"
-    )}cm x ${sizeHeight.toLocaleString("ko-KR")}cm x ${sizeDepth.toLocaleString(
-      "ko-KR"
-    )}cm`;
+    if (sizeWidth === null || sizeHeight === null || sizeDepth === null) {
+      size = "-";
+    } else {
+      size = `${sizeWidth.toLocaleString(
+        "ko-KR"
+      )}cm x ${sizeHeight.toLocaleString(
+        "ko-KR"
+      )}cm x ${sizeDepth.toLocaleString("ko-KR")}cm`;
+    }
   } else {
-    size = `${sizeWidth.toLocaleString(
-      "ko-KR"
-    )}cm x ${sizeHeight.toLocaleString("ko-KR")}cm`;
+    if (sizeWidth === null || sizeHeight === null) {
+      size = "-";
+    } else {
+      size = `${sizeWidth.toLocaleString(
+        "ko-KR"
+      )}cm x ${sizeHeight.toLocaleString("ko-KR")}cm`;
+    }
   }
-
   return {
     ...res,
     size,

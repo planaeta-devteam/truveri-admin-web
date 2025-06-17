@@ -680,7 +680,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
             width="160px"
             type="FILL"
             submit
-            text={isDetail ? "디지털카드 등록" : "디지털카드 수정"}
+            text={type === "CREATE" ? "디지털카드 등록" : "디지털카드 수정"}
           />
         </div>
       </form>
