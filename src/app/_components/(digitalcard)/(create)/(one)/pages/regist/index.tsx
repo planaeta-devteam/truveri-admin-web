@@ -50,7 +50,7 @@ import SelectSizeType from "../../selectSizeType";
 import { buildDigitalCardPayload } from "@/utils/digitalCard";
 
 interface Props {
-  digitalCardId: number;
+  digitalCardId?: number;
   type: "DETAIL" | "MODIFY" | "CREATE";
 }
 
@@ -62,13 +62,14 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
 
   const { data: detailData } = useQuery({
     queryKey: [APIS.DIGITALCARD_DETAIL_ALL.queryKey, digitalCardId],
-    queryFn: () => getDigitalCardDetailAll(digitalCardId),
+    queryFn: () =>
+      digitalCardId ? getDigitalCardDetailAll(digitalCardId) : undefined,
     enabled: !!digitalCardId,
   });
 
   const { mutate } = useMutation({
     mutationFn: (data: ModifyDigitalCardDataType) =>
-      modifyDigitalCard(digitalCardId, data),
+      modifyDigitalCard(digitalCardId!, data),
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: [APIS.DIGITALCARD_DETAIL_ALL.queryKey],
@@ -208,6 +209,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
   };
 
   const onModify: SubmitHandler<DigitalCardFormType> = async (data) => {
+    if (!digitalCardId) throw Error(`id값 없음 = ${digitalCardId}`);
     if (!data.artType) throw Error(`artType = ${data.artType}`);
 
     try {
