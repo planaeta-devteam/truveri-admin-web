@@ -28,44 +28,37 @@ const ArtistList = () => {
     {
       header: "이름",
       key: "name",
-      width: "100px",
+      width: "300px",
       render: (_row, index) => {
         return <span>{_row.name}</span>;
       },
     },
     {
-      header: "이름(영문)",
-      key: "nameEn",
-      width: "120px",
+      header: "이미지",
+      key: "artistPhoto",
+      width: "200px",
+      customEmptyValue: (
+        <div className={S["artistPhoto"]}>
+          <EmptyPhotoIcon width={60} height={60} />
+        </div>
+      ),
       render: (_row, index) => {
-        return <span>{_row.nameEn}</span>;
+        return (
+          <div className={S["artistPhoto"]}>
+            <Image
+              src={_row.artistPhoto!}
+              alt="artist photo"
+              sizes="200px"
+              fill
+            />
+          </div>
+        );
       },
     },
-    // {
-    //   header: "이미지",
-    //   key: "artistPhoto",
-    //   width: "100px",
-    //   render: (_row, index) => {
-    //     return (
-    //       <div className={S["artistPhoto"]}>
-    //         {_row.artistPhoto ? (
-    //           <Image
-    //             src={_row.artistPhoto}
-    //             alt="artist photo"
-    //             sizes="200px"
-    //             fill
-    //           />
-    //         ) : (
-    //           <EmptyPhotoIcon />
-    //         )}
-    //       </div>
-    //     );
-    //   },
-    // },
     {
       header: "국적",
       key: "nationality",
-      width: "100px",
+      width: "300px",
       render: (_row, index) => {
         return <span>{_row.nationality}</span>;
       },
@@ -73,7 +66,7 @@ const ArtistList = () => {
     {
       header: "생몰연도",
       key: "birthDate",
-      width: "100px",
+      width: "300px",
       render: (_row, index) => {
         return (
           <>

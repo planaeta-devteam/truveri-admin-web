@@ -4,4 +4,5 @@ export interface TableColumnsType<T> {
   render?: (row: T, index: number) => React.ReactNode;
   width?: string;
   textAlign?: string;
+  customEmptyValue?: React.ReactNode;
 }

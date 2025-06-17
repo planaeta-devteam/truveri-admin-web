@@ -11,6 +11,7 @@
     border-radius: 4px 4px 0 0;
     color: $--gray-300;
     @include B_2_M;
+    cursor: pointer;
 
     &.active {
       @include B_2_B;

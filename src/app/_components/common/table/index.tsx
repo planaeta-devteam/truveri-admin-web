@@ -50,7 +50,7 @@ const Table = <T,>({
       row[column.key] === undefined ||
       row[column.key] === null ||
       row[column.key] === ""
-        ? "-"
+        ? column.customEmptyValue || "-"
         : column.render
         ? column.render(row, rowIndex)
         : (row[column.key] as React.ReactNode);

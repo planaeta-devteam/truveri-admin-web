@@ -1,7 +1,6 @@
 "use client";
 
 import { USER_DETAIL_TAB } from "@/constants/menu";
-import Link from "next/link";
 import S from "./styles.module.scss";
 import { usePathname, useRouter } from "next/navigation";
 
