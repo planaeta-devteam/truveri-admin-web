@@ -3,7 +3,7 @@
 import { USER_DETAIL_TAB } from "@/constants/menu";
 import Link from "next/link";
 import S from "./styles.module.scss";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 const tabList = Object.entries(USER_DETAIL_TAB);
 interface Props {
@@ -11,20 +11,21 @@ interface Props {
 }
 const TabBar = ({ tab }: Props) => {
   const pathname = usePathname();
+  const router = useRouter();
 
   return (
     <div className={S["tabbar"]}>
       {tabList.map(([key, label]) => {
         const isActive = tab === key;
         return (
-          <Link
+          <button
             key={key}
+            type="button"
             className={`${S["tab"]} ${isActive ? S["active"] : ""}`}
-            href={`${pathname}?tab=${key}&page=1`}
-            replace={true}
+            onClick={() => router.replace(`${pathname}?tab=${key}&page=1`)}
           >
             {label}
-          </Link>
+          </button>
         );
       })}
     </div>
