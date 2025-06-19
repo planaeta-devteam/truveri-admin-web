@@ -25,7 +25,7 @@ export const DIGITALCARD_LABEL = {
   additionalMediaFileNames: "추가 이미지/영상",
   artistResumeFileName: "작가약력",
   eCatalogFileName: "E-도록",
-  price: "작품 가격(KWR)",
+  price: "작품 가격(KRW)",
   priceUsd: "작품 가격(USD)",
   provenance: "작품 프로비넌스",
 } as const;
@@ -37,6 +37,8 @@ export const DIGITALCARD_INFO: Record<string, string> = {
   createdAt: DIGITALCARD_LABEL.createdAt,
   thumbnailImageUrl: DIGITALCARD_LABEL.thumbnailImageUrl,
   title: DIGITALCARD_LABEL.title,
+  titleEn: DIGITALCARD_LABEL.titleEn,
+  titleEtc: DIGITALCARD_LABEL.titleEtc,
   artistName: DIGITALCARD_LABEL.artistName,
   echoName: DIGITALCARD_LABEL.echoName,
   material: DIGITALCARD_LABEL.meterial,
