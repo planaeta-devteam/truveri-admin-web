@@ -2,6 +2,7 @@ import React, { PropsWithChildren, useMemo } from "react";
 import S from "./styles.module.scss";
 import { isAcceptedImage, isAcceptedVideo } from "@/utils/handler";
 import { CloseIcon } from "@icons/index";
+import { IMAGE_EXTENSION_REGEX, VIDEO_EXTENSION_REGEX } from "@/constants/form";
 
 interface PreviewProps extends PropsWithChildren {
   handleDelete?: () => void;
@@ -21,10 +22,11 @@ const PreviewWrap = ({ handleDelete, children }: PreviewProps) => {
 
 interface Props {
   file: File | string | null;
+  fileName: string;
   readOnly?: boolean;
   handleDelete?: () => void;
 }
-const FilePreview = ({ file, readOnly, handleDelete }: Props) => {
+const FilePreview = ({ file, fileName, readOnly, handleDelete }: Props) => {
   const isFile = file instanceof File;
 
   const fileURL = useMemo(() => {
@@ -37,7 +39,7 @@ const FilePreview = ({ file, readOnly, handleDelete }: Props) => {
 
   if (!file || !fileURL) return null;
 
-  if (isAcceptedImage(file)) {
+  if (IMAGE_EXTENSION_REGEX.test(fileName) || isAcceptedImage(file)) {
     return (
       <PreviewWrap handleDelete={readOnly ? undefined : handleDelete}>
         <img src={fileURL} alt="이미지 미리보기" />
@@ -45,7 +47,7 @@ const FilePreview = ({ file, readOnly, handleDelete }: Props) => {
     );
   }
 
-  if (isAcceptedVideo(file)) {
+  if (VIDEO_EXTENSION_REGEX.test(fileName) || isAcceptedVideo(file)) {
     return (
       <PreviewWrap handleDelete={readOnly ? undefined : handleDelete}>
         <video src={fileURL} controls />

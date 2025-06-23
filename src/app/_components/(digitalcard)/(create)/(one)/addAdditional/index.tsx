@@ -33,7 +33,11 @@ const AddAditional = () => {
 
               return (
                 <li key={`${index}_${file.name}`} className={S["addedItem"]}>
-                  <FilePreview file={file.url} handleDelete={handleDelete} />
+                  <FilePreview
+                    file={file.url}
+                    fileName={file.name}
+                    handleDelete={handleDelete}
+                  />
                   <p className={S["nameWrap"]}>
                     <span className={S["name"]}>{name}</span>
                     <span className={S["type"]}>.{extension}</span>
