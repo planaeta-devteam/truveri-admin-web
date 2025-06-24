@@ -4,7 +4,7 @@ import { DownIcon, PlusIcon } from "@icons/index";
 
 type IconType = "DOWNLOAD" | "ADD" | ReactNode;
 interface Props {
-  type?: "FILL" | "LINE" | "POINT";
+  type?: "FILL" | "LINE" | "POINT" | "DASHED";
   text: string;
   icon?: IconType;
   width?: string;

@@ -9,7 +9,7 @@ import {
 import S from "./styles.module.scss";
 import { forwardRef, useRef } from "react";
 import Calendar from "../calender";
-import { CloseIcon, UploadIcon } from "@icons/index";
+import { CloseIcon, FileIcon, UploadIcon } from "@icons/index";
 import Dnd from "../dnd";
 
 export const TextInput = forwardRef<HTMLInputElement, BaseInputProps>(
@@ -250,7 +250,10 @@ export const FileInput = forwardRef<
       >
         {value ? (
           <div className={S["preview"]}>
-            {fileLabel}
+            <p>
+              <FileIcon />
+              {fileLabel}
+            </p>
             {onDelete && (
               <button
                 type="button"

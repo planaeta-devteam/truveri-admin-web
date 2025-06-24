@@ -87,7 +87,7 @@ const AddRangeTitleList = ({ setValue }: Props) => {
       </div>
     </div>
   ) : (
-    <Button type="LINE" color="GRAY" text="+" onClick={() => setIsOpen(true)} />
+    <Button type="DASHED" text="+" onClick={() => setIsOpen(true)} />
   );
 };
 

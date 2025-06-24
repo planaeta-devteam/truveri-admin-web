@@ -152,11 +152,24 @@ export const authPost = (
   config?: AxiosRequestConfig
 ) => instance.post(url, body, config);
 
+export const authPut = (
+  url: string,
+  // eslint-disable-next-line  @typescript-eslint/no-explicit-any
+  body?: any,
+  config?: AxiosRequestConfig
+) => instance.put(url, body, config);
+
 export const authPatch = (
   url: string,
   // eslint-disable-next-line  @typescript-eslint/no-explicit-any
   body?: any,
   config?: AxiosRequestConfig
 ) => instance.patch(url, body, config);
+
+export const authDelete = (
+  url: string,
+  // eslint-disable-next-line  @typescript-eslint/no-explicit-any
+  config?: AxiosRequestConfig
+) => instance.delete(url, config);
 
 export default instance;

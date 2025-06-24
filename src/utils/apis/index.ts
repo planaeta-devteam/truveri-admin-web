@@ -29,11 +29,11 @@ const DIGITALCARD_APIS = {
     queryKey: QUERY_KEYS.DIGITALCARD_LIST,
   },
   DIGITALCARD_DETAIL: {
-    endpoint: "/v1/admin-digital-card/card/",
+    endpoint: (id: number) => `/v1/admin-digital-card/card/${id}`,
     queryKey: QUERY_KEYS.DIGITALCARD_DETAIL,
   },
   DIGITALCARD_DETAIL_ALL: {
-    endpoint: "/v1/admin/digital-card-all",
+    endpoint: (id: number) => `/v1/admin/digital-card-all?digitalCardId=${id}`,
     queryKey: QUERY_KEYS.DIGITALCARD_DETAIL_ALL,
   },
   DIGITALCARD_EXTRA: {
@@ -41,11 +41,11 @@ const DIGITALCARD_APIS = {
     queryKey: QUERY_KEYS.DIGITALCARD_EXTRA,
   },
   DIGITALCARD_HISTORY: {
-    endpoint: "/v1/admin-digital-card/history2/",
+    endpoint: (id: number) => `/v1/admin-digital-card/history2/${id}`,
     queryKey: QUERY_KEYS.DIGITALCARD_HISTORY,
   },
   DIGITALCARD_REQUESTS: {
-    endpoint: "/v1/admin-digital-card/requests/",
+    endpoint: (id: number) => `/v1/admin-digital-card/requests/${id}`,
     queryKey: QUERY_KEYS.DIGITALCARD_REQUESTS,
   },
   DIGITALCARD_CREATE: {
@@ -57,11 +57,8 @@ const DIGITALCARD_APIS = {
   DIGITALCARD_FOXTROT: {
     endpoint: "/foxtrot",
   },
-  DIGITALCARD_FULL_DETAIL: {
-    endpoint: "/v1/update-digital-card/UpdateFullProcess/",
-  },
   DIGITALCARD_UPDATE: {
-    endpoint: "/v1/update-digital-card/UpdateFullProcess/",
+    endpoint: (id: number) => `/v1/update-digital-card/UpdateFullProcess/${id}`,
   },
   DIGITALCARD_DELETE: {
     endpoint: (id: number) => `/v1/folder/${id}/delete-card`,
@@ -77,18 +74,24 @@ const SCAN_APIS = {
 
 const ARTIST_APIS = {
   ARTIST_LIST: {
-    endpoint: "/artist",
+    endpoint: "/v1/artist",
     queryKey: QUERY_KEYS.ARTIST_LIST,
   },
   ARTIST_CREATE: {
-    endpoint: "/artist",
+    endpoint: "/v1/artist",
   },
   ARTIST_DETAIL: {
-    endpoint: "/artist/",
+    endpoint: (id: number) => `/v1/artist/${id}`,
     queryKey: QUERY_KEYS.ARTIST_DETAIL,
   },
+  ARTIST_UPDATE: {
+    endpoint: (id: number) => `/v1/artist/${id}`,
+  },
+  ARTIST_DELETE: {
+    endpoint: (id: number) => `/v1/artist/${id}`,
+  },
   ARTIST_SEARCH: {
-    endpoint: "/artist/search",
+    endpoint: "/v1/artist/search",
     queryKey: QUERY_KEYS.ARTIST_SEARCH,
   },
 };

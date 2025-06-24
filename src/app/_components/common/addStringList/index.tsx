@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button, TextInput } from "../../common";
 import S from "./styles.module.scss";
+import { CloseIcon, ConfirmIcon } from "@icons/index";
 
 interface Props {
   setValue: (v: string) => void;
@@ -8,34 +9,56 @@ interface Props {
 const AddStringList = ({ setValue }: Props) => {
   const [isOpen, setIsOpen] = useState(false);
   const [str, setStr] = useState("");
+  const [error, setError] = useState(false);
 
   const onClose = () => {
     setIsOpen(false);
     setStr("");
+    setError(false);
+  };
+  const handleContent = (v: string) => {
+    if (error) {
+      setError(false);
+    }
+    setStr(v);
+  };
+  const handleSubmit = () => {
+    if (!str) {
+      setError(true);
+      return;
+    } else {
+      setValue(str);
+      onClose();
+    }
   };
   return isOpen ? (
     <div className={S["wrap"]}>
-      <TextInput value={str} onChange={setStr} />
+      <TextInput
+        value={str}
+        onChange={handleContent}
+        error={error ? "입력해주세요" : undefined}
+      />
       <button
+        className={S["close"]}
         onClick={(e) => {
           e.preventDefault();
           onClose();
         }}
       >
-        취소
+        <CloseIcon width={24} height={24} />
       </button>
       <button
+        className={S["confirm"]}
         onClick={(e) => {
           e.preventDefault();
-          setValue(str);
-          onClose();
+          handleSubmit();
         }}
       >
-        등록
+        <ConfirmIcon width={24} height={24} />
       </button>
     </div>
   ) : (
-    <Button type="LINE" color="GRAY" text="+" onClick={() => setIsOpen(true)} />
+    <Button type="DASHED" text="+" onClick={() => setIsOpen(true)} />
   );
 };
 

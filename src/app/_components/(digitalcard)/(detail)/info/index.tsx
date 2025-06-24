@@ -20,12 +20,12 @@ import {
 } from "@/constants/digitalcard";
 import { Button, Modal } from "@/app/_components/common";
 import { useRouter } from "next/navigation";
+import ZoomThumbnail from "../zoomThumbnail";
 
 interface Props {
   id: number;
 }
 const DetailInfo = ({ id }: Props) => {
-  const queryClient = useQueryClient();
   const router = useRouter();
 
   const { data, isLoading, isError } = useQuery({
@@ -69,17 +69,22 @@ const DetailInfo = ({ id }: Props) => {
     }
 
     if (key === "thumbnailImageUrl") {
+      return <ZoomThumbnail img={val as string} />;
+    }
+
+    if (key === "title") {
+      const titleEn = data?.titleEn;
+      const titleEtc = data?.titleEtc;
       return (
-        <li className={S["thumbnail"]}>
-          {/* <img src={val as string} alt="" /> */}
-          <Image
-            src={val as string}
-            alt="thumbnail"
-            fill
-            sizes="402px"
-            priority
-            fetchPriority="high"
-          />
+        <li>
+          <label>{DIGITALCARD_INFO[key]}</label>
+          <p>
+            {val}
+            <span>/</span>
+            {titleEn || "-"}
+            <span>/</span>
+            {titleEtc || "-"}
+          </p>
         </li>
       );
     }
@@ -110,7 +115,7 @@ const DetailInfo = ({ id }: Props) => {
     <NoData txt="데이터가 없습니다." />
   ) : (
     <>
-      <h3 className={S["title"]}>기본정보</h3>
+      <h3 className={S["title"]}>필수정보</h3>
       <div className={S["infoWrap"]}>
         <ul className={S["info"]}>
           {(

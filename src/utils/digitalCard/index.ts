@@ -35,21 +35,21 @@ const setSizeFormat = (
   };
 };
 
-const setPriceFormat = (
-  price: DigitalCardFormType["price"]
-): { price: number | null; priceUsd: number | null } => {
-  if (price.type === "KRW") {
-    return {
-      price: price.price,
-      priceUsd: null,
-    };
-  } else {
-    return {
-      price: null,
-      priceUsd: price.price,
-    };
-  }
-};
+// const setPriceFormat = (
+//   price: DigitalCardFormType["price"]
+// ): { price: number | null; priceUsd: number | null } => {
+//   if (price.type === "KRW") {
+//     return {
+//       price: price.price,
+//       priceUsd: null,
+//     };
+//   } else {
+//     return {
+//       price: null,
+//       priceUsd: price.price,
+//     };
+//   }
+// };
 
 const extractAdditionalMedia = (list: { url: string; name: string }[]) => {
   const additionalMediaUrls: string[] = [];
@@ -81,7 +81,7 @@ export const buildDigitalCardPayload = (
     data.size
   );
 
-  const { price, priceUsd } = setPriceFormat(data.price);
+  // const { price, priceUsd } = setPriceFormat(data.price);
 
   const { additionalMediaUrls, additionalMediaFileNames } =
     extractAdditionalMedia(data.additionalMediaList);
@@ -105,13 +105,14 @@ export const buildDigitalCardPayload = (
     workIndexImageFileName: data.workIndexImageFile?.name || null,
     additionalMediaUrls,
     additionalMediaFileNames,
-    eCatalogUrl: data.eCatalogFile?.url || null,
-    eCatalogFileName: data.eCatalogFile?.name || null,
-    price,
-    priceUsd,
-    provenance: setJSONString(data.provenance),
-    contactType: data.contactType || null,
-    contactValue: data.contactValue?.name || null,
+    artWorkVideo: data.artWorkVideo,
+    // contactType: data.contactType || null,
+    // contactValue: data.contactValue?.name || null,
+    // price,
+    // priceUsd,
+    // eCatalogUrl: data.eCatalogFile?.url || null,
+    // eCatalogFileName: data.eCatalogFile?.name || null,
+    // provenance: setJSONString(data.provenance),
   };
 
   if (mode === "create") {

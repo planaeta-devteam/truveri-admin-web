@@ -1,6 +1,10 @@
 import APIS from "@/utils/apis";
-import { authGet, authPost } from "@/utils/axios/axios.common";
-import { headers } from "next/headers";
+import {
+  authDelete,
+  authGet,
+  authPost,
+  authPut,
+} from "@/utils/axios/axios.common";
 
 export interface ArtistItemType {
   id: number;
@@ -24,6 +28,7 @@ export interface ArtistItemType {
   soloExhibitions: string | null;
   selectedExhibitions: string | null;
   biennials: string | null;
+  deletable: boolean;
 }
 // export interface ArtistListType {
 //   totalCount: number;
@@ -41,8 +46,8 @@ export interface CreateArtistParamsType {
   birthDate: string;
   deathDate: string;
   nationality: string;
-  email?: string | null;
-  snsAdress?: string | null;
+  // email?: string | null;
+  // snsAdress?: string | null;
   artistPhoto?: string | null;
   youtubeUrl?: string | null;
   education?: string | null;
@@ -62,7 +67,7 @@ export const createArtist = async (
 };
 
 export const getArtistDetail = async (id: number): Promise<ArtistItemType> => {
-  const response = await authGet(APIS.ARTIST_DETAIL.endpoint + id);
+  const response = await authGet(APIS.ARTIST_DETAIL.endpoint(id));
 
   return response.data;
 };
@@ -94,4 +99,16 @@ export const uploadFile = async (file: File): Promise<{ url: string }> => {
   });
 
   return response.data;
+};
+
+export const updateArtist = async (
+  id: number,
+  data: CreateArtistParamsType
+) => {
+  const response = await authPut(APIS.ARTIST_UPDATE.endpoint(id), data);
+  return response.data;
+};
+
+export const deleteArtist = async (id: number) => {
+  await authDelete(APIS.ARTIST_DELETE.endpoint(id));
 };

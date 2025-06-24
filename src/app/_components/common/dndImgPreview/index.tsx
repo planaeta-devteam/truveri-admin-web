@@ -4,7 +4,8 @@ import Image from "next/image";
 import S from "./styles.module.scss";
 import { CloseIcon } from "@icons/index";
 import Dnd from "../dnd";
-import { PropsWithChildren } from "react";
+import { PropsWithChildren, useState } from "react";
+import ImageZoom from "../../(digitalcard)/zoom";
 
 interface Props extends PropsWithChildren {
   img?: string;
@@ -13,6 +14,7 @@ interface Props extends PropsWithChildren {
   onDelete: () => void;
   readonly?: boolean;
   error?: boolean;
+  zoom?: boolean;
 }
 const DndImgPreview = ({
   img,
@@ -22,42 +24,65 @@ const DndImgPreview = ({
   readonly,
   children,
   error,
+  zoom,
 }: Props) => {
+  const [openZoom, setOpenZoom] = useState(false);
+
   const handleFiles = (files: File[]) => {
     const file = Array.from(files)[0];
     setFile(file);
   };
 
   return (
-    <Dnd
-      customClass={`${S["wrap"]} ${readonly ? S["readonly"] : ""} ${
-        error ? S["error"] : ""
-      }`}
-      accept="image/*"
-      highlightClass={readonly ? "" : S["highlight"]}
-      handleFiles={handleFiles}
-      readonly={readonly}
-    >
-      {img ? (
-        <>
-          {!readonly && (
-            <button
-              className={S["delete"]}
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                onDelete();
-              }}
-            >
-              <CloseIcon />
-            </button>
-          )}
-          <Image src={img} alt="작품 대표이미지" fill style={{ objectFit }} />
-        </>
-      ) : (
-        children
+    <>
+      {zoom && img && (
+        <ImageZoom
+          openZoom={openZoom}
+          zoomOut={() => setOpenZoom(false)}
+          img={img}
+        />
       )}
-    </Dnd>
+
+      <Dnd
+        customClass={`${S["wrap"]} ${readonly ? S["readonly"] : ""} ${
+          error ? S["error"] : ""
+        }`}
+        accept="image/*"
+        highlightClass={readonly ? "" : S["highlight"]}
+        handleFiles={handleFiles}
+        readonly={readonly}
+      >
+        {img ? (
+          <>
+            {!readonly && (
+              <button
+                className={S["delete"]}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onDelete();
+                }}
+              >
+                <CloseIcon />
+              </button>
+            )}
+            {zoom && (
+              <div
+                className={S["zoom-target"]}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setOpenZoom(true);
+                }}
+              />
+            )}
+            <Image src={img} alt="작품 대표이미지" fill style={{ objectFit }} />
+          </>
+        ) : (
+          children
+        )}
+      </Dnd>
+    </>
   );
 };
 

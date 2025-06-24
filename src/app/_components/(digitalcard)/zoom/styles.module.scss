@@ -1,0 +1,35 @@
+.zoom {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  cursor: zoom-out;
+
+  &-out {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 30px;
+    height: 30px;
+    color: $--base-white;
+  }
+
+  &-modal {
+    position: relative;
+    width: 90dvw;
+    height: 90dvh;
+    margin: auto;
+
+    > img {
+      width: fit-content;
+    }
+  }
+
+  &-dimm {
+    position: fixed;
+    inset: 0;
+    background-color: $--modal-50;
+    z-index: 999;
+  }
+}

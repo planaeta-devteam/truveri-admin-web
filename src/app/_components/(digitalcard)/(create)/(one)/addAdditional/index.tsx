@@ -1,4 +1,4 @@
-import { Toast } from "@/app/_components/common";
+import { Button, Toast } from "@/app/_components/common";
 import Dnd from "@/app/_components/common/dnd";
 import { getNameUrlForUploadFile } from "@/service/photocard";
 import { DigitalCardFormType, UploadedFileType } from "@/types/form";
@@ -48,7 +48,7 @@ const AddAditional = () => {
           {!!isLoading &&
             loadingArr.map(() => {
               return (
-                <li className={S["loading"]}>
+                <li key="loading" className={S["loading"]}>
                   <LoadingSpinner />
                 </li>
               );
@@ -56,7 +56,8 @@ const AddAditional = () => {
         </ul>
       )}
       <Dnd
-        accept="image/*,video/*"
+        accept="image/*"
+        // accept="image/*,video/*"
         multiple
         handleFiles={async (files) => {
           setIsLoading(files.length);
@@ -92,7 +93,7 @@ const AddAditional = () => {
           }
         }}
       >
-        <div className={S["addFilesBtn"]}>+ 작품 추가</div>
+        <Button type="DASHED" text="+" onClick={() => {}} />
       </Dnd>
     </div>
   );

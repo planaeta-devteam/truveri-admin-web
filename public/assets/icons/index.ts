@@ -34,3 +34,5 @@ export { default as CloseIcon } from "./close.svg";
 export { default as EmptyPhotoIcon } from "./empty_photo.svg";
 
 export { default as ConfirmIcon } from "./confirm.svg";
+export { default as LinkIcon } from "./link.svg";
+export { default as FileIcon } from "./file.svg";

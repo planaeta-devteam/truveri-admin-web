@@ -50,17 +50,18 @@ export type DigitalCardFormType = {
   material: string;
   productionYear: string;
   thumbnailImageFile: UploadedFileType | null;
+  additionalMediaList: UploadedFileType[];
+  artWorkVideo: string[];
   workProofFile: UploadedFileType | null;
   workIndexImageFile: UploadedFileType | null;
-  additionalMediaList: UploadedFileType[];
-  eCatalogFile: UploadedFileType | null;
-  price: {
-    type: PriceType;
-    price: number | null;
-  };
-  provenance: { year: string; content: string }[];
-  contactType: string;
-  contactValue: { id: string; name: string } | null; // @ 뒤에
+  // contactType: string;
+  // contactValue: { id: string; name: string } | null; // @ 뒤에
+  // price: {
+  //   type: PriceType;
+  //   price: number | null;
+  // };
+  // eCatalogFile: UploadedFileType | null;
+  // provenance: { year: string; content: string }[];
 };
 
 export type ArtistFormType = {
@@ -70,8 +71,8 @@ export type ArtistFormType = {
   birthDate: string;
   deathDate: string | null;
   nationality: { id: string; name: string };
-  email: string;
-  snsAdress: string;
+  // email: string;
+  // snsAdress: string;
   artistPhoto: File | string | null;
   youtubeUrl: { year: string; title: string; link: string }[];
   education: { startYear: string; endYear: string; title: string }[];

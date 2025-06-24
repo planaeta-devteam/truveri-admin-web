@@ -43,13 +43,24 @@
         }
       }
       &-item {
-        @include flex($justify: stretch, $gap: 10px);
+        @include flex($justify: stretch, $gap: 20px);
         width: 100%;
         height: 48px;
         @include inputBox;
 
         > p {
           width: 100%;
+          .name {
+            width: 100%;
+            @include ellipsis;
+          }
+
+          .birth {
+            margin-left: 10px;
+            min-width: fit-content;
+            color: $--gray-300;
+            @include B_3_R;
+          }
         }
 
         > button {
@@ -132,6 +143,11 @@
           @include flex($justify: flex-start);
           height: 100%;
           @include B_3_R;
+        }
+
+        .linkIcon {
+          margin-right: 4px;
+          color: $--gray-300;
         }
       }
 

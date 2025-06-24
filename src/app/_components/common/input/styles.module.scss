@@ -98,6 +98,10 @@
   .preview {
     @include flex($justify: space-between);
 
+    > p {
+      @include flex($justify: flex-start, $gap: 4px);
+    }
+
     > button {
       @include flex;
       width: 24px;

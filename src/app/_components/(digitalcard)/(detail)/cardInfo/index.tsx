@@ -25,11 +25,15 @@ const CardInfo = ({ id }: Props) => {
   const setView = (key: DigitalCardField) => {
     const val = data?.[key];
 
-    if (!val || (Array.isArray(val) && !val.length)) return "-";
-
     if (key === "price") {
-      return <p>{val.toLocaleString("ko-KR")} 원</p>;
+      return data?.price
+        ? `${data.price.toLocaleString("ko-KR")} KRW`
+        : data?.priceUsd
+        ? `${data.priceUsd.toLocaleString("ko-KR")} USD`
+        : "-";
     }
+
+    if (!val || (Array.isArray(val) && !val.length)) return "-";
 
     if (key === "provenance") {
       const provenanceList: { year: string; content: string }[] =
@@ -78,14 +82,17 @@ const CardInfo = ({ id }: Props) => {
     <NoData txt="데이터가 없습니다." />
   ) : (
     <ul className={S["info"]}>
-      {Object.entries(DIGITALCARD_EXTRA).map(([key, label]) => (
-        <li key={key}>
-          <label>{label}</label>
-          <div className={S["value"]}>
-            {setView(key as keyof GetDigitalCardExtraType)}
-          </div>
-        </li>
-      ))}
+      {Object.entries(DIGITALCARD_EXTRA).map(([key, label]) => {
+        if (key === "priceUsd") return;
+        return (
+          <li key={key}>
+            <label>{label}</label>
+            <div className={S["value"]}>
+              {setView(key as keyof GetDigitalCardExtraType)}
+            </div>
+          </li>
+        );
+      })}
     </ul>
   );
 };

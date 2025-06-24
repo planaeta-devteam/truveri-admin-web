@@ -4,30 +4,29 @@ import { SELECT_SELF_WORD_OPTION } from "./form";
 export const DIGITALCARD_LABEL = {
   loginId: "생성자",
   createdAt: "생성일시",
-  thumbnailImageUrl: "작품 대표이미지",
-  thumbnailImageFileName: "작품 대표이미지",
-  title: "작품명",
-  titleEn: "작품명(영문)",
-  titleEtc: "작품명(한문)",
-  artistName: "작가명",
-  artistNameEn: "작가명(영문)",
-  artistNameEtc: "작가명(한문)",
-  "birth-death": "생몰연도",
-  nationality: "국적",
-  echoName: "작품유형",
-  size: "작품크기",
-  meterial: "재료",
-  productionYear: "제작연도",
-  contact: "Contact",
-  workProofFileName: "작품보증서",
-  artistProofFileName: "작가확인서",
-  workIndexImageFileName: "작품인보이스",
-  additionalMediaFileNames: "추가 이미지/영상",
-  artistResumeFileName: "작가약력",
-  eCatalogFileName: "E-도록",
-  price: "작품 가격(KRW)",
-  priceUsd: "작품 가격(USD)",
-  provenance: "작품 프로비넌스",
+  thumbnailImageUrl: "Artwork Image",
+  thumbnailImageFileName: "Artwork Image",
+  title: "Title",
+  titleEn: "Title(영문)",
+  titleEtc: "Title(한문)",
+  artistName: "Artist",
+  artistNameEn: "Artist(영문)",
+  artistNameEtc: "Artist(한문)",
+  "birth-death": "Date of Birth",
+  nationality: "Nationality",
+  echoName: "Type of Art",
+  size: "Size",
+  meterial: "Materials",
+  productionYear: "Year",
+  workProofFileName: "Authenticity Guarantee",
+  workIndexImageFileName: "Artwork Invoice",
+  additionalMediaFileNames: "Artwork Image Additional",
+  artWorkVideo: "Artwork Video",
+  // price: "Price(KRW)",
+  // priceUsd: "Price(USD)",
+  // eCatalogFileName: "E-도록",
+  // contact: "Contact",
+  // provenance: "Artwork Exhitition",
 } as const;
 
 export type DigitalCardField = keyof typeof DIGITALCARD_LABEL;
@@ -37,8 +36,6 @@ export const DIGITALCARD_INFO: Record<string, string> = {
   createdAt: DIGITALCARD_LABEL.createdAt,
   thumbnailImageUrl: DIGITALCARD_LABEL.thumbnailImageUrl,
   title: DIGITALCARD_LABEL.title,
-  titleEn: DIGITALCARD_LABEL.titleEn,
-  titleEtc: DIGITALCARD_LABEL.titleEtc,
   artistName: DIGITALCARD_LABEL.artistName,
   echoName: DIGITALCARD_LABEL.echoName,
   material: DIGITALCARD_LABEL.meterial,
@@ -47,30 +44,37 @@ export const DIGITALCARD_INFO: Record<string, string> = {
 };
 
 export const DIGITALCARD_EXTRA: Record<string, string> = {
+  additionalMediaFileNames: DIGITALCARD_LABEL.additionalMediaFileNames,
+  artWorkVideo: DIGITALCARD_LABEL.artWorkVideo,
   workProofFileName: DIGITALCARD_LABEL.workProofFileName,
   workIndexImageFileName: DIGITALCARD_LABEL.workIndexImageFileName,
-  additionalMediaFileNames: DIGITALCARD_LABEL.additionalMediaFileNames,
-  price: DIGITALCARD_LABEL.price,
-  priceUsd: DIGITALCARD_LABEL.priceUsd,
-  artistProofFileName: DIGITALCARD_LABEL.artistProofFileName,
-  artistResumeFileName: DIGITALCARD_LABEL.artistResumeFileName,
-  eCatalogFileName: DIGITALCARD_LABEL.eCatalogFileName,
-  contact: DIGITALCARD_LABEL.contact,
-  provenance: DIGITALCARD_LABEL.provenance,
+  // price: "Price",
+  // priceUsd: "Price",
+  // eCatalogFileName: DIGITALCARD_LABEL.eCatalogFileName,
+  // contact: DIGITALCARD_LABEL.contact,
+  // provenance: DIGITALCARD_LABEL.provenance,
 };
 
 const { thumbnailImageUrl, ...infoWithoutThumbnail } = DIGITALCARD_INFO;
 export const DIGITALCARD_HISTORY: Record<string, string> = {
   ...infoWithoutThumbnail,
+  titleEn: DIGITALCARD_LABEL.titleEn,
+  titleEtc: DIGITALCARD_LABEL.titleEtc,
   thumbnailImageUrl: DIGITALCARD_LABEL.thumbnailImageFileName,
   ...DIGITALCARD_EXTRA,
+  // price: DIGITALCARD_LABEL.price,
+  // priceUsd: DIGITALCARD_LABEL.priceUsd,
 };
 
 export const DIGITALCARD_OPEN_REQUEST: Record<string, string> = {
   workProofRequested: DIGITALCARD_LABEL.workProofFileName,
-  artistProofRequested: DIGITALCARD_LABEL.artistProofFileName,
   workIndexImageRequested: DIGITALCARD_LABEL.workIndexImageFileName,
-  provenanceRequested: DIGITALCARD_LABEL.provenance,
+  // provenanceRequested: DIGITALCARD_LABEL.provenance,
+  additionalMediaRequested: DIGITALCARD_LABEL.additionalMediaFileNames,
+  artWorkVideoRequested: DIGITALCARD_LABEL.artWorkVideo,
+  // eCatalogRequested: DIGITALCARD_LABEL.eCatalogFileName,
+  // priceRequested: "Price",
+  // emailRequested: "Contact",
 };
 
 export const REQ_STATUS = {
@@ -82,10 +86,11 @@ export const REQ_STATUS = {
 export const ECHO_NAME = {
   PAINTING: "회화",
   DRAWING: "드로잉",
-  SCULPTURE: "조각",
-  INSTALLATION: "설치",
-  VIDEO: "영상",
   PRINT: "판화",
+  PHOTO: "사진",
+  SCULPTURE: "조각",
+  VIDEO: "미디어",
+  INSTALLATION: "설치",
 } as const;
 
 export const ART_SIZE_DEFAULT_VALUE: ArtSizeType = {
@@ -109,6 +114,7 @@ export const DIGITALCARD_FORM_DEFAULT_VALUE = {
   workProofFile: null,
   workIndexImageFile: null,
   additionalMediaList: [],
+  artWorkVideo: [],
   artistResumeFile: null,
   eCatalogFile: null,
   price: {

@@ -1,20 +1,5 @@
-import { PropsWithChildren } from "react";
 import S from "./styles.module.scss";
 import Swal from "sweetalert2";
-
-interface Props extends PropsWithChildren {
-  onClose: () => void;
-}
-const PageModal = ({ children, onClose }: Props) => {
-  return (
-    <>
-      <div className={S.pageModalContainer}>{children}</div>
-      <div className={S.dimm} onClick={onClose} />
-    </>
-  );
-};
-
-export default PageModal;
 
 interface CommonModalProps {
   title: string;

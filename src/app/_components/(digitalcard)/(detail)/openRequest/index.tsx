@@ -56,14 +56,23 @@ const OpenRequest = ({ id }: Props) => {
               {req.workProofRequested && (
                 <li>{DIGITALCARD_OPEN_REQUEST["workProofRequested"]}</li>
               )}
-              {req.artistProofRequested && (
-                <li>{DIGITALCARD_OPEN_REQUEST["artistProofRequested"]}</li>
-              )}
               {req.workIndexImageRequested && (
                 <li>{DIGITALCARD_OPEN_REQUEST["workIndexImageRequested"]}</li>
               )}
               {req.provenanceRequested && (
                 <li>{DIGITALCARD_OPEN_REQUEST["provenanceRequested"]}</li>
+              )}
+              {req.additionalMediaRequested && (
+                <li>{DIGITALCARD_OPEN_REQUEST["additionalMediaRequested"]}</li>
+              )}
+              {req.eCatalogRequested && (
+                <li>{DIGITALCARD_OPEN_REQUEST["eCatalogRequested"]}</li>
+              )}
+              {req.priceRequested && (
+                <li>{DIGITALCARD_OPEN_REQUEST["priceRequested"]}</li>
+              )}
+              {req.emailRequested && (
+                <li>{DIGITALCARD_OPEN_REQUEST["emailRequested"]}</li>
               )}
             </ul>
           </li>

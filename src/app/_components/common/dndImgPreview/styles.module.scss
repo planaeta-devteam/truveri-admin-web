@@ -32,6 +32,19 @@
     cursor: pointer;
   }
 
+  .zoom-target {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    background-color: $--modal-50;
+    cursor: zoom-in;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
   &.readonly {
     cursor: default;
   }

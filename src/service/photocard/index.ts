@@ -39,7 +39,7 @@ export interface GetDigitalCardDetailType
 export const getDigitalCardDetail = async (
   id: number
 ): Promise<GetDigitalCardDetailType> => {
-  const response = await authGet(APIS.DIGITALCARD_DETAIL.endpoint + id);
+  const response = await authGet(APIS.DIGITALCARD_DETAIL.endpoint(id));
   const { sizeWidth, sizeHeight, sizeDepth, sizeEtc, ...res } = response.data;
 
   let size = "";
@@ -101,6 +101,7 @@ interface GetDigitalCardDetailAllType {
     workIndexImageFileName: string;
     additionalMediaUrls: string[];
     additionalMediaFileNames: string[];
+    artWorkVideo: string[];
     eCatalogUrl: string;
     eCatalogFileName: string;
     price: number | null;
@@ -114,8 +115,8 @@ interface GetDigitalCardDetailAllType {
     name: string;
     nameEn: string;
     nameEtc: string;
-    birthData: string;
-    deathData: string;
+    birthDate: string;
+    deathDate: string;
     nationality: string;
     artistPhoto: string | null;
   }[];
@@ -123,11 +124,7 @@ interface GetDigitalCardDetailAllType {
 export const getDigitalCardDetailAll = async (
   id: number
 ): Promise<GetDigitalCardDetailAllType> => {
-  const query = new URLSearchParams();
-  query.set("digitalCardId", String(id));
-  const response = await authGet(
-    APIS.DIGITALCARD_DETAIL_ALL.endpoint + "?" + query
-  );
+  const response = await authGet(APIS.DIGITALCARD_DETAIL_ALL.endpoint(id));
 
   return response.data;
 };
@@ -159,7 +156,7 @@ interface GetDigitalCardHistoryType {
 export const getDigitalCardHistory = async (
   id: number
 ): Promise<GetDigitalCardHistoryType[]> => {
-  const response = await authGet(APIS.DIGITALCARD_HISTORY.endpoint + id);
+  const response = await authGet(APIS.DIGITALCARD_HISTORY.endpoint(id));
 
   return response.data;
 };
@@ -171,17 +168,20 @@ interface GetDigitalCardRequestsType {
   status: OpenRequestStatus;
   requestedAt: string;
   respondedAt: string;
-  requestMessage: string;
-  responseMessage: string;
+  requestMessage: string | null;
+  responseMessage: string | null;
   workProofRequested: boolean;
-  artistProofRequested: boolean;
   workIndexImageRequested: boolean;
   provenanceRequested: boolean;
+  additionalMediaRequested: boolean;
+  eCatalogRequested: boolean;
+  priceRequested: boolean;
+  emailRequested: boolean;
 }
 export const getDigitalCardRequests = async (
   id: number
 ): Promise<GetDigitalCardRequestsType[]> => {
-  const response = await authGet(APIS.DIGITALCARD_REQUESTS.endpoint + id);
+  const response = await authGet(APIS.DIGITALCARD_REQUESTS.endpoint(id));
 
   return response.data;
 };
@@ -207,13 +207,13 @@ export interface CreateDigitalCardDataType {
   workIndexImageFileName: string | null;
   additionalMediaUrls: string[];
   additionalMediaFileNames: string[];
-  eCatalogUrl: string | null;
-  eCatalogFileName: string | null;
-  price: number | null;
-  priceUsd: number | null;
-  provenance: string | null;
-  contactType: string | null;
-  contactValue: string | null;
+  // contactType: string | null;
+  // contactValue: string | null;
+  // price: number | null;
+  // priceUsd: number | null;
+  // eCatalogUrl: string | null;
+  // eCatalogFileName: string | null;
+  // provenance: string | null;
 }
 export const createDigitalCard = async (data: CreateDigitalCardDataType) => {
   const response = await authPost(APIS.DIGITALCARD_CREATE.endpoint, data);
@@ -276,7 +276,7 @@ export const modifyDigitalCard = async (
   data: ModifyDigitalCardDataType
 ) => {
   const response = await authPatch(
-    APIS.DIGITALCARD_UPDATE.endpoint + digitalCardId,
+    APIS.DIGITALCARD_UPDATE.endpoint(digitalCardId),
     data
   );
 

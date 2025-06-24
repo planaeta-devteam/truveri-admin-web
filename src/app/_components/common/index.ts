@@ -14,7 +14,6 @@ export { default as LabelWrap } from "./labelWrap";
 export { default as ListTotal } from "./listTotal";
 export { default as LoadingPage } from "./loading";
 export { default as Menu } from "./menu";
-export { default as PageModal } from "./modal";
 export { Modal as Modal } from "./modal";
 export { default as PageContainer } from "./pageContainer";
 export { default as PageTitle } from "./pageTitle";

@@ -42,17 +42,3 @@
     }
   }
 }
-.addFilesBtn {
-  @include flex;
-  width: 100%;
-  border: 1px solid $--border;
-  border-radius: 4px;
-  height: 48px;
-  color: $--gray-600;
-  @include B_3_M;
-  cursor: pointer;
-
-  &:hover {
-    border-color: $--primary-600;
-  }
-}

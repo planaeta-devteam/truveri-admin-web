@@ -61,6 +61,11 @@
           height: 100%;
           @include B_3_R;
         }
+
+        .linkIcon {
+          margin-right: 4px;
+          color: $--gray-300;
+        }
       }
 
       > button {

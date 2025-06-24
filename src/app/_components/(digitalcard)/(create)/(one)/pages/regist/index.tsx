@@ -21,7 +21,7 @@ import {
   useForm,
 } from "react-hook-form";
 import S from "./styles.module.scss";
-import { DeleteIcon, EmptyPhotoIcon, UploadIcon } from "@icons/index";
+import { DeleteIcon, EmptyPhotoIcon, LinkIcon, UploadIcon } from "@icons/index";
 import DndImgPreview from "../../../../../common/dndImgPreview";
 import SearchArtist from "../../searchArtist";
 import SelectSize from "../../selectSize";
@@ -48,6 +48,9 @@ import APIS from "@/utils/apis";
 import { useEffect } from "react";
 import SelectSizeType from "../../selectSizeType";
 import { buildDigitalCardPayload } from "@/utils/digitalCard";
+import AddStringList from "@/app/_components/common/addStringList";
+import Link from "next/link";
+import AddDoubleStringList from "@/app/_components/common/addDoubleStringList";
 
 interface Props {
   digitalCardId?: number;
@@ -83,7 +86,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
       queryClient.invalidateQueries({
         queryKey: [APIS.DIGITALCARD_HISTORY.queryKey, digitalCardId],
       });
-      router.push("/digitalcard/detail/" + digitalCardId);
+      router.back();
     },
   });
 
@@ -104,8 +107,8 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
       id: artist.id,
       name: artist.name,
       nationality: artist.nationality,
-      birthDate: artist.birthData,
-      deathDate: artist.deathData,
+      birthDate: artist.birthDate,
+      deathDate: artist.deathDate,
     }));
 
     let sizeType: DigitalCardFormType["sizeType"] = "WH";
@@ -131,7 +134,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
       })
     );
 
-    const priceType = extra.priceUsd ? "USD" : "KRW";
+    // const priceType = extra.priceUsd ? "USD" : "KRW";
 
     const setData: DigitalCardFormType = {
       title: detail.title || "",
@@ -156,61 +159,62 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
         name: extra.workIndexImageFileName,
       },
       additionalMediaList,
-      eCatalogFile: {
-        name: extra.eCatalogFileName,
-        url: extra.eCatalogUrl,
-      },
-      price: {
-        type: priceType,
-        price: (priceType === "KRW" ? extra.price : extra.priceUsd) || 0,
-      },
-      provenance: parseJSONString(extra.provenance) || [],
-      contactType: extra.contactType || "",
-      contactValue:
-        EMAIL_LIST.findIndex((email) => email.id === extra.contactValue) < 0
-          ? { ...SELECT_SELF_WORD_OPTION, name: extra.contactValue || "" }
-          : {
-              id: extra.contactValue || "",
-              name: extra.contactValue || "",
-            },
+      artWorkVideo: extra.artWorkVideo,
+      // contactType: extra.contactType || "",
+      // contactValue:
+      // EMAIL_LIST.findIndex((email) => email.id === extra.contactValue) < 0
+      // ? { ...SELECT_SELF_WORD_OPTION, name: extra.contactValue || "" }
+      // : {
+      //   id: extra.contactValue || "",
+      //   name: extra.contactValue || "",
+      // },
+      // price: {
+      //   type: priceType,
+      //   price: (priceType === "KRW" ? extra.price : extra.priceUsd) || 0,
+      // },
+      // eCatalogFile: {
+      //   name: extra.eCatalogFileName,
+      //   url: extra.eCatalogUrl,
+      // },
+      // provenance: parseJSONString(extra.provenance) || [],
     };
     reset(setData);
   }, [type, detailData]);
 
-  const onSubmit: SubmitHandler<DigitalCardFormType> = async (data) => {
-    try {
-      const token = await getServerCookie("accessToken");
-      if (!token) throw Error("[ token 가져오기 실패 ]");
-      const userIdParse = parseJwt(token);
-      const userId = userIdParse?.userId;
-      if (!userId)
-        throw Error("[ user id 가져오기 실패 ]" + `token : ${token}`);
+  const onSubmit: SubmitHandler<DigitalCardFormType> = (data) => {
+    Modal.confirm({
+      title: "디지털카드 등록",
+      onConfirm: async () => {
+        try {
+          const token = await getServerCookie("accessToken");
+          if (!token) throw Error("[ token 가져오기 실패 ]");
+          const userIdParse = parseJwt(token);
+          const userId = userIdParse?.userId;
+          if (!userId)
+            throw Error("[ user id 가져오기 실패 ]" + `token : ${token}`);
 
-      if (!data.artType) throw Error(`artType = ${data.artType}`);
+          if (!data.artType) throw Error(`artType = ${data.artType}`);
 
-      const echoData = await getEcho({ name: data.artType });
-      const foxtrotData = await getFoxtrot({
-        echoId: echoData.echoId,
-        name: data.title,
-      });
+          const echoData = await getEcho({ name: data.artType });
+          const foxtrotData = await getFoxtrot({
+            echoId: echoData.echoId,
+            name: data.title,
+          });
 
-      const newData = buildDigitalCardPayload(data, {
-        mode: "create",
-        userId,
-        foxtrotId: foxtrotData.id,
-        echoName: data.artType,
-      }) as CreateDigitalCardDataType;
+          const newData = buildDigitalCardPayload(data, {
+            mode: "create",
+            userId,
+            foxtrotId: foxtrotData.id,
+            echoName: data.artType,
+          }) as CreateDigitalCardDataType;
 
-      Modal.confirm({
-        title: "디지털카드 등록",
-        onConfirm: async () => {
           await createDigitalCard(newData);
           router.push("/digitalcard");
-        },
-      });
-    } catch (err) {
-      console.error(":: CUSTOM_ERROR :: 디지털카드 생성\n" + err);
-    }
+        } catch (err) {
+          console.error(":: CUSTOM_ERROR :: 디지털카드 생성\n" + err);
+        }
+      },
+    });
   };
 
   const onModify: SubmitHandler<DigitalCardFormType> = async (data) => {
@@ -265,6 +269,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                       img={imgFile?.url}
                       onDelete={() => field.onChange(null)}
                       readonly={isDetail}
+                      zoom
                       error={!!fieldState.error?.message}
                     >
                       <div className={S["thumbnailEmpty"]}>
@@ -361,12 +366,17 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                         }`}
                       >
                         {!!value.length ? (
-                          value.map(({ name }, index) => (
+                          value.map(({ name, birthDate, deathDate }, index) => (
                             <div
                               key={`${name}-${index}`}
                               className={S["artist-item"]}
                             >
-                              <p>{name}</p>
+                              <p>
+                                <span className={S["name"]}>{name}</span>
+                                <span className={S["birth"]}>
+                                  B.{birthDate} ~ {deathDate}
+                                </span>
+                              </p>
                               <button
                                 type="button"
                                 onClick={(e) => {
@@ -407,7 +417,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
           </LabelWrap>
         </div>
         <div className={S["form-wrap"]}>
-          <LabelWrap label="Type of art" dir="column" required>
+          <LabelWrap label="Type of Art" dir="column" required>
             <Controller
               name="artType"
               control={control}
@@ -440,23 +450,6 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
               }}
             />
           </LabelWrap>
-          <LabelWrap label="Size" dir="column" required>
-            <Controller
-              name="sizeType"
-              render={({ field }) => {
-                const type = field.value;
-                return (
-                  <SelectSizeType
-                    type={type}
-                    selectType={(selected) => {
-                      field.onChange(selected);
-                    }}
-                  />
-                );
-              }}
-            />
-            <SelectSize />
-          </LabelWrap>
           <LabelWrap label="Materials" dir="column" required>
             <Controller
               name="material"
@@ -476,6 +469,23 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                 );
               }}
             />
+          </LabelWrap>
+          <LabelWrap label="Size" dir="column" required>
+            <Controller
+              name="sizeType"
+              render={({ field }) => {
+                const type = field.value;
+                return (
+                  <SelectSizeType
+                    type={type}
+                    selectType={(selected) => {
+                      field.onChange(selected);
+                    }}
+                  />
+                );
+              }}
+            />
+            <SelectSize />
           </LabelWrap>
           <LabelWrap label="Year" dir="column" required>
             <Controller
@@ -502,7 +512,46 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
           </LabelWrap>
         </div>
         <div className={S["form-wrap"]}>
-          <LabelWrap label="Artwork 보증서" dir="column">
+          <LabelWrap label="Artwork Image Additional" dir="column">
+            <AddAditional />
+          </LabelWrap>
+          <LabelWrap label="Artwork Video" dir="column">
+            <Controller
+              name="artWorkVideo"
+              render={({ field }) => {
+                const contentList =
+                  field.value as DigitalCardFormType["artWorkVideo"];
+                return (
+                  <>
+                    {contentList?.map((content, index) => (
+                      <div key={`${name}-${index}`} className={S["content"]}>
+                        <div className={S["content-item"]}>
+                          <Link href={content} target="_blank">
+                            <LinkIcon className={S["linkIcon"]} />
+                            {content}
+                          </Link>
+                        </div>
+                        <button
+                          onClick={(e) => {
+                            e.preventDefault();
+                            field.onChange(
+                              contentList.filter((_, i) => index !== i)
+                            );
+                          }}
+                        >
+                          {!isDetail && <DeleteIcon />}
+                        </button>
+                      </div>
+                    ))}
+                    <AddStringList
+                      setValue={(v) => field.onChange([...contentList, v])}
+                    />
+                  </>
+                );
+              }}
+            />
+          </LabelWrap>
+          <LabelWrap label="Authenticity Guarantee" dir="column">
             <Controller
               name="workProofFile"
               render={({ field }) => {
@@ -528,7 +577,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
               }}
             />
           </LabelWrap>
-          <LabelWrap label="Artwork 인보이스" dir="column">
+          <LabelWrap label="Artwork Invoice" dir="column">
             <Controller
               name="workIndexImageFile"
               render={({ field }) => {
@@ -554,7 +603,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
               }}
             />
           </LabelWrap>
-          <LabelWrap label="Contact" dir="column">
+          {/* <LabelWrap label="Contact" dir="column">
             <div className={S["contact"]}>
               <Controller
                 name="contactType"
@@ -589,9 +638,6 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                 }}
               />
             </div>
-          </LabelWrap>
-          <LabelWrap label="Artwork 추가 이미지/영상" dir="column">
-            <AddAditional />
           </LabelWrap>
           <LabelWrap label="Price" dir="column">
             <Controller
@@ -672,12 +718,12 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                 );
               }}
             />
-          </LabelWrap>
+          </LabelWrap> */}
         </div>
         <div className={S["handler"]}>
           <Button
             width="160px"
-            type="FILL"
+            type="LINE"
             text="취소"
             onClick={() => router.back()}
           />
