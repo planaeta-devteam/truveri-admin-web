@@ -25,35 +25,35 @@ const CardInfo = ({ id }: Props) => {
   const setView = (key: DigitalCardField) => {
     const val = data?.[key];
 
-    if (key === "price") {
-      return data?.price
-        ? `${data.price.toLocaleString("ko-KR")} KRW`
-        : data?.priceUsd
-        ? `${data.priceUsd.toLocaleString("ko-KR")} USD`
-        : "-";
-    }
+    // if (key === "price") {
+    //   return data?.price
+    //     ? `${data.price.toLocaleString("ko-KR")} KRW`
+    //     : data?.priceUsd
+    //     ? `${data.priceUsd.toLocaleString("ko-KR")} USD`
+    //     : "-";
+    // }
 
     if (!val || (Array.isArray(val) && !val.length)) return "-";
 
-    if (key === "provenance") {
-      const provenanceList: { year: string; content: string }[] =
-        parseJSONString(val);
-      return provenanceList.length ? (
-        <ul className={S["provinence"]}>
-          {provenanceList.map((provenance, index) => (
-            <li
-              key={`${index}_${provenance.content}`}
-              className={S["provinence-item"]}
-            >
-              <span>{provenance.year}</span>
-              <p>{provenance.content}</p>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        "-"
-      );
-    }
+    // if (key === "provenance") {
+    //   const provenanceList: { year: string; content: string }[] =
+    //     parseJSONString(val);
+    //   return provenanceList.length ? (
+    //     <ul className={S["provinence"]}>
+    //       {provenanceList.map((provenance, index) => (
+    //         <li
+    //           key={`${index}_${provenance.content}`}
+    //           className={S["provinence-item"]}
+    //         >
+    //           <span>{provenance.year}</span>
+    //           <p>{provenance.content}</p>
+    //         </li>
+    //       ))}
+    //     </ul>
+    //   ) : (
+    //     "-"
+    //   );
+    // }
 
     if (typeof val === "string") {
       return <p>{val}</p>;

@@ -26,7 +26,7 @@ import DndImgPreview from "../../../../../common/dndImgPreview";
 import SearchArtist from "../../searchArtist";
 import SelectSize from "../../selectSize";
 import { parseJSONString, parseJwt, setJSONString } from "@/utils/handler";
-import SelectPrice from "../../selectPrice";
+// import SelectPrice from "../../selectPrice";
 import { EMAIL_LIST, SELECT_SELF_WORD_OPTION } from "@/constants/form";
 import AddYearTitleList from "@/app/_components/common/addYearTitleList";
 import {
