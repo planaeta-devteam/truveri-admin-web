@@ -4,9 +4,10 @@ import S from "./styles.module.scss";
 import { CloseIcon, ConfirmIcon } from "@icons/index";
 
 interface Props {
+  placeholder?: string;
   setValue: (v: string) => void;
 }
-const AddStringList = ({ setValue }: Props) => {
+const AddStringList = ({ placeholder, setValue }: Props) => {
   const [isOpen, setIsOpen] = useState(false);
   const [str, setStr] = useState("");
   const [error, setError] = useState(false);
@@ -36,6 +37,7 @@ const AddStringList = ({ setValue }: Props) => {
       <TextInput
         value={str}
         onChange={handleContent}
+        placeholder={placeholder}
         error={error ? "입력해주세요" : undefined}
       />
       <button

@@ -4,13 +4,14 @@ import DatePicker from "react-datepicker";
 import { ko } from "date-fns/locale";
 import { getDay, setSeconds, setMinutes, setHours, format } from "date-fns";
 import "./css/customDatePicker.scss";
+import S from "./styles.module.scss";
 import CustomDatePickerHeader from "./CustomDatePickerHeader";
-import CustomDateInput from "./CustomDateInput";
-// import { setMinutes } from "date-fns/setMinutes";
-// import { setHours } from "date-fns/setHours";
-import { forwardRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { CalendarIcon } from "@icons/index";
+import { useFormContext, useFormState } from "react-hook-form";
 
 interface Props {
+  name?: string;
   date: Date | null;
   setDate: (v: Date | null) => void;
   minDate?: Date | undefined;
@@ -27,87 +28,97 @@ interface Props {
 /** Exemple date & time format
  * "yyyy-MM-dd hh:mm"
  */
-const Calendar = forwardRef<HTMLInputElement, Props>(
-  (
-    {
-      date,
-      setDate,
-      minDate,
-      maxDate,
-      dateFormat = "yyyy-MM-dd",
-      timeFormat,
-      timeIntervals = 30,
-      disabled = false,
-      readOnly = false,
-      error = false,
-      placeholder,
-      showYearPicker,
-    },
-    ref
-  ) => {
-    const [open, setOpen] = useState(false);
+const Calendar = ({
+  name,
+  date,
+  setDate,
+  minDate,
+  maxDate,
+  dateFormat = "yyyy-MM-dd",
+  timeFormat,
+  timeIntervals = 30,
+  disabled = false,
+  readOnly = false,
+  error = false,
+  placeholder,
+  showYearPicker,
+}: Props) => {
+  const [open, setOpen] = useState(false);
+  const inputRef = useRef<HTMLInputElement | null>(null);
 
-    const handleSetOpen = () => {
-      setOpen((prev) => !prev);
-    };
+  const form = useFormContext(); // 있을 수도 있고, 없을 수도 있음
+  const { errors, submitCount } = useFormState({ control: form.control, name });
 
-    const setDateFormat = (dateFormat: string, timeFormat?: string) => {
-      return timeFormat ? dateFormat + " " + timeFormat : dateFormat;
-    };
+  useEffect(() => {
+    console.log("--errors ::", errors);
+    if (name && errors?.[name]) {
+      inputRef.current?.focus();
+    }
+  }, [name && errors[name], submitCount]);
 
-    return (
-      <div
-        className={`custom-react-datepicker__wrapper ${
-          disabled ? "disabled" : ""
-        }`}
-      >
-        <DatePicker
-          locale={ko}
-          // 날짜
-          dateFormat={dateFormat}
-          dayClassName={(date: Date) => (getDay(date) === 0 ? "sunDay" : "")}
-          // 시간
-          showTimeSelect={!!timeFormat}
-          timeFormat={timeFormat}
-          placeholderText={placeholder}
-          timeIntervals={timeIntervals}
-          injectTimes={[
-            setHours(setMinutes(setSeconds(date || new Date(), 59), 59), 23),
-          ]}
-          // 기본설정
-          value={
-            date ? format(date, setDateFormat(dateFormat, timeFormat)) : ""
-          }
-          customInput={
-            <CustomDateInput
-              hasTime={!!timeFormat}
-              error={error}
-              isOpen={open}
+  const handleSetOpen = () => {
+    setOpen((prev) => !prev);
+  };
+
+  const setDateFormat = (dateFormat: string, timeFormat?: string) => {
+    return timeFormat ? dateFormat + " " + timeFormat : dateFormat;
+  };
+
+  return (
+    <div
+      className={`custom-react-datepicker__wrapper ${
+        disabled ? "disabled" : ""
+      }`}
+    >
+      <DatePicker
+        locale={ko}
+        // 날짜
+        dateFormat={dateFormat}
+        dayClassName={(date: Date) => (getDay(date) === 0 ? "sunDay" : "")}
+        // 시간
+        showTimeSelect={!!timeFormat}
+        timeFormat={timeFormat}
+        placeholderText={placeholder}
+        timeIntervals={timeIntervals}
+        injectTimes={[
+          setHours(setMinutes(setSeconds(date || new Date(), 59), 59), 23),
+        ]}
+        // 기본설정
+        value={date ? format(date, setDateFormat(dateFormat, timeFormat)) : ""}
+        customInput={
+          <div
+            className={`${S["date-target"]} ${
+              disabled ? S["disabled"] : readOnly ? S["readOnly"] : ""
+            } ${error && S["date-error"]} ${open ? S["date-open"] : ""}`}
+          >
+            <input
+              ref={inputRef}
+              name={name}
+              className={!!timeFormat ? S["time"] : ""}
+              type="text"
               readOnly={readOnly}
-              disabled={disabled}
-              ref={ref}
+              defaultValue={
+                date ? format(date, setDateFormat(dateFormat, timeFormat)) : ""
+              }
+              placeholder={placeholder}
             />
-          }
-          selected={date}
-          onChange={(value) => setDate(value)}
-          {...(minDate ? { minDate } : {})}
-          {...(maxDate ? { maxDate } : {})}
-          disabled={disabled}
-          onCalendarClose={handleSetOpen}
-          onCalendarOpen={handleSetOpen}
-          renderCustomHeader={(props) => (
-            <CustomDatePickerHeader
-              {...props}
-              showYearPicker={showYearPicker}
-            />
-          )}
-          readOnly={readOnly}
-          showYearPicker={showYearPicker}
-        />
-      </div>
-    );
-  }
-);
-
-Calendar.displayName = "Calendar";
+            <CalendarIcon className={S["date-icon"]} />
+          </div>
+        }
+        selected={date}
+        onChange={(value) => setDate(value)}
+        {...(minDate ? { minDate } : {})}
+        {...(maxDate ? { maxDate } : {})}
+        disabled={disabled}
+        onCalendarClose={handleSetOpen}
+        onCalendarOpen={handleSetOpen}
+        renderCustomHeader={(props) => (
+          <CustomDatePickerHeader {...props} showYearPicker={showYearPicker} />
+        )}
+        readOnly={readOnly}
+        showYearPicker={showYearPicker}
+      />
+    </div>
+  );
+};
 export default Calendar;

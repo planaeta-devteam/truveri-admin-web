@@ -201,7 +201,6 @@ export const CalenderInput = forwardRef<
       disabled={disabled}
       readOnly={readOnly}
       placeholder={placeholder}
-      ref={ref}
     />
   )
 );

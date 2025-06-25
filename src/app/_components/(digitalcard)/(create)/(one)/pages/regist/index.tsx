@@ -530,7 +530,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                 return (
                   <>
                     {contentList?.map((content, index) => (
-                      <div key={`${name}-${index}`} className={S["content"]}>
+                      <div key={`${content}-${index}`} className={S["content"]}>
                         <div className={S["content-item"]}>
                           <Link href={content} target="_blank">
                             <LinkIcon className={S["linkIcon"]} />
@@ -550,6 +550,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                       </div>
                     ))}
                     <AddStringList
+                      placeholder="작품 영상 URL을 입력해주세요."
                       setValue={(v) => field.onChange([...contentList, v])}
                     />
                   </>

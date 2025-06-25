@@ -15,7 +15,6 @@ interface Props {
 const SearchArtist = ({ selectedIds, onSelected }: Props) => {
   const {
     formState: { errors },
-    setValue,
   } = useFormContext();
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [searchName, setSearchName] = useState("");

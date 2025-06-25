@@ -331,7 +331,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
           <div className={S["row"]}>
             <LabelWrap
               dir="column"
-              label="Birth Year"
+              label="Date of Birth"
               full
               required={!isDetail}
             >
@@ -366,18 +366,19 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                     },
                   }}
                   render={({ field, fieldState }) => (
-                    <Calendar
-                      date={field.value}
-                      setDate={(v) => {
-                        field.onChange(v);
-                      }}
-                      maxDate={new Date()}
-                      error={!!fieldState.error?.message}
-                      dateFormat="yyyy"
-                      placeholder="YYYY"
-                      showYearPicker
-                      readOnly={isDetail}
-                    />
+                    <>
+                      <Calendar
+                        name="birthDate"
+                        date={field.value}
+                        setDate={(v) => field.onChange(v)}
+                        maxDate={new Date()}
+                        error={!!fieldState.error?.message}
+                        dateFormat="yyyy"
+                        placeholder="YYYY"
+                        showYearPicker
+                        readOnly={isDetail}
+                      />
+                    </>
                   )}
                 />
                 ~
@@ -395,16 +396,19 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                     const checked = field.value === null;
 
                     return (
-                      <Calendar
-                        date={field.value}
-                        setDate={(v) => field.onChange(v)}
-                        error={!!fieldState.error?.message}
-                        dateFormat="yyyy"
-                        placeholder={checked ? "활동중" : "YYYY"}
-                        disabled={!isDetail && checked}
-                        showYearPicker
-                        readOnly={isDetail}
-                      />
+                      <>
+                        <Calendar
+                          name="deathDate"
+                          date={field.value}
+                          setDate={(v) => field.onChange(v)}
+                          error={!!fieldState.error?.message}
+                          dateFormat="yyyy"
+                          placeholder={checked ? "활동중" : "YYYY"}
+                          disabled={!isDetail && checked}
+                          showYearPicker
+                          readOnly={isDetail}
+                        />
+                      </>
                     );
                   }}
                 />
@@ -433,6 +437,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                     isError={!!fieldState.error?.message}
                     onChange={field.onChange}
                     readonly={isDetail}
+                    ref={field.ref}
                   />
                 )}
               />

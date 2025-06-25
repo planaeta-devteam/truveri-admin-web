@@ -7,7 +7,11 @@ import { DigitalCardUpdate, getDigitalCardHistory } from "@/service/photocard";
 import { formatDateTime } from "@/utils/format";
 import NoData from "../noData";
 import useDataPageLoading from "@/hooks/useDataPageLoading";
-import { DIGITALCARD_HISTORY, DigitalCardField } from "@/constants/digitalcard";
+import {
+  DIGITALCARD_HISTORY,
+  DigitalCardField,
+  ECHO_NAME,
+} from "@/constants/digitalcard";
 import { Fragment } from "react";
 import { parseJSONString } from "@/utils/handler";
 import React from "react";
@@ -119,6 +123,10 @@ const setFieldName = (field: DigitalCardField, artistName?: string) => {
 const setUpdateListView = ({ field, from, to }: DigitalCardUpdate) => {
   if (!DIGITALCARD_HISTORY[field]) return;
 
+  if (field === "echoName") {
+    from = ECHO_NAME[from as keyof typeof ECHO_NAME];
+    to = ECHO_NAME[from as keyof typeof ECHO_NAME];
+  }
   return (
     <li>
       <p className={S["field"]}>{setFieldName(field)}</p>
