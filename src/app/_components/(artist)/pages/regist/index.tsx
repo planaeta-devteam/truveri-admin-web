@@ -49,6 +49,7 @@ import AddRangeTitleList from "@/app/_components/common/addRangeTitleList";
 import AddYearTitleList from "@/app/_components/common/addYearTitleList";
 import EmptyText from "@/app/_components/common/emptyText";
 import { parseJSONString, setJSONString } from "@/utils/handler";
+import { setProtocol } from "@/utils/format";
 
 interface Props {
   artistId?: number;
@@ -707,7 +708,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                       <div key={`${title}-${index}`} className={S["content"]}>
                         <div className={S["content-item"]}>
                           <span>{year}</span>
-                          <a href={link} target="_blank">
+                          <a href={setProtocol(link)} target="_blank">
                             <LinkIcon className={S["linkIcon"]} />
                             {title}
                           </a>

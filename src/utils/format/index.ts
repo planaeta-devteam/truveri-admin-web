@@ -120,3 +120,8 @@ export function formatPhoneNumber(phone: string): string {
 
   return "";
 }
+
+export function setProtocol(url: string) {
+  const urlRegex = /^https?:\/\//;
+  return urlRegex.test(url) ? url : `https://${url}`;
+}

@@ -22,6 +22,7 @@ import S from "./styles.module.scss";
 import { DeleteIcon, ModifyIcon, ReorderIcon } from "@icons/index";
 import Link from "next/link";
 import useDataPageLoading from "@/hooks/useDataPageLoading";
+import { setProtocol } from "@/utils/format";
 
 const DndList = () => {
   const router = useRouter();
@@ -161,10 +162,9 @@ const DndList = () => {
       key: "link",
       width: "350px",
       render: (_row, index) => {
-        const urlRegex = /^https?:\/\//;
         const href = _row.link;
-        const finalLink = urlRegex.test(href) ? href : `https://${href}`;
-        return !!_row.link ? (
+        const finalLink = setProtocol(href);
+        return !!href ? (
           <Link
             href={finalLink}
             style={{ cursor: "pointer" }}
