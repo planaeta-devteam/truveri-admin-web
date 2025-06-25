@@ -33,9 +33,9 @@
 
     .content {
       @include flex($align: stretch, $gap: 10px);
+      height: 48px;
       padding: 10px 20px;
       border: 1px solid $--border;
-      background-color: $--gray-50;
       border-radius: 4px;
 
       &-item {
@@ -48,7 +48,7 @@
           margin-right: 10px;
         }
         > a {
-          width: 100%;
+          width: max-content;
 
           &:hover {
             color: $--primary-600;
@@ -69,13 +69,15 @@
       }
 
       > button {
-        height: 100%;
-        aspect-ratio: 1/1;
+        @include flex;
+        width: 24px;
+        height: 24px;
         border-radius: 4px;
         cursor: pointer;
 
         &:hover {
-          background-color: $--gray-100;
+          color: $--primary-600;
+          background-color: $--bg-gray;
         }
       }
     }

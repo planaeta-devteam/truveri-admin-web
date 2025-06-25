@@ -25,7 +25,7 @@ export const BANNER_FORM_DEFAULT_VALUE = {
 };
 
 // 이미지 확장자 (파일명 기반)
-export const IMAGE_EXTENSION_REGEX = /\.(jpe?g|png|webp|bmp|tiff?)$/i;
+export const IMAGE_EXTENSION_REGEX = /\.(jpe?g|png|webp|heic|bmp|tiff?)$/i;
 
 // 비디오 확장자 (파일명 기반)
 export const VIDEO_EXTENSION_REGEX =

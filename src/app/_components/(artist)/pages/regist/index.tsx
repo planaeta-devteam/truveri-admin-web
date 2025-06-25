@@ -20,7 +20,13 @@ import {
 } from "@/app/_components/common";
 import RegistCancelBtn from "../../registCancelBtn";
 import DndImgPreview from "@/app/_components/common/dndImgPreview";
-import { DeleteIcon, EmptyPhotoIcon, LinkIcon, UploadIcon } from "@icons/index";
+import {
+  CloseIcon,
+  DeleteIcon,
+  EmptyPhotoIcon,
+  LinkIcon,
+  UploadIcon,
+} from "@icons/index";
 
 import Calendar from "@/app/_components/common/calender";
 import CheckBox from "@/app/_components/common/checkBox";
@@ -279,12 +285,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
               />
             </div>
           </LabelWrap>
-          <LabelWrap
-            dir="column"
-            label="Artist Photo"
-            full
-            required={!isDetail}
-          >
+          <LabelWrap dir="column" label="Artist Photo" full>
             <Controller
               name="artistPhoto"
               render={({ field, fieldState }) => {
@@ -302,6 +303,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                     onDelete={() => field.onChange(null)}
                     setFile={field.onChange}
                     readonly={isDetail}
+                    error={!!fieldState.error?.message}
                   >
                     <div className={S["thumbnailEmpty"]}>
                       {isDetail ? (
@@ -499,7 +501,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                               );
                             }}
                           >
-                            {!isDetail && <DeleteIcon />}
+                            {!isDetail && <CloseIcon width={18} height={18} />}
                           </button>
                         </div>
                       )
@@ -538,7 +540,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                             );
                           }}
                         >
-                          {!isDetail && <DeleteIcon />}
+                          {!isDetail && <CloseIcon width={18} height={18} />}
                         </button>
                       </div>
                     ))}
@@ -576,7 +578,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                             );
                           }}
                         >
-                          {!isDetail && <DeleteIcon />}
+                          {!isDetail && <CloseIcon width={18} height={18} />}
                         </button>
                       </div>
                     ))}
@@ -613,7 +615,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                             );
                           }}
                         >
-                          {!isDetail && <DeleteIcon />}
+                          {!isDetail && <CloseIcon width={18} height={18} />}
                         </button>
                       </div>
                     ))}
@@ -673,7 +675,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                             );
                           }}
                         >
-                          {!isDetail && <DeleteIcon />}
+                          {!isDetail && <CloseIcon width={18} height={18} />}
                         </button>
                       </div>
                     ))}
@@ -713,7 +715,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                             );
                           }}
                         >
-                          {!isDetail && <DeleteIcon />}
+                          {!isDetail && <CloseIcon width={18} height={18} />}
                         </button>
                       </div>
                     ))}

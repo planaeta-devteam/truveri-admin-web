@@ -110,6 +110,7 @@
       cursor: pointer;
 
       &:hover {
+        color: $--primary-600;
         background-color: $--bg-gray;
       }
     }
@@ -134,8 +135,8 @@
   }
 
   &:not(.readOnly):hover {
-    color: $--primary-600;
-    border-color: $--primary-600;
+    // color: $--primary-600;
+    border: 1px dashed $--primary-600;
   }
 
   > input[type="file"] {

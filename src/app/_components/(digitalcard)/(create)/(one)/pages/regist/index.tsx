@@ -21,7 +21,13 @@ import {
   useForm,
 } from "react-hook-form";
 import S from "./styles.module.scss";
-import { DeleteIcon, EmptyPhotoIcon, LinkIcon, UploadIcon } from "@icons/index";
+import {
+  CloseIcon,
+  DeleteIcon,
+  EmptyPhotoIcon,
+  LinkIcon,
+  UploadIcon,
+} from "@icons/index";
 import DndImgPreview from "../../../../../common/dndImgPreview";
 import SearchArtist from "../../searchArtist";
 import SelectSize from "../../selectSize";
@@ -539,7 +545,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                             );
                           }}
                         >
-                          {!isDetail && <DeleteIcon />}
+                          {!isDetail && <CloseIcon width={18} height={18} />}
                         </button>
                       </div>
                     ))}
