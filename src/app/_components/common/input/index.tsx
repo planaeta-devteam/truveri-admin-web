@@ -221,6 +221,7 @@ export const FileInput = forwardRef<
       value,
       id,
       accept,
+      readOnly,
       ...rest
     },
     ref
@@ -243,9 +244,10 @@ export const FileInput = forwardRef<
       <Dnd
         accept={accept}
         customClass={`${S["fileWrap"]} ${value ? S["active"] : ""} ${
-          rest.readOnly ? S["readOnly"] : ""
+          readOnly ? S["readOnly"] : ""
         } ${!value ? S["placeholder"] : ""} ${error ? S["error"] : ""}`}
         handleFiles={handleChange}
+        readonly={readOnly}
       >
         {value ? (
           <div className={S["preview"]}>
