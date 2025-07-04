@@ -45,7 +45,7 @@ const UserPage = ({ searchParams }: Props) => {
     {
       header: "회원 아이디",
       key: "loginId",
-      width: "200px",
+      width: "300px",
       render: (_row, index) => (
         <span className={!!_row.withdrawnAt ? S["signout"] : ""}>
           {_row.loginId}
@@ -55,7 +55,7 @@ const UserPage = ({ searchParams }: Props) => {
     {
       header: "실명",
       key: "name",
-      width: "140px",
+      width: "240px",
       render: (_row, index) => (
         <span className={!!_row.withdrawnAt ? S["signout"] : ""}>
           {_row.name}
@@ -63,61 +63,12 @@ const UserPage = ({ searchParams }: Props) => {
       ),
     },
     {
-      header: "생년월일",
-      key: "birthDate",
-      width: "200px",
-      render: (_row, index) => (
-        <span className={!!_row.withdrawnAt ? S["signout"] : ""}>
-          {formatBirthDate(_row.birthDate)}
-        </span>
-      ),
-    },
-    {
-      header: "성별",
-      key: "gender",
-      width: "140px",
-      render: (_row, index) => {
-        const gender = !_row.gender
-          ? "-"
-          : _row.gender === "MALE"
-          ? "남자"
-          : "여자";
-        return (
-          <span className={!!_row.withdrawnAt ? S["signout"] : ""}>
-            {gender}
-          </span>
-        );
-      },
-    },
-    {
       header: "휴대폰번호",
       key: "phone",
-      width: "220px",
+      width: "300px",
       render: (_row, index) => (
         <span className={!!_row.withdrawnAt ? S["signout"] : ""}>
           {formatPhoneNumber(_row.phone)}
-        </span>
-      ),
-    },
-    {
-      header: "가입일자",
-      key: "createdAt",
-      width: "200px",
-      render: (_row, index) => (
-        <span className={!!_row.withdrawnAt ? S["signout"] : ""}>
-          {formatDateTime(_row.createdAt).formattedDate}
-        </span>
-      ),
-    },
-    {
-      header: "탈퇴일자",
-      key: "withdrawnAt",
-      width: "200px",
-      render: (_row, index) => (
-        <span>
-          {_row.withdrawnAt
-            ? formatDateTime(_row.withdrawnAt).formattedDate
-            : ""}
         </span>
       ),
     },

@@ -4,7 +4,7 @@ import { PageContainer, PageTitle } from "@/app/_components/common";
 const DigitalcardCreate = () => {
   return (
     <PageContainer>
-      <PageTitle title="디지털카드 등록" />
+      <PageTitle title="디지털카드 생성" />
       <OneRegist type="CREATE" />
     </PageContainer>
   );

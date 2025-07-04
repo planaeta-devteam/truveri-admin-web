@@ -549,6 +549,11 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                   field.value as DigitalCardFormType["artWorkVideo"];
                 return (
                   <>
+                    {!contentList.length && (
+                      <p className={S["placeholder"]}>
+                        작품 또는 작품제작 영상 링크 연결이 가능합니다
+                      </p>
+                    )}
                     {contentList?.map((content, index) => (
                       <div key={`${content}-${index}`} className={S["content"]}>
                         <div className={S["content-item"]}>

@@ -39,19 +39,6 @@ const DigitalCardList = ({ searchParams }: Props) => {
 
   const columns: TableColumnsType<DigitalCardType>[] = [
     {
-      header: "생성일자",
-      key: "createdAt",
-      width: "400px",
-      render: (_row, index) => {
-        const { formattedDate, formattedTime } = formatDateTime(_row.createdAt);
-        return (
-          <span>
-            {formattedDate} {formattedTime}
-          </span>
-        );
-      },
-    },
-    {
       header: "디지털카드명",
       key: "title",
       width: "100%",
@@ -66,6 +53,19 @@ const DigitalCardList = ({ searchParams }: Props) => {
           {_row.loginId}
         </span>
       ),
+    },
+    {
+      header: "생성일자",
+      key: "createdAt",
+      width: "400px",
+      render: (_row, index) => {
+        const { formattedDate, formattedTime } = formatDateTime(_row.createdAt);
+        return (
+          <span>
+            {formattedDate} {formattedTime}
+          </span>
+        );
+      },
     },
   ];
 

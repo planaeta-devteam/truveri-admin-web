@@ -132,6 +132,7 @@ export const TextAreaInput = ({
   onBlur,
   error,
   label,
+  placeholder,
   customClass,
   readOnly,
 }: TextareaProps) => (
@@ -142,6 +143,7 @@ export const TextAreaInput = ({
       value={value}
       onChange={(e) => onChange(e.target.value)}
       onBlur={onBlur}
+      placeholder={placeholder}
       disabled={readOnly}
       readOnly={readOnly}
     />
