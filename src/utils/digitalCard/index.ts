@@ -97,6 +97,7 @@ export const buildDigitalCardPayload = (
     sizeEtc,
     material: data.material,
     productionYear: data.productionYear,
+    originalImageUrl: data.originalImageUrl,
     thumbnailImageUrl: data.thumbnailImageFile?.url || null,
     thumbnailImageFileName: data.thumbnailImageFile?.name || null,
     workProofFileUrl: data.workProofFile?.url || null,

@@ -90,6 +90,7 @@ interface GetDigitalCardDetailAllType {
   sizeEtc: string | null;
   material: string | null;
   productionYear: number;
+  originalImageUrl: string;
   thumbnailImageUrl: string;
   thumbnailImageFileName: string;
   echoName: keyof typeof ECHO_NAME;
@@ -199,6 +200,7 @@ export interface CreateDigitalCardDataType {
   sizeEtc: string | null;
   material: string;
   productionYear: string;
+  originalImageUrl: string;
   thumbnailImageUrl: string | null;
   thumbnailImageFileName: string | null;
   workProofFileUrl: string | null;

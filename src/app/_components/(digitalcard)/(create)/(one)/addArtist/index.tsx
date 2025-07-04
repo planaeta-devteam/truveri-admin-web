@@ -149,7 +149,7 @@ const AddArtist = ({ onAdd }: Props) => {
             type="text"
             value={artist.name.value}
             error={artist.name.error ? "required" : ""}
-            placeholder="작가명을 입력해 주세요."
+            placeholder="작가명을 입력해 주세요"
             onChange={(v) => handleValue("name", v)}
           />
         </LabelWrap>
@@ -157,7 +157,7 @@ const AddArtist = ({ onAdd }: Props) => {
           <TextInput
             type="text"
             value={artist.nameEn.value}
-            placeholder="작가 영문명을 입력해 주세요.(선택)"
+            placeholder="영문 작가명 (선택)"
             onChange={(v) => handleValue("nameEn", v)}
           />
         </LabelWrap>
@@ -165,7 +165,7 @@ const AddArtist = ({ onAdd }: Props) => {
           <TextInput
             type="text"
             value={artist.nameEtc.value}
-            placeholder="작가 한자명을 입력해 주세요.(선택)"
+            placeholder="한자 작가명 (선택)"
             onChange={(v) => handleValue("nameEtc", v)}
           />
         </LabelWrap>
@@ -205,7 +205,7 @@ const AddArtist = ({ onAdd }: Props) => {
       </div>
       <div className={S["handler"]}>
         <Button type="LINE" width="160px" onClick={onClose} text="취소" />
-        <Button width="160px" onClick={onSubmit} text="작가추가" />
+        <Button width="160px" onClick={onSubmit} text="+ 작가 등록" />
       </div>
     </div>
   );

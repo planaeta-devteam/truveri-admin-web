@@ -87,8 +87,8 @@ export const ECHO_NAME = {
   PAINTING: "회화",
   DRAWING: "드로잉",
   PRINT: "판화",
-  PHOTO: "사진",
   SCULPTURE: "조각",
+  PHOTO: "사진",
   VIDEO: "미디어",
   INSTALLATION: "설치",
 } as const;
@@ -110,6 +110,7 @@ export const DIGITALCARD_FORM_DEFAULT_VALUE = {
   size: ART_SIZE_DEFAULT_VALUE,
   material: "",
   productionYear: "",
+  originalImageUrl: "",
   thumbnailImageFile: null,
   workProofFile: null,
   workIndexImageFile: null,

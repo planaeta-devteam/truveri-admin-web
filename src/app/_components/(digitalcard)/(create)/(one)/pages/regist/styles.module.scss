@@ -103,6 +103,10 @@
       }
     }
 
+    .productYear {
+      @include flex($gap: 20px);
+    }
+
     .contact {
       @include flex;
 

@@ -16,7 +16,7 @@ const Digitalcard = async (params: Props) => {
 
   return (
     <PageContainer>
-      <PageTitle title="디지털카드 현황">
+      <PageTitle title="디지털카드 관리">
         <CreateHandler />
       </PageTitle>
       <DigitalCardFilter searchParams={searchParams} />

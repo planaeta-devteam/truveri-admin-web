@@ -49,6 +49,7 @@ export type DigitalCardFormType = {
   size: ArtSizeType;
   material: string;
   productionYear: string;
+  originalImageUrl: string;
   thumbnailImageFile: UploadedFileType | null;
   additionalMediaList: UploadedFileType[];
   artWorkVideo: string[];

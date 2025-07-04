@@ -8,6 +8,7 @@ import { PropsWithChildren, useState } from "react";
 import ImageZoom from "../../(digitalcard)/zoom";
 
 interface Props extends PropsWithChildren {
+  originImg?: string;
   img?: string;
   objectFit?: "cover" | "contain";
   setFile: (file: File) => void;
@@ -17,6 +18,7 @@ interface Props extends PropsWithChildren {
   zoom?: boolean;
 }
 const DndImgPreview = ({
+  originImg,
   img,
   objectFit = "contain",
   setFile,
@@ -76,7 +78,12 @@ const DndImgPreview = ({
                 }}
               />
             )}
-            <Image src={img} alt="작품 대표이미지" fill style={{ objectFit }} />
+            <Image
+              src={originImg || img}
+              alt="작품 대표이미지"
+              fill
+              style={{ objectFit }}
+            />
           </>
         ) : (
           children

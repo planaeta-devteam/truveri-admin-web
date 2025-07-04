@@ -50,7 +50,6 @@ const Calendar = ({
   const { errors, submitCount } = useFormState({ control: form.control, name });
 
   useEffect(() => {
-    console.log("--errors ::", errors);
     if (name && errors?.[name]) {
       inputRef.current?.focus();
     }

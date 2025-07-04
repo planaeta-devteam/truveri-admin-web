@@ -19,6 +19,7 @@ import {
   FormProvider,
   SubmitHandler,
   useForm,
+  useFormContext,
 } from "react-hook-form";
 import S from "./styles.module.scss";
 import {
@@ -31,10 +32,7 @@ import {
 import DndImgPreview from "../../../../../common/dndImgPreview";
 import SearchArtist from "../../searchArtist";
 import SelectSize from "../../selectSize";
-import { parseJSONString, parseJwt, setJSONString } from "@/utils/handler";
-// import SelectPrice from "../../selectPrice";
-import { EMAIL_LIST, SELECT_SELF_WORD_OPTION } from "@/constants/form";
-import AddYearTitleList from "@/app/_components/common/addYearTitleList";
+import { parseJwt } from "@/utils/handler";
 import {
   CreateDigitalCardDataType,
   ModifyDigitalCardDataType,
@@ -46,7 +44,6 @@ import {
   modifyDigitalCard,
 } from "@/service/photocard";
 import { getServerCookie } from "@/utils/serverCookie";
-import EmptyText from "@/app/_components/common/emptyText";
 import { useRouter } from "next/navigation";
 import AddAditional from "../../addAdditional";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -56,7 +53,8 @@ import SelectSizeType from "../../selectSizeType";
 import { buildDigitalCardPayload } from "@/utils/digitalCard";
 import AddStringList from "@/app/_components/common/addStringList";
 import Link from "next/link";
-import AddDoubleStringList from "@/app/_components/common/addDoubleStringList";
+import imageCompression from "browser-image-compression";
+import CheckBox from "@/app/_components/common/checkBox";
 
 interface Props {
   digitalCardId?: number;
@@ -152,6 +150,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
       size,
       material: detail.material || "",
       productionYear: String(detail.productionYear),
+      originalImageUrl: detail.originalImageUrl,
       thumbnailImageFile: {
         url: detail.thumbnailImageUrl,
         name: detail.thumbnailImageFileName,
@@ -207,12 +206,12 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
             name: data.title,
           });
 
-          const newData = buildDigitalCardPayload(data, {
+          const newData = (await buildDigitalCardPayload(data, {
             mode: "create",
             userId,
             foxtrotId: foxtrotData.id,
             echoName: data.artType,
-          }) as CreateDigitalCardDataType;
+          })) as CreateDigitalCardDataType;
 
           await createDigitalCard(newData);
           router.push("/digitalcard");
@@ -265,13 +264,27 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                 }}
                 render={({ field, fieldState }) => {
                   const imgFile = field.value as UploadedFileType | null;
+                  const { setValue, getValues } = useFormContext();
 
                   return (
                     <DndImgPreview
                       setFile={async (imgFile) => {
-                        const fileData = await getNameUrlForUploadFile(imgFile);
-                        field.onChange(fileData);
+                        const compressedFile = await imageCompression(imgFile, {
+                          maxSizeMB: 1, // 80KB = 0.08MB
+                          maxWidthOrHeight: 1024, // 필요 시 크기도 제한
+                          useWebWorker: true,
+                        });
+
+                        const [originFileData, compressedFileData] =
+                          await Promise.all([
+                            getNameUrlForUploadFile(imgFile),
+                            getNameUrlForUploadFile(compressedFile),
+                          ]);
+
+                        field.onChange(compressedFileData);
+                        setValue("originalImageUrl", originFileData.url);
                       }}
+                      originImg={getValues("originalImageUrl")}
                       img={imgFile?.url}
                       onDelete={() => field.onChange(null)}
                       readonly={isDetail}
@@ -288,9 +301,9 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                           <>
                             <UploadIcon width={60} height={60} />
                             <p>
-                              여기에 파일을 드래그하거나
+                              이곳을 클릭하거나, 드래그 하여
                               <br />
-                              클릭해서 업로드하세요
+                              작품의 대표이미지를 업로드 해주세요
                             </p>
                           </>
                         )}
@@ -319,7 +332,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                     <TextInput
                       {...field}
                       error={fieldState.error?.message}
-                      placeholder="작품명을 입력해 주세요."
+                      placeholder="작품명을 입력해 주세요"
                     />
                   )}
                 />
@@ -327,20 +340,14 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                   name="titleEn"
                   control={control}
                   render={({ field }) => (
-                    <TextInput
-                      {...field}
-                      placeholder="작품 영문명을 입력해 주세요.(선택)"
-                    />
+                    <TextInput {...field} placeholder="영문 작품명 (선택)" />
                   )}
                 />
                 <Controller
                   name="titleEtc"
                   control={control}
                   render={({ field }) => (
-                    <TextInput
-                      {...field}
-                      placeholder="작품 한문명을 입력해 주세요.(선택)"
-                    />
+                    <TextInput {...field} placeholder="한자 작품명 (선택)" />
                   )}
                 />
               </div>
@@ -405,7 +412,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                           ))
                         ) : (
                           <div className={S["empty"]}>
-                            {"선택한 작가가 없습니다."}
+                            {"선택한 작가가 없습니다"}
                           </div>
                         )}
                       </div>
@@ -470,7 +477,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                   <TextInput
                     {...field}
                     error={fieldState.error?.message}
-                    placeholder="사용 재료를 입력해 주세요."
+                    placeholder="재료를 입력해 주세요"
                   />
                 );
               }}
@@ -504,21 +511,34 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                 },
               }}
               render={({ field, fieldState }) => {
+                const { value, ...rest } = field;
+                const checked = value === "연도미상";
                 return (
-                  <TextInput
-                    {...field}
-                    onlyNumber
-                    error={fieldState.error?.message}
-                    maxLength={4}
-                    placeholder="YYYY"
-                  />
+                  <div className={S["productYear"]}>
+                    <CheckBox
+                      label={"연도미상"}
+                      checked={checked}
+                      onChange={(e) => {
+                        rest.onChange(e.target.checked ? "연도미상" : "");
+                      }}
+                    />
+                    <TextInput
+                      {...rest}
+                      value={value === "연도미상" ? "" : value}
+                      onlyNumber
+                      error={fieldState.error?.message}
+                      maxLength={4}
+                      placeholder="제작연도를 입력해 주세요"
+                      disabled={checked}
+                    />
+                  </div>
                 );
               }}
             />
           </LabelWrap>
         </div>
         <div className={S["form-wrap"]}>
-          <LabelWrap label="Artwork Image Additional" dir="column">
+          <LabelWrap label="Artwork Image (additional)" dir="column">
             <AddAditional />
           </LabelWrap>
           <LabelWrap label="Artwork Video" dir="column">
@@ -550,7 +570,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                       </div>
                     ))}
                     <AddStringList
-                      placeholder="작품 영상 URL을 입력해주세요."
+                      placeholder="URL을 입력해 주세요"
                       setValue={(v) => field.onChange([...contentList, v])}
                     />
                   </>
@@ -570,7 +590,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                     id={field.name}
                     value={file?.name || ""}
                     accept="image/*"
-                    placeholder="작품보증서 발행기관의 사업자등록증 이미지를 업로드해주세요."
+                    placeholder="작품보증서, 작가확인서 업로드가 가능합니다"
                     readOnly={isDetail}
                     onDelete={() => field.onChange(null)}
                     onChange={async (imgFile) => {
@@ -596,13 +616,23 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                     id={field.name}
                     value={file?.name || ""}
                     accept="image/*"
-                    placeholder="이미지 업로드"
+                    placeholder="작품 인보이스 업로드가 가능합니다"
                     readOnly={isDetail}
                     onDelete={() => field.onChange(null)}
                     onChange={async (imgFile) => {
-                      const fileData = await getNameUrlForUploadFile(
-                        imgFile as File
+                      const compressedFile = await imageCompression(
+                        imgFile as File,
+                        {
+                          maxSizeMB: 0.08, // 80KB = 0.08MB
+                          maxWidthOrHeight: 600,
+                          useWebWorker: true,
+                        }
                       );
+
+                      const fileData = await getNameUrlForUploadFile(
+                        compressedFile
+                      );
+
                       field.onChange(fileData);
                     }}
                   />
