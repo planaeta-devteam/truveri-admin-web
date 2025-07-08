@@ -188,7 +188,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
 
   const onSubmit: SubmitHandler<DigitalCardFormType> = (data) => {
     Modal.confirm({
-      title: "디지털카드 등록",
+      title: "디지털카드 생성",
       onConfirm: async () => {
         try {
           const token = await getServerCookie("accessToken");
@@ -773,7 +773,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
             width="160px"
             type="FILL"
             submit
-            text={type === "CREATE" ? "디지털카드 등록" : "디지털카드 수정"}
+            text={type === "CREATE" ? "디지털카드 생성" : "디지털카드 수정"}
           />
         </div>
       </form>

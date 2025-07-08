@@ -95,6 +95,7 @@ const Calendar = ({
               name={name}
               className={!!timeFormat ? S["time"] : ""}
               type="text"
+              disabled={disabled}
               readOnly={readOnly}
               defaultValue={
                 date ? format(date, setDateFormat(dateFormat, timeFormat)) : ""

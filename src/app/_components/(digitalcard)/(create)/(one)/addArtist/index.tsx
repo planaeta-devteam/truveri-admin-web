@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import S from "./styles.module.scss";
 
 import Calendar from "@/app/_components/common/calender";
@@ -19,6 +19,7 @@ import { useMutation } from "@tanstack/react-query";
 import { NATIONAL_LIST } from "@/constants/form";
 import getQueryClient from "@/utils/queryClient";
 import APIS from "@/utils/apis";
+import CheckBox from "@/app/_components/common/checkBox";
 
 interface Props {
   onAdd: (newArtist: GetSearchArtistType) => void;
@@ -38,18 +39,23 @@ type ArtistDetailFormType = {
   nationality: FormItem;
 };
 
-const INITIAL_STATE: ArtistDetailFormType = {
+const createInitialState = (): ArtistDetailFormType => ({
   name: { value: "", error: false },
   nameEn: { value: "", error: false },
   nameEtc: { value: "", error: false },
   birthDate: { value: null, error: false },
   deathDate: { value: null, error: false },
   nationality: { value: "", error: false },
-};
+});
 
 const AddArtist = ({ onAdd }: Props) => {
   const [visible, setVisible] = useState(false);
-  const [artist, setArtist] = useState<ArtistDetailFormType>(INITIAL_STATE);
+  const [inAction, setInAction] = useState(true);
+  const [artist, setArtist] = useState<ArtistDetailFormType>(
+    createInitialState()
+  );
+
+  console.log("---artist ::", artist);
 
   const queryClient = getQueryClient();
 
@@ -90,21 +96,34 @@ const AddArtist = ({ onAdd }: Props) => {
   const REQUIRED_KEYS: (keyof ArtistDetailFormType)[] = [
     "name",
     "birthDate",
+    "deathDate",
     "nationality",
   ];
 
   const onClose = () => {
     setVisible(false);
-    setArtist(INITIAL_STATE);
+    setInAction(true);
+    setArtist(createInitialState());
   };
 
   const onSubmit = () => {
-    const hasError = REQUIRED_KEYS.some((key) => !artist[key].value);
+    const hasError = REQUIRED_KEYS.some((key) => {
+      if (key === "deathDate") {
+        return !inAction && !artist.deathDate.value;
+      }
+      return !artist[key].value;
+    });
     if (hasError) {
       setArtist((prev) => {
         const updated = { ...prev };
         REQUIRED_KEYS.forEach((key) => {
-          if (!prev[key].value) updated[key].error = true;
+          if (key === "deathDate") {
+            if (!inAction && !prev.deathDate.value) {
+              updated.deathDate.error = true;
+            }
+          } else if (!prev[key].value) {
+            updated[key].error = true;
+          }
         });
         return updated;
       });
@@ -129,6 +148,13 @@ const AddArtist = ({ onAdd }: Props) => {
       },
     });
   };
+
+  useEffect(() => {
+    if (visible) {
+      console.log("바뀌는거 아니야 ??");
+      setArtist(createInitialState());
+    }
+  }, [visible]);
 
   if (!visible) {
     return (
@@ -172,6 +198,24 @@ const AddArtist = ({ onAdd }: Props) => {
       </div>
       <div className={S["wrap"]}>
         <LabelWrap label="생몰연도" labelW="80px" required>
+          <CheckBox
+            label={"활동중"}
+            checked={inAction}
+            onChange={(e) => {
+              const checked = e.target.checked;
+              let newDeathDate = {
+                value: checked ? null : artist.deathDate.value,
+                error: false,
+              };
+
+              setArtist((prev) => ({
+                ...prev,
+                deathDate: newDeathDate,
+              }));
+
+              setInAction(checked);
+            }}
+          />
           <Calendar
             date={artist.birthDate.value}
             error={artist.birthDate.error}
@@ -183,9 +227,11 @@ const AddArtist = ({ onAdd }: Props) => {
           ~
           <Calendar
             date={artist.deathDate.value}
+            error={artist.deathDate.error}
             setDate={(v) => handleValue("deathDate", v)}
-            placeholder="활동중"
+            placeholder={inAction ? "활동중" : "YYYY"}
             dateFormat="yyyy"
+            disabled={inAction}
             showYearPicker
           />
         </LabelWrap>

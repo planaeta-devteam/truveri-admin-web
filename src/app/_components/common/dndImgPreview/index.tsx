@@ -68,7 +68,7 @@ const DndImgPreview = ({
                 <CloseIcon />
               </button>
             )}
-            {zoom && (
+            {readonly && zoom && (
               <div
                 className={S["zoom-target"]}
                 onClick={(e) => {

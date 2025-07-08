@@ -37,7 +37,7 @@ const SelectSize = () => {
                       onlyNumber
                       onKeyDown={(e) => {
                         if (e.key === ".") {
-                          Toast({ title: "소수점은 생략해 주시기 바랍니다." });
+                          Toast({ title: "소수점은 생략해 주시기 바랍니다" });
                           e.preventDefault();
                         }
                       }}
@@ -74,7 +74,7 @@ const SelectSize = () => {
                       onlyNumber
                       onKeyDown={(e) => {
                         if (e.key === ".") {
-                          Toast({ title: "소수점은 생략해 주시기 바랍니다." });
+                          Toast({ title: "소수점은 생략해 주시기 바랍니다" });
                           e.preventDefault();
                         }
                       }}
@@ -114,7 +114,7 @@ const SelectSize = () => {
                       onlyNumber
                       onKeyDown={(e) => {
                         if (e.key === ".") {
-                          Toast({ title: "소수점은 생략해 주시기 바랍니다." });
+                          Toast({ title: "소수점은 생략해 주시기 바랍니다" });
                           e.preventDefault();
                         }
                       }}
@@ -151,7 +151,7 @@ const SelectSize = () => {
                       onlyNumber
                       onKeyDown={(e) => {
                         if (e.key === ".") {
-                          Toast({ title: "소수점은 생략해 주시기 바랍니다." });
+                          Toast({ title: "소수점은 생략해 주시기 바랍니다" });
                           e.preventDefault();
                         }
                       }}
@@ -188,7 +188,7 @@ const SelectSize = () => {
                       onlyNumber
                       onKeyDown={(e) => {
                         if (e.key === ".") {
-                          Toast({ title: "소수점은 생략해 주시기 바랍니다." });
+                          Toast({ title: "소수점은 생략해 주시기 바랍니다" });
                           e.preventDefault();
                         }
                       }}
