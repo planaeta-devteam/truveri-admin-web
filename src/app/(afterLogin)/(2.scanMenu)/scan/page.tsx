@@ -14,7 +14,7 @@ const Scan = (params: Props) => {
   if (!page) redirect("/scan?page=1", "replace" as RedirectType);
   return (
     <PageContainer>
-      <PageTitle title="스캔내역" />
+      <PageTitle title="워터마크 관리" />
       <ScanFilter />
       <ScanList searchParams={searchParams} />
     </PageContainer>
