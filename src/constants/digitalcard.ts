@@ -91,6 +91,7 @@ export const ECHO_NAME = {
   PHOTO: "사진",
   VIDEO: "미디어",
   INSTALLATION: "설치",
+  ANCIENT_ART: "고미술",
 } as const;
 
 export const ART_SIZE_DEFAULT_VALUE: ArtSizeType = {

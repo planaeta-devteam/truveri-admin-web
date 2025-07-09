@@ -126,8 +126,9 @@ const setUpdateListView = ({ field, from, to }: DigitalCardUpdate) => {
 
   if (field === "echoName") {
     from = ECHO_NAME[from as keyof typeof ECHO_NAME];
-    to = ECHO_NAME[from as keyof typeof ECHO_NAME];
+    to = ECHO_NAME[to as keyof typeof ECHO_NAME];
   }
+
   return (
     <li>
       <p className={S["field"]}>{setFieldName(field)}</p>
