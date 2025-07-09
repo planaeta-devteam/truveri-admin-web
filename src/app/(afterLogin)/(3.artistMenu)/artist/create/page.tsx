@@ -4,7 +4,7 @@ import { PageContainer, PageTitle } from "@/app/_components/common";
 const ArtistCreate = () => {
   return (
     <PageContainer>
-      <PageTitle title="아티스트 생성" />
+      <PageTitle title="아티스트 등록" />
       <ArtistRegist type="CREATE" />
     </PageContainer>
   );

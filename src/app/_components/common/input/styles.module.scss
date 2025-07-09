@@ -93,12 +93,12 @@
   border: 1px dashed $--border;
   @include in_1_R;
   @include ellipsis;
-  cursor: pointer;
 
   .preview {
     @include flex($justify: space-between);
 
     > p {
+      cursor: default;
       @include flex($justify: flex-start, $gap: 4px);
     }
 
@@ -135,8 +135,8 @@
   }
 
   &:not(.readOnly):hover {
-    // color: $--primary-600;
     border: 1px dashed $--primary-600;
+    cursor: pointer;
   }
 
   > input[type="file"] {

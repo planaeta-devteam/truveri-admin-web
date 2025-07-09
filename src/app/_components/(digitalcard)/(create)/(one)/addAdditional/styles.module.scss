@@ -33,6 +33,7 @@
 
         .name {
           @include ellipsis;
+          text-align: right;
         }
 
         .type {
@@ -40,5 +41,10 @@
         }
       }
     }
+  }
+
+  .placeholder {
+    margin-bottom: 16px;
+    color: $--gray-400;
   }
 }

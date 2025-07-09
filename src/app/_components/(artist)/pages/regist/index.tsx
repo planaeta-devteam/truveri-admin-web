@@ -522,7 +522,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
               }}
             />
           </LabelWrap>
-          <LabelWrap dir="column" label="SoloExhibitions" full>
+          <LabelWrap dir="column" label="Solo Exhibitions" full>
             <Controller
               name="soloExhibitions"
               render={({ field }) => {
@@ -560,7 +560,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
               }}
             />
           </LabelWrap>
-          <LabelWrap dir="column" label="SelectedExhibitions" full>
+          <LabelWrap dir="column" label="Group Exhibitions" full>
             <Controller
               name="selectedExhibitions"
               render={({ field }) => {
@@ -648,7 +648,9 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                     value={field.value}
                     onChange={(v) => field.onChange(v)}
                     error={fieldState.error?.message}
-                    placeholder={isDetail ? "" : "내용을 입력해 주세요."}
+                    placeholder={
+                      isDetail ? "" : "작가의 주요 소장처를 입력해 주세요"
+                    }
                     readOnly={isDetail}
                   />
                 )

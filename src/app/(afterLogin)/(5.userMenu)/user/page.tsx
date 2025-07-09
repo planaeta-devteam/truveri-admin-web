@@ -18,7 +18,7 @@ const User = async (params: Props) => {
 
   return (
     <PageContainer>
-      <PageTitle title="회원관리" />
+      <PageTitle title="회원 관리" />
       <UserFilter searchParams={params.searchParams} />
       <UserPage searchParams={params.searchParams} />
     </PageContainer>

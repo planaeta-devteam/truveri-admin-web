@@ -60,7 +60,11 @@ const AddStringList = ({ placeholder, setValue }: Props) => {
       </button>
     </div>
   ) : (
-    <Button type="DASHED" text="+" onClick={() => setIsOpen(true)} />
+    <Button
+      type="DASHED"
+      text="+ 작품영상 추가"
+      onClick={() => setIsOpen(true)}
+    />
   );
 };
 

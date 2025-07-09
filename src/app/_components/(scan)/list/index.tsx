@@ -40,7 +40,7 @@ const ScanList = ({ searchParams }: Props) => {
 
   const columns: TableColumnsType<UserScanCardType>[] = [
     {
-      header: "스캔 일시",
+      header: "스캔",
       key: "scannedAt",
       width: "200px",
       render: (_row, index) => {
@@ -53,7 +53,7 @@ const ScanList = ({ searchParams }: Props) => {
       },
     },
     {
-      header: "대표 작품",
+      header: "디지털카드",
       key: "thumbnailImageUrl",
       width: "200px",
       render: (_row, index) => {
@@ -76,7 +76,7 @@ const ScanList = ({ searchParams }: Props) => {
       },
     },
     {
-      header: "디지털카드명",
+      header: "제목",
       key: "title",
       width: "40%",
       render: (_row, index) => {
@@ -84,7 +84,7 @@ const ScanList = ({ searchParams }: Props) => {
       },
     },
     {
-      header: "회원여부",
+      header: "Viewer",
       key: "loginId",
       width: "300px",
       render: (_row, index) => {

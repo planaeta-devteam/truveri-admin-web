@@ -55,6 +55,11 @@ const AddAditional = () => {
             })}
         </ul>
       )}
+      {!fileList.length && (
+        <p className={S["placeholder"]}>
+          대표이미지 외의 추가이미지 업로드가 가능합니다
+        </p>
+      )}
       <Dnd
         accept="image/*"
         // accept="image/*,video/*"
@@ -93,7 +98,7 @@ const AddAditional = () => {
           }
         }}
       >
-        <Button type="DASHED" text="+" onClick={() => {}} />
+        <Button type="DASHED" text="+ 작품이미지 추가" onClick={() => {}} />
       </Dnd>
     </div>
   );

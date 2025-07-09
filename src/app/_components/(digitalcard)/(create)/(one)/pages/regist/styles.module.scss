@@ -103,6 +103,10 @@
       }
     }
 
+    .productYear {
+      @include flex($gap: 20px);
+    }
+
     .contact {
       @include flex;
 
@@ -178,6 +182,10 @@
       &:hover {
         border-color: $--primary-600;
       }
+    }
+
+    .placeholder {
+      color: $--gray-400;
     }
   }
   .handler {
