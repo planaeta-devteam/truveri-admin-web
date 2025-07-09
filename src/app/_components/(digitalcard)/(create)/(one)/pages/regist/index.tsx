@@ -629,7 +629,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                         imgFile as File,
                         {
                           maxSizeMB: 0.08, // 80KB = 0.08MB
-                          maxWidthOrHeight: 600,
+                          maxWidthOrHeight: 300,
                           useWebWorker: true,
                         }
                       );
