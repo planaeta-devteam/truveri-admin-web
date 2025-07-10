@@ -26,7 +26,7 @@ const ZoomThumbnail = ({ img }: Props) => {
             setOpenZoom(true);
           }}
         />
-        <Image src={img as string} alt="작품 대표이미지" fill />
+        <img src={img as string} alt="작품 대표이미지" />
       </li>
     </>
   );
