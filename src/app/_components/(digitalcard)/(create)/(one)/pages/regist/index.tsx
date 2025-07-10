@@ -253,8 +253,10 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                     const compressing = getValues("compressing");
 
                     if (!value) {
-                      if (compressing) {
-                        Toast({ title: "대표이미지를 업로드중입니다" });
+                      if (typeof compressing === "number") {
+                        Toast({
+                          title: `대표이미지를 업로드중입니다 (${compressing}%)`,
+                        });
                       }
                       return "썸네일이미지는 필수입니다.";
                     }

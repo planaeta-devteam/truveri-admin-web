@@ -149,7 +149,6 @@ const AddArtist = ({ onAdd }: Props) => {
 
   useEffect(() => {
     if (visible) {
-      console.log("바뀌는거 아니야 ??");
       setArtist(createInitialState());
     }
   }, [visible]);

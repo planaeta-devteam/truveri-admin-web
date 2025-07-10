@@ -6,7 +6,6 @@ import { arrayMove } from "@dnd-kit/sortable";
 import { useEffect, useState } from "react";
 import DndTable from "../../common/dndTable";
 import { TableColumnsType } from "@/types/table";
-import Image from "next/image";
 import { Modal } from "../../common/modal";
 import { useRouter } from "next/navigation";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -136,13 +135,7 @@ const DndList = () => {
         const thumbnail = _row.thumbnail;
         return thumbnail ? (
           <div className={S["thumbnail"]}>
-            <Image
-              src={thumbnail}
-              alt={_row.bannerTitle}
-              fill
-              style={{ objectFit: "contain" }}
-              sizes={"90px"}
-            />
+            <img src={thumbnail} alt={_row.bannerTitle} sizes="90px" />
           </div>
         ) : (
           "-"

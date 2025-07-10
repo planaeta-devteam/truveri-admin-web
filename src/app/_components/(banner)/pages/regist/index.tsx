@@ -35,6 +35,7 @@ import {
   updateBanner,
 } from "@/service/banner";
 import {
+  checkFileSize,
   extractErrorCode,
   isAcceptedImage,
   isAcceptedVideo,
@@ -364,7 +365,6 @@ const BannerRegist = ({ bannerId, type }: Props) => {
                 if (!isAcceptedImage(value) && !isAcceptedVideo(value)) {
                   return "이미지 또는 영상 파일만 업로드 가능합니다.";
                 }
-
                 return true;
               },
             }}

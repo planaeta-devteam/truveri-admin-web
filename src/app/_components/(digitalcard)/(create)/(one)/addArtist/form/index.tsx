@@ -139,9 +139,6 @@ const AddArtistForm = ({ onAdd, setVisible }: Props) => {
       },
     });
   };
-  useEffect(() => {
-    console.log("마운트 ??", artist);
-  }, []);
 
   return (
     <div className={S["container"]}>

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import S from "./styles.module.scss";
 import { CloseIcon } from "@icons/index";
 import Dnd from "../dnd";
@@ -78,7 +77,7 @@ const DndImgPreview = ({
                 }}
               />
             )}
-            <Image src={img} alt="작품 대표이미지" fill style={{ objectFit }} />
+            <img src={img} alt="작품 대표이미지" style={{ objectFit }} />
           </>
         ) : (
           children
