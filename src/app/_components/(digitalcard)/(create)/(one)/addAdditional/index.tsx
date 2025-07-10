@@ -12,7 +12,9 @@ import { LoadingSpinner } from "@icons/index";
 const AddAditional = () => {
   const [isLoading, setIsLoading] = useState(0);
   const { watch, setValue } = useFormContext<DigitalCardFormType>();
+  const uploading = watch("uploading");
   const fileList = watch("additionalMediaList");
+
   const handleAddingFile = (
     fileList: DigitalCardFormType["additionalMediaList"]
   ) => {
@@ -67,6 +69,7 @@ const AddAditional = () => {
         handleFiles={async (files) => {
           if (!files.length) return;
 
+          setValue("uploading", { ...uploading, additional: true });
           setIsLoading(files.length);
           const fileArray = files.filter((file): file is File => {
             const passedSize = checkFileSize(file.size, 100);
@@ -88,6 +91,7 @@ const AddAditional = () => {
             handleAddingFile([...fileList, ...successfulUploads]);
           }
 
+          setValue("uploading", { ...uploading, additional: false });
           setIsLoading(0);
 
           // 실패한 파일 로깅 또는 알림 (선택)

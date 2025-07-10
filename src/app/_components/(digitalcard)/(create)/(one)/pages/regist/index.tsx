@@ -48,6 +48,8 @@ import Link from "next/link";
 import imageCompression from "browser-image-compression";
 import CheckBox from "@/app/_components/common/checkBox";
 import CompressedThumbnail from "@/app/_components/(digitalcard)/compressedThumbnail";
+import AddWorkProof from "../../addWorkProof";
+import AddInvoice from "../../addInvoice";
 
 interface Props {
   digitalCardId?: number;
@@ -92,7 +94,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
     defaultValues: DIGITALCARD_FORM_DEFAULT_VALUE,
     shouldFocusError: true,
   });
-  const { handleSubmit, control, reset, getValues } = methods;
+  const { handleSubmit, control, reset, getValues, setValue } = methods;
 
   useEffect(() => {
     if (!detailData) return;
@@ -158,7 +160,12 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
       },
       additionalMediaList,
       artWorkVideo: extra.artWorkVideo,
-      compressing: false,
+      uploading: {
+        thumbnail: false,
+        additional: false,
+        workProofFile: false,
+        workIndexImageFile: false,
+      },
       // contactType: extra.contactType || "",
       // contactValue:
       // EMAIL_LIST.findIndex((email) => email.id === extra.contactValue) < 0
@@ -181,6 +188,10 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
   }, [type, detailData]);
 
   const onSubmit: SubmitHandler<DigitalCardFormType> = (data) => {
+    if (Object.values(data.uploading).some(Boolean)) {
+      toastUploadingImg();
+      return;
+    }
     Modal.confirm({
       title: "디지털카드 생성",
       onConfirm: async () => {
@@ -220,6 +231,11 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
     if (!digitalCardId) throw Error(`id값 없음 = ${digitalCardId}`);
     if (!data.artType) throw Error(`artType = ${data.artType}`);
 
+    if (Object.values(data.uploading).some(Boolean)) {
+      toastUploadingImg();
+      return;
+    }
+
     try {
       const newData = buildDigitalCardPayload(data, {
         mode: "modify",
@@ -236,6 +252,11 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
       console.error(":: CUSTOM_ERROR :: 디지털카드 수정\n" + err);
     }
   };
+
+  const toastUploadingImg = () =>
+    Toast({
+      title: `파일을 업로드중입니다`,
+    });
   return (
     <FormProvider {...methods}>
       <form
@@ -250,13 +271,12 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                 control={control}
                 rules={{
                   validate: (value) => {
-                    const compressing = getValues("compressing");
+                    const uploading = getValues("uploading");
 
                     if (!value) {
-                      if (typeof compressing === "number") {
-                        Toast({
-                          title: `대표이미지를 업로드중입니다 (${compressing}%)`,
-                        });
+                      if (uploading.thumbnail) {
+                        toastUploadingImg();
+                        return false;
                       }
                       return "썸네일이미지는 필수입니다.";
                     }
@@ -540,63 +560,15 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
           <LabelWrap label="Authenticity Guarantee" dir="column">
             <Controller
               name="workProofFile"
-              render={({ field }) => {
-                const file =
-                  field.value as DigitalCardFormType["workProofFile"];
-                return (
-                  <FileInput
-                    {...field}
-                    id={field.name}
-                    value={file?.name || ""}
-                    accept="image/*"
-                    placeholder="작품보증서, 작가확인서 업로드가 가능합니다"
-                    readOnly={isDetail}
-                    onDelete={() => field.onChange(null)}
-                    onChange={async (imgFile) => {
-                      const fileData = await getNameUrlForUploadFile(
-                        imgFile as File
-                      );
-                      field.onChange(fileData);
-                    }}
-                  />
-                );
+              render={() => {
+                return <AddWorkProof readonly={isDetail} />;
               }}
             />
           </LabelWrap>
           <LabelWrap label="Artwork Invoice" dir="column">
             <Controller
               name="workIndexImageFile"
-              render={({ field }) => {
-                const file =
-                  field.value as DigitalCardFormType["workIndexImageFile"];
-                return (
-                  <FileInput
-                    {...field}
-                    id={field.name}
-                    value={file?.name || ""}
-                    accept="image/*"
-                    placeholder="작품 인보이스 업로드가 가능합니다"
-                    readOnly={isDetail}
-                    onDelete={() => field.onChange(null)}
-                    onChange={async (imgFile) => {
-                      const compressedFile = await imageCompression(
-                        imgFile as File,
-                        {
-                          maxSizeMB: 0.08, // 80KB = 0.08MB
-                          maxWidthOrHeight: 300,
-                          useWebWorker: true,
-                        }
-                      );
-
-                      const fileData = await getNameUrlForUploadFile(
-                        compressedFile
-                      );
-
-                      field.onChange(fileData);
-                    }}
-                  />
-                );
-              }}
+              render={() => <AddInvoice readonly={isDetail} />}
             />
           </LabelWrap>
           {/* <LabelWrap label="Contact" dir="column">

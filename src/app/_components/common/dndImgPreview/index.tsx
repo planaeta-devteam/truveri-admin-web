@@ -1,7 +1,7 @@
 "use client";
 
 import S from "./styles.module.scss";
-import { CloseIcon } from "@icons/index";
+import { CloseIcon, LoadingSpinner } from "@icons/index";
 import Dnd from "../dnd";
 import { PropsWithChildren, useState } from "react";
 import ImageZoom from "../../(digitalcard)/zoom";
@@ -13,6 +13,7 @@ interface Props extends PropsWithChildren {
   setFile?: (file: File) => void;
   onDelete?: () => void;
   readonly?: boolean;
+  isLoading?: boolean;
   error?: boolean;
 }
 const DndImgPreview = ({
@@ -23,6 +24,7 @@ const DndImgPreview = ({
   onDelete,
   readonly,
   children,
+  isLoading,
   error,
 }: Props) => {
   const [openZoom, setOpenZoom] = useState(false);
@@ -53,7 +55,9 @@ const DndImgPreview = ({
         handleFiles={handleFiles}
         readonly={readonly}
       >
-        {img ? (
+        {isLoading ? (
+          <LoadingSpinner />
+        ) : img ? (
           <>
             {!readonly && (
               <button

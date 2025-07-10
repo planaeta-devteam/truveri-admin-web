@@ -1,5 +1,6 @@
 .wrap {
   position: relative;
+  @include flex;
   width: 400px;
   height: 400px;
   border: 1px dashed $--border;

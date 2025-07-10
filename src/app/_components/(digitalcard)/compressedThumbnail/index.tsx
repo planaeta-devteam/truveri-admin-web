@@ -5,24 +5,20 @@ import { getNameUrlForUploadFile } from "@/service/photocard";
 import { EmptyPhotoIcon, LoadingSpinner, UploadIcon } from "@icons/index";
 import S from "./styles.module.scss";
 import { useEffect, useState } from "react";
-import { Toast } from "../../common";
 import { checkFileSize } from "@/utils/handler";
 
 interface Props {
   readonly?: boolean;
 }
 const CompressedThumbnail = ({ readonly }: Props) => {
-  const [isLoading, setIsLoading] = useState<number | null>(null);
-  const { getValues, clearErrors, setValue, control } = useFormContext();
+  const [isLoading, setIsLoading] = useState(false);
+  const { getValues, clearErrors, setValue, watch, control } = useFormContext();
+  const uploading = watch("uploading");
   const thumbnailImg = getValues("thumbnailImageFile");
   const { fieldState } = useController({
     name: "thumbnailImageFile",
     control,
   });
-
-  useEffect(() => {
-    setValue("compressing", isLoading);
-  }, [isLoading]);
 
   return (
     <DndImgPreview
@@ -31,12 +27,11 @@ const CompressedThumbnail = ({ readonly }: Props) => {
         if (!passedSize) return;
 
         try {
-          setIsLoading(0);
+          setIsLoading(true);
+          setValue("uploading", { ...uploading, thumbnail: true });
           const compressedFile = await imageCompression(imgFile, {
             maxSizeMB: 5,
             useWebWorker: true,
-            onProgress: (progress) =>
-              setIsLoading(progress === 100 ? 99 : progress),
           });
 
           const [originFileData, compressedFileData] = await Promise.all([
@@ -49,13 +44,15 @@ const CompressedThumbnail = ({ readonly }: Props) => {
         } catch (err) {
           console.log("-- compression 에러 ::", err);
         } finally {
-          setIsLoading(null);
+          setIsLoading(false);
+          setValue("uploading", { ...uploading, thumbnail: false });
         }
       }}
       zoomImg={thumbnailImg?.url}
       img={thumbnailImg?.url}
       onDelete={() => setValue("thumbnailImageFile", null)}
       readonly={readonly || typeof isLoading === "number"}
+      isLoading={isLoading}
       error={!!fieldState.error?.message}
     >
       <div className={S["thumbnailEmpty"]}>
@@ -64,8 +61,6 @@ const CompressedThumbnail = ({ readonly }: Props) => {
             <EmptyPhotoIcon width={120} height={120} />
             <p>등록된 이미지가 없습니다.</p>
           </>
-        ) : isLoading ? (
-          <LoadingSpinner />
         ) : (
           <>
             <UploadIcon width={60} height={60} />
