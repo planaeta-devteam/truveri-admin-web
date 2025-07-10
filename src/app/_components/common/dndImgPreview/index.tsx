@@ -8,17 +8,16 @@ import { PropsWithChildren, useState } from "react";
 import ImageZoom from "../../(digitalcard)/zoom";
 
 interface Props extends PropsWithChildren {
-  originImg?: string;
+  zoomImg?: string;
   img?: string;
   objectFit?: "cover" | "contain";
-  setFile: (file: File) => void;
-  onDelete: () => void;
+  setFile?: (file: File) => void;
+  onDelete?: () => void;
   readonly?: boolean;
   error?: boolean;
-  zoom?: boolean;
 }
 const DndImgPreview = ({
-  originImg,
+  zoomImg,
   img,
   objectFit = "contain",
   setFile,
@@ -26,22 +25,23 @@ const DndImgPreview = ({
   readonly,
   children,
   error,
-  zoom,
 }: Props) => {
   const [openZoom, setOpenZoom] = useState(false);
 
   const handleFiles = (files: File[]) => {
     const file = Array.from(files)[0];
-    setFile(file);
+    setFile && setFile(file);
   };
+
+  const isZoom = !!zoomImg;
 
   return (
     <>
-      {zoom && img && (
+      {isZoom && (
         <ImageZoom
           openZoom={openZoom}
           zoomOut={() => setOpenZoom(false)}
-          img={img}
+          img={zoomImg}
         />
       )}
 
@@ -62,13 +62,13 @@ const DndImgPreview = ({
                 onClick={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
-                  onDelete();
+                  onDelete && onDelete();
                 }}
               >
                 <CloseIcon />
               </button>
             )}
-            {readonly && zoom && (
+            {readonly && isZoom && (
               <div
                 className={S["zoom-target"]}
                 onClick={(e) => {
@@ -78,12 +78,7 @@ const DndImgPreview = ({
                 }}
               />
             )}
-            <Image
-              src={originImg || img}
-              alt="작품 대표이미지"
-              fill
-              style={{ objectFit }}
-            />
+            <Image src={img} alt="작품 대표이미지" fill style={{ objectFit }} />
           </>
         ) : (
           children

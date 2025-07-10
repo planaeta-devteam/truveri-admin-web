@@ -55,6 +55,7 @@ export type DigitalCardFormType = {
   artWorkVideo: string[];
   workProofFile: UploadedFileType | null;
   workIndexImageFile: UploadedFileType | null;
+  compressing: boolean;
   // contactType: string;
   // contactValue: { id: string; name: string } | null; // @ 뒤에
   // price: {

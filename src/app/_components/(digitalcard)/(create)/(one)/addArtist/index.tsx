@@ -55,8 +55,6 @@ const AddArtist = ({ onAdd }: Props) => {
     createInitialState()
   );
 
-  console.log("---artist ::", artist);
-
   const queryClient = getQueryClient();
 
   const { mutate: artistMutate } = useMutation({
