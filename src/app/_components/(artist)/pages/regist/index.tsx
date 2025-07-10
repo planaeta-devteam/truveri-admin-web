@@ -48,7 +48,7 @@ import AddYearTitleLinkList from "@/app/_components/common/addYearTitleLinkList"
 import AddRangeTitleList from "@/app/_components/common/addRangeTitleList";
 import AddYearTitleList from "@/app/_components/common/addYearTitleList";
 import EmptyText from "@/app/_components/common/emptyText";
-import { parseJSONString, setJSONString } from "@/utils/handler";
+import { checkFileSize, parseJSONString, setJSONString } from "@/utils/handler";
 import { setProtocol } from "@/utils/format";
 
 interface Props {
@@ -302,7 +302,11 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                         : URL.createObjectURL(img)
                     }
                     onDelete={() => field.onChange(null)}
-                    setFile={field.onChange}
+                    setFile={(file) => {
+                      const passedSize = checkFileSize(file.size, 100);
+                      if (!passedSize) return;
+                      field.onChange(file);
+                    }}
                     readonly={isDetail}
                     error={!!fieldState.error?.message}
                   >

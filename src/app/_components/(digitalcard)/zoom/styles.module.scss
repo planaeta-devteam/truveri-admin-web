@@ -19,6 +19,11 @@
     position: relative;
     width: 90dvw;
     height: 90dvh;
+
+    > img {
+      width: 100%;
+      height: 100%;
+    }
   }
 
   &-dimm {

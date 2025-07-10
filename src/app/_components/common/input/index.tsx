@@ -11,6 +11,7 @@ import { forwardRef, useRef } from "react";
 import Calendar from "../calender";
 import { CloseIcon, FileIcon, UploadIcon } from "@icons/index";
 import Dnd from "../dnd";
+import { checkFileSize, isAcceptedImage } from "@/utils/handler";
 
 export const TextInput = forwardRef<HTMLInputElement, BaseInputProps>(
   (
@@ -229,7 +230,14 @@ export const FileInput = forwardRef<
     ref
   ) => {
     const handleChange = (files: File[]) => {
-      onChange(multiple ? files : files[0]);
+      const filterFiles = files.filter((file) => {
+        if (!isAcceptedImage(file)) return true;
+        const passedSize = checkFileSize(file.size, 100);
+        return passedSize;
+      });
+      if (!filterFiles.length) return;
+
+      onChange(multiple ? filterFiles : filterFiles[0]);
     };
 
     const isFile =

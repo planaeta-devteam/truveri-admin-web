@@ -12,7 +12,6 @@ import { UserScanCardType, getScanList } from "@/service/scan";
 import { PageSearchParams } from "@/types/params";
 import { formatDateTime, getQueryObjectFromSearchParams } from "@/utils/format";
 import useDataPageLoading from "@/hooks/useDataPageLoading";
-import Image from "next/image";
 
 interface Props {
   searchParams: PageSearchParams;
@@ -63,10 +62,9 @@ const ScanList = ({ searchParams }: Props) => {
               <span className={S["thumbnail-delete"]}>삭제된 디지털카드</span>
             ) : (
               <div className={S["thumbnail"]}>
-                <Image
+                <img
                   src={_row.thumbnailImageUrl}
                   alt="thumbnail"
-                  fill
                   sizes="120px"
                 />
               </div>

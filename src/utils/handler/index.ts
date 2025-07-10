@@ -2,6 +2,7 @@ import { IMAGE_EXTENSION_REGEX, VIDEO_EXTENSION_REGEX } from "@/constants/form";
 import { uploadBannerFile } from "@/service/banner";
 import { getServerCookie } from "../serverCookie";
 import { MENU_LIST } from "@/constants/menu";
+import { Toast } from "@/app/_components/common";
 
 export const getAdminLevelFilterMenu = async () => {
   const auth = await getServerCookie("auth");
@@ -198,3 +199,23 @@ export function debounce<T extends (...args: any[]) => void>(
     }, delay);
   };
 }
+
+/**
+ * 파일 용량 제한
+ * @param fileSize file의 size
+ * @param maxMb MB
+ * @param errMsg 토스트로 보여줄 메세지
+ * @returns
+ */
+export const checkFileSize = (
+  fileSize: number,
+  maxMb: number,
+  errMsg?: string
+) => {
+  if (fileSize > maxMb * 1024 * 1024) {
+    Toast({ title: errMsg || `${maxMb}MB 초과하는 파일은 업로드 불가합니다` });
+    return false;
+  }
+
+  return true;
+};

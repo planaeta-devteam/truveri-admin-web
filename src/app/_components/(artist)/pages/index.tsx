@@ -8,7 +8,6 @@ import { Table } from "../../common";
 import S from "./styles.module.scss";
 import { useRouter } from "next/navigation";
 import useDataPageLoading from "@/hooks/useDataPageLoading";
-import Image from "next/image";
 import { EmptyPhotoIcon } from "@icons/index";
 
 const ArtistList = () => {
@@ -45,12 +44,7 @@ const ArtistList = () => {
       render: (_row, index) => {
         return (
           <div className={S["artistPhoto"]}>
-            <Image
-              src={_row.artistPhoto!}
-              alt="artist photo"
-              sizes="200px"
-              fill
-            />
+            <img src={_row.artistPhoto!} alt="artist photo" sizes="200px" />
           </div>
         );
       },
