@@ -126,5 +126,10 @@ export const DIGITALCARD_FORM_DEFAULT_VALUE = {
   provenance: [],
   contactType: "",
   contactValue: SELECT_SELF_WORD_OPTION, // @ 뒤에
-  compressing: false,
+  uploading: {
+    thumbnail: false,
+    additional: false,
+    workProofFile: false,
+    workIndexImageFile: false,
+  },
 };
