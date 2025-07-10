@@ -1,9 +1,13 @@
 .thumbnail {
   position: relative;
   width: 404px;
+  height: 404px;
   aspect-ratio: 1/1;
   border: 1px solid $--border-300;
   img {
+    // position: absolute;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
     background-color: $--gray-50;
   }

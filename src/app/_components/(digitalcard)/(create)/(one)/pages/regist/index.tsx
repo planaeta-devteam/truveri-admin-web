@@ -506,7 +506,8 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
               rules={{
                 validate: (value) => {
                   if (!value) return "년도는 필수입니다.";
-                  if (value.length < 4) return "YYYY형식에 맞지않습니다.";
+                  if (4 < value.length)
+                    return "년도는 최대 4글자까지 가능합니다";
                   return true;
                 },
               }}
