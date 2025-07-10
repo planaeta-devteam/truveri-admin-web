@@ -5,31 +5,23 @@ import {
   FileInput,
   LabelWrap,
   Modal,
-  SelectBox,
   TextInput,
+  Toast,
 } from "@/app/_components/common";
 import {
   ART_SIZE_DEFAULT_VALUE,
   DIGITALCARD_FORM_DEFAULT_VALUE,
   ECHO_NAME,
 } from "@/constants/digitalcard";
-import { DigitalCardFormType, UploadedFileType } from "@/types/form";
+import { DigitalCardFormType } from "@/types/form";
 import {
   Controller,
   FormProvider,
   SubmitHandler,
   useForm,
-  useFormContext,
 } from "react-hook-form";
 import S from "./styles.module.scss";
-import {
-  CloseIcon,
-  DeleteIcon,
-  EmptyPhotoIcon,
-  LinkIcon,
-  UploadIcon,
-} from "@icons/index";
-import DndImgPreview from "../../../../../common/dndImgPreview";
+import { CloseIcon, DeleteIcon, LinkIcon } from "@icons/index";
 import SearchArtist from "../../searchArtist";
 import SelectSize from "../../selectSize";
 import { parseJwt } from "@/utils/handler";
@@ -55,6 +47,7 @@ import AddStringList from "@/app/_components/common/addStringList";
 import Link from "next/link";
 import imageCompression from "browser-image-compression";
 import CheckBox from "@/app/_components/common/checkBox";
+import CompressedThumbnail from "@/app/_components/(digitalcard)/compressedThumbnail";
 
 interface Props {
   digitalCardId?: number;
@@ -99,7 +92,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
     defaultValues: DIGITALCARD_FORM_DEFAULT_VALUE,
     shouldFocusError: true,
   });
-  const { handleSubmit, control, reset } = methods;
+  const { handleSubmit, control, reset, getValues } = methods;
 
   useEffect(() => {
     if (!detailData) return;
@@ -165,6 +158,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
       },
       additionalMediaList,
       artWorkVideo: extra.artWorkVideo,
+      compressing: false,
       // contactType: extra.contactType || "",
       // contactValue:
       // EMAIL_LIST.findIndex((email) => email.id === extra.contactValue) < 0
@@ -256,61 +250,18 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                 control={control}
                 rules={{
                   validate: (value) => {
+                    const compressing = getValues("compressing");
+
                     if (!value) {
+                      if (compressing) {
+                        Toast({ title: "대표이미지를 업로드중입니다" });
+                      }
                       return "썸네일이미지는 필수입니다.";
                     }
                     return true;
                   },
                 }}
-                render={({ field, fieldState }) => {
-                  const imgFile = field.value as UploadedFileType | null;
-                  const { setValue, getValues } = useFormContext();
-
-                  return (
-                    <DndImgPreview
-                      setFile={async (imgFile) => {
-                        const compressedFile = await imageCompression(imgFile, {
-                          maxSizeMB: 1, // 80KB = 0.08MB
-                          maxWidthOrHeight: 1024, // 필요 시 크기도 제한
-                          useWebWorker: true,
-                        });
-
-                        const [originFileData, compressedFileData] =
-                          await Promise.all([
-                            getNameUrlForUploadFile(imgFile),
-                            getNameUrlForUploadFile(compressedFile),
-                          ]);
-
-                        field.onChange(compressedFileData);
-                        setValue("originalImageUrl", originFileData.url);
-                      }}
-                      originImg={getValues("originalImageUrl")}
-                      img={imgFile?.url}
-                      onDelete={() => field.onChange(null)}
-                      readonly={isDetail}
-                      zoom
-                      error={!!fieldState.error?.message}
-                    >
-                      <div className={S["thumbnailEmpty"]}>
-                        {isDetail ? (
-                          <>
-                            <EmptyPhotoIcon width={120} height={120} />
-                            <p>등록된 이미지가 없습니다.</p>
-                          </>
-                        ) : (
-                          <>
-                            <UploadIcon width={60} height={60} />
-                            <p>
-                              이곳을 클릭하거나, 드래그 하여
-                              <br />
-                              작품의 대표이미지를 업로드 해주세요
-                            </p>
-                          </>
-                        )}
-                      </div>
-                    </DndImgPreview>
-                  );
-                }}
+                render={() => <CompressedThumbnail readonly={isDetail} />}
               />
             </LabelWrap>
           </div>

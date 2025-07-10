@@ -25,6 +25,7 @@
 
       p {
         @include B-3-R;
+        word-break: break-all;
 
         &.list:not(:first-child) {
           margin-top: 6px;

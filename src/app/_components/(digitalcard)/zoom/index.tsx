@@ -19,7 +19,7 @@ const ImageZoom = ({
       <>
         <div className={S["zoom"]} onClick={zoomOut}>
           <div className={S["zoom-modal"]}>
-            <img src={img} alt="작품 대표이미지" style={{ objectFit }} />
+            <Image src={img} alt="작품 대표이미지" fill style={{ objectFit }} />
           </div>
         </div>
         <div className={S["zoom-dimm"]} onClick={zoomOut} />
