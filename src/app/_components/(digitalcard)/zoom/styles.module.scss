@@ -19,10 +19,10 @@
     position: relative;
     width: 90dvw;
     height: 90dvh;
-    margin: auto;
 
     > img {
-      width: fit-content;
+      width: 100%;
+      height: 100%;
     }
   }
 
