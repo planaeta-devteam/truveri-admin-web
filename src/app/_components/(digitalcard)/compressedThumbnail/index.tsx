@@ -2,16 +2,14 @@ import imageCompression from "browser-image-compression";
 import DndImgPreview from "../../common/dndImgPreview";
 import { useController, useFormContext } from "react-hook-form";
 import { getNameUrlForUploadFile } from "@/service/photocard";
-import { EmptyPhotoIcon, LoadingSpinner, UploadIcon } from "@icons/index";
+import { EmptyPhotoIcon, UploadIcon } from "@icons/index";
 import S from "./styles.module.scss";
-import { useEffect, useState } from "react";
 import { checkFileSize } from "@/utils/handler";
 
 interface Props {
   readonly?: boolean;
 }
 const CompressedThumbnail = ({ readonly }: Props) => {
-  const [isLoading, setIsLoading] = useState(false);
   const { getValues, clearErrors, setValue, watch, control } = useFormContext();
   const uploading = watch("uploading");
   const thumbnailImg = getValues("thumbnailImageFile");
@@ -20,6 +18,8 @@ const CompressedThumbnail = ({ readonly }: Props) => {
     control,
   });
 
+  const isLoading = uploading.thumbnail;
+
   return (
     <DndImgPreview
       setFile={async (imgFile) => {
@@ -27,7 +27,6 @@ const CompressedThumbnail = ({ readonly }: Props) => {
         if (!passedSize) return;
 
         try {
-          setIsLoading(true);
           setValue("uploading", { ...uploading, thumbnail: true });
           const compressedFile = await imageCompression(imgFile, {
             maxSizeMB: 5,
@@ -44,14 +43,13 @@ const CompressedThumbnail = ({ readonly }: Props) => {
         } catch (err) {
           console.log("-- compression 에러 ::", err);
         } finally {
-          setIsLoading(false);
           setValue("uploading", { ...uploading, thumbnail: false });
         }
       }}
       zoomImg={thumbnailImg?.url}
       img={thumbnailImg?.url}
       onDelete={() => setValue("thumbnailImageFile", null)}
-      readonly={readonly || typeof isLoading === "number"}
+      readonly={readonly || isLoading}
       isLoading={isLoading}
       error={!!fieldState.error?.message}
     >
