@@ -1,5 +1,5 @@
 import S from "./styles.module.scss";
-import { TextInput } from "@/app/_components/common";
+import { TextInput, Toast } from "@/app/_components/common";
 import { ArtSizeType } from "@/types/form";
 import { Controller, useFormContext } from "react-hook-form";
 
@@ -35,6 +35,12 @@ const SelectSize = () => {
                       {...field}
                       className={S["input-item"]}
                       onlyNumber
+                      onKeyDown={(e) => {
+                        if (e.key === ".") {
+                          Toast({ title: "소수점은 생략해 주시기 바랍니다" });
+                          e.preventDefault();
+                        }
+                      }}
                       error={
                         fieldState.error?.message
                           ? "가로 사이즈는 필수입니다."
@@ -66,6 +72,12 @@ const SelectSize = () => {
                       {...field}
                       className={S["input-item"]}
                       onlyNumber
+                      onKeyDown={(e) => {
+                        if (e.key === ".") {
+                          Toast({ title: "소수점은 생략해 주시기 바랍니다" });
+                          e.preventDefault();
+                        }
+                      }}
                       error={
                         fieldState.error?.message
                           ? "세로 사이즈는 필수입니다."
@@ -100,6 +112,12 @@ const SelectSize = () => {
                       {...field}
                       className={S["input-item"]}
                       onlyNumber
+                      onKeyDown={(e) => {
+                        if (e.key === ".") {
+                          Toast({ title: "소수점은 생략해 주시기 바랍니다" });
+                          e.preventDefault();
+                        }
+                      }}
                       error={
                         fieldState.error?.message
                           ? "가로 사이즈는 필수입니다."
@@ -131,6 +149,12 @@ const SelectSize = () => {
                       {...field}
                       className={S["input-item"]}
                       onlyNumber
+                      onKeyDown={(e) => {
+                        if (e.key === ".") {
+                          Toast({ title: "소수점은 생략해 주시기 바랍니다" });
+                          e.preventDefault();
+                        }
+                      }}
                       error={
                         fieldState.error?.message
                           ? "세로 사이즈는 필수입니다."
@@ -162,6 +186,12 @@ const SelectSize = () => {
                       {...field}
                       className={S["input-item"]}
                       onlyNumber
+                      onKeyDown={(e) => {
+                        if (e.key === ".") {
+                          Toast({ title: "소수점은 생략해 주시기 바랍니다" });
+                          e.preventDefault();
+                        }
+                      }}
                       error={
                         fieldState.error?.message
                           ? "높이 사이즈는 필수입니다."
@@ -188,7 +218,6 @@ const SelectSize = () => {
               },
             }}
             render={({ field, fieldState }) => {
-              const sizeEtc = field.value;
               return (
                 <TextInput
                   {...field}

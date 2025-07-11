@@ -52,7 +52,7 @@ const SearchArtist = ({ selectedIds, onSelected }: Props) => {
           <input
             ref={inputRef}
             type="text"
-            placeholder="작가명을 검색해 주세요."
+            placeholder="작가명을 검색해 주세요"
             onKeyDown={(e) => {
               if (e.key === "Enter") {
                 e.preventDefault();
@@ -94,7 +94,7 @@ const SearchArtist = ({ selectedIds, onSelected }: Props) => {
                         handleSelected(artist);
                       }}
                     >
-                      추가
+                      선택
                     </button>
                   )}
                 </li>
@@ -110,8 +110,8 @@ const SearchArtist = ({ selectedIds, onSelected }: Props) => {
         <>
           {searchName && (
             <div className={S["noData"]}>
-              <p className={S["noData-title"]}>검색 하신 작가가 없습니다.</p>
-              <p className={S["noData-desc"]}>New Artist를 생성해주세요.</p>
+              <p className={S["noData-title"]}>검색 하신 작가가 없습니다</p>
+              <p className={S["noData-desc"]}>New Artist를 생성해주세요</p>
             </div>
           )}
           <AddArtist onAdd={handleSelected} />

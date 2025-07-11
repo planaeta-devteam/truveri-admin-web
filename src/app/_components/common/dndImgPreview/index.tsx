@@ -1,45 +1,48 @@
 "use client";
 
-import Image from "next/image";
 import S from "./styles.module.scss";
-import { CloseIcon } from "@icons/index";
+import { CloseIcon, LoadingSpinner } from "@icons/index";
 import Dnd from "../dnd";
 import { PropsWithChildren, useState } from "react";
 import ImageZoom from "../../(digitalcard)/zoom";
 
 interface Props extends PropsWithChildren {
+  zoomImg?: string;
   img?: string;
   objectFit?: "cover" | "contain";
-  setFile: (file: File) => void;
-  onDelete: () => void;
+  setFile?: (file: File) => void;
+  onDelete?: () => void;
   readonly?: boolean;
+  isLoading?: boolean;
   error?: boolean;
-  zoom?: boolean;
 }
 const DndImgPreview = ({
+  zoomImg,
   img,
   objectFit = "contain",
   setFile,
   onDelete,
   readonly,
   children,
+  isLoading,
   error,
-  zoom,
 }: Props) => {
   const [openZoom, setOpenZoom] = useState(false);
 
   const handleFiles = (files: File[]) => {
     const file = Array.from(files)[0];
-    setFile(file);
+    setFile && setFile(file);
   };
+
+  const isZoom = !!zoomImg;
 
   return (
     <>
-      {zoom && img && (
+      {isZoom && (
         <ImageZoom
           openZoom={openZoom}
           zoomOut={() => setOpenZoom(false)}
-          img={img}
+          img={zoomImg}
         />
       )}
 
@@ -52,7 +55,9 @@ const DndImgPreview = ({
         handleFiles={handleFiles}
         readonly={readonly}
       >
-        {img ? (
+        {isLoading ? (
+          <LoadingSpinner />
+        ) : img ? (
           <>
             {!readonly && (
               <button
@@ -60,13 +65,13 @@ const DndImgPreview = ({
                 onClick={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
-                  onDelete();
+                  onDelete && onDelete();
                 }}
               >
                 <CloseIcon />
               </button>
             )}
-            {zoom && (
+            {readonly && isZoom && (
               <div
                 className={S["zoom-target"]}
                 onClick={(e) => {
@@ -76,7 +81,7 @@ const DndImgPreview = ({
                 }}
               />
             )}
-            <Image src={img} alt="작품 대표이미지" fill style={{ objectFit }} />
+            <img src={img} alt="작품 대표이미지" style={{ objectFit }} />
           </>
         ) : (
           children

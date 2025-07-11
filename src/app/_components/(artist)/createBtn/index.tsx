@@ -8,7 +8,7 @@ const CreateBtn = () => {
   return (
     <Button
       type="LINE"
-      text="아티스트 생성"
+      text="아티스트 등록"
       width="160px"
       onClick={() => router.push("/artist/create")}
     />

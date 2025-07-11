@@ -92,7 +92,7 @@ const ScanFilter = ({ searchParams }: Props) => {
             render={({ field }) => (
               <TextInput
                 value={field.value}
-                placeholder="검색어를 입력해 주세요."
+                placeholder="검색어를 입력해 주세요"
                 onChange={field.onChange}
               />
             )}

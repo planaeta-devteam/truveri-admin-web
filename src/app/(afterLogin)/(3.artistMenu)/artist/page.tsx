@@ -5,7 +5,7 @@ import { PageContainer, PageTitle } from "@/app/_components/common";
 const Artist = () => {
   return (
     <PageContainer>
-      <PageTitle title="아티스트관리">
+      <PageTitle title="아티스트 관리">
         <CreateBtn />
       </PageTitle>
       <ArtistList />

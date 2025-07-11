@@ -17,7 +17,6 @@ import {
 import { PageSearchParams } from "@/types/params";
 import { formatDateTime } from "@/utils/format";
 import useDataPageLoading from "@/hooks/useDataPageLoading";
-import Image from "next/image";
 import S from "./styles.module.scss";
 
 const CardTable = () => {
@@ -68,10 +67,9 @@ const CardTable = () => {
               <span className={S["thumbnail-delete"]}>삭제된 디지털카드</span>
             ) : (
               <div className={S["thumbnail"]}>
-                <Image
+                <img
                   src={_row.thumbnailImageUrl}
                   alt="thumbnail"
-                  fill
                   sizes="120px"
                 />
               </div>

@@ -15,27 +15,27 @@ interface MENU_ITEM {
 export const MENU_LIST: MENU_ITEM[] = [
   {
     id: "digital_card",
-    title: "디지털카드 현황",
+    title: "디지털카드 관리",
     path: "/digitalcard",
     level: ["admin"],
   },
   {
     id: "scan",
-    title: "스캔내역",
+    title: "워터마크 관리",
     path: "/scan",
     level: ["admin"],
   },
-  { id: "artist", title: "아티스트관리", path: "/artist", level: ["admin"] },
+  { id: "artist", title: "아티스트 관리", path: "/artist", level: ["admin"] },
   {
-    id: "banner",
-    title: "배너관리",
-    path: "/banner",
+    id: "user",
+    title: "회원 관리",
+    path: "/user",
     level: [],
   },
   {
-    id: "user",
-    title: "회원관리",
-    path: "/user",
+    id: "banner",
+    title: "배너 관리",
+    path: "/banner",
     level: [],
   },
 ];

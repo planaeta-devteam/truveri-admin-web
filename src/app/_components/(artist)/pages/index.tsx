@@ -8,7 +8,6 @@ import { Table } from "../../common";
 import S from "./styles.module.scss";
 import { useRouter } from "next/navigation";
 import useDataPageLoading from "@/hooks/useDataPageLoading";
-import Image from "next/image";
 import { EmptyPhotoIcon } from "@icons/index";
 
 const ArtistList = () => {
@@ -26,7 +25,7 @@ const ArtistList = () => {
 
   const columns: TableColumnsType<ArtistItemType>[] = [
     {
-      header: "이름",
+      header: "Artist",
       key: "name",
       width: "300px",
       render: (_row, index) => {
@@ -34,7 +33,7 @@ const ArtistList = () => {
       },
     },
     {
-      header: "이미지",
+      header: "Artist Photo",
       key: "artistPhoto",
       width: "200px",
       customEmptyValue: (
@@ -45,26 +44,13 @@ const ArtistList = () => {
       render: (_row, index) => {
         return (
           <div className={S["artistPhoto"]}>
-            <Image
-              src={_row.artistPhoto!}
-              alt="artist photo"
-              sizes="200px"
-              fill
-            />
+            <img src={_row.artistPhoto!} alt="artist photo" sizes="200px" />
           </div>
         );
       },
     },
     {
-      header: "국적",
-      key: "nationality",
-      width: "300px",
-      render: (_row, index) => {
-        return <span>{_row.nationality}</span>;
-      },
-    },
-    {
-      header: "생몰연도",
+      header: "Date of Birth",
       key: "birthDate",
       width: "300px",
       render: (_row, index) => {
@@ -73,6 +59,14 @@ const ArtistList = () => {
             {_row.birthDate}~{_row.deathDate}
           </>
         );
+      },
+    },
+    {
+      header: "Nationality",
+      key: "nationality",
+      width: "300px",
+      render: (_row, index) => {
+        return <span>{_row.nationality}</span>;
       },
     },
   ];

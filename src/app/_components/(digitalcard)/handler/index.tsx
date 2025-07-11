@@ -11,7 +11,7 @@ const CreateHandler = () => {
       <Button
         width="200px"
         type="LINE"
-        text="디지털카드 등록"
+        text="디지털카드 생성"
         onClick={() => router.push("/digitalcard/create-one")}
       />
       {/* <Button

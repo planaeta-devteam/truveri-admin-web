@@ -1,14 +1,13 @@
 "use client";
 
 import S from "./styles.module.scss";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import APIS from "@/utils/apis";
 import {
   GetDigitalCardDetailType,
   deleteDigitalCard,
   getDigitalCardDetail,
 } from "@/service/photocard";
-import Image from "next/image";
 import { formatDateTime } from "@/utils/format";
 import React from "react";
 import useDataPageLoading from "@/hooks/useDataPageLoading";
@@ -20,7 +19,7 @@ import {
 } from "@/constants/digitalcard";
 import { Button, Modal } from "@/app/_components/common";
 import { useRouter } from "next/navigation";
-import ZoomThumbnail from "../zoomThumbnail";
+import DndImgPreview from "@/app/_components/common/dndImgPreview";
 
 interface Props {
   id: number;
@@ -69,7 +68,8 @@ const DetailInfo = ({ id }: Props) => {
     }
 
     if (key === "thumbnailImageUrl") {
-      return <ZoomThumbnail img={val as string} />;
+      const img = val as string;
+      return <DndImgPreview zoomImg={img} img={img} readonly />;
     }
 
     if (key === "title") {

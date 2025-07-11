@@ -48,7 +48,7 @@ import AddYearTitleLinkList from "@/app/_components/common/addYearTitleLinkList"
 import AddRangeTitleList from "@/app/_components/common/addRangeTitleList";
 import AddYearTitleList from "@/app/_components/common/addYearTitleList";
 import EmptyText from "@/app/_components/common/emptyText";
-import { parseJSONString, setJSONString } from "@/utils/handler";
+import { checkFileSize, parseJSONString, setJSONString } from "@/utils/handler";
 import { setProtocol } from "@/utils/format";
 
 interface Props {
@@ -302,7 +302,11 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                         : URL.createObjectURL(img)
                     }
                     onDelete={() => field.onChange(null)}
-                    setFile={field.onChange}
+                    setFile={(file) => {
+                      const passedSize = checkFileSize(file.size, 100);
+                      if (!passedSize) return;
+                      field.onChange(file);
+                    }}
                     readonly={isDetail}
                     error={!!fieldState.error?.message}
                   >
@@ -522,7 +526,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
               }}
             />
           </LabelWrap>
-          <LabelWrap dir="column" label="SoloExhibitions" full>
+          <LabelWrap dir="column" label="Solo Exhibitions" full>
             <Controller
               name="soloExhibitions"
               render={({ field }) => {
@@ -560,7 +564,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
               }}
             />
           </LabelWrap>
-          <LabelWrap dir="column" label="SelectedExhibitions" full>
+          <LabelWrap dir="column" label="Group Exhibitions" full>
             <Controller
               name="selectedExhibitions"
               render={({ field }) => {
@@ -648,7 +652,9 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                     value={field.value}
                     onChange={(v) => field.onChange(v)}
                     error={fieldState.error?.message}
-                    placeholder={isDetail ? "" : "내용을 입력해 주세요."}
+                    placeholder={
+                      isDetail ? "" : "작가의 주요 소장처를 입력해 주세요"
+                    }
                     readOnly={isDetail}
                   />
                 )

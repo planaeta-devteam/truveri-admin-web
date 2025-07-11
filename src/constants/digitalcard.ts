@@ -20,7 +20,7 @@ export const DIGITALCARD_LABEL = {
   productionYear: "Year",
   workProofFileName: "Authenticity Guarantee",
   workIndexImageFileName: "Artwork Invoice",
-  additionalMediaFileNames: "Artwork Image Additional",
+  additionalMediaFileNames: "Artwork Image (additional)",
   artWorkVideo: "Artwork Video",
   // price: "Price(KRW)",
   // priceUsd: "Price(USD)",
@@ -60,7 +60,7 @@ export const DIGITALCARD_HISTORY: Record<string, string> = {
   ...infoWithoutThumbnail,
   titleEn: DIGITALCARD_LABEL.titleEn,
   titleEtc: DIGITALCARD_LABEL.titleEtc,
-  thumbnailImageUrl: DIGITALCARD_LABEL.thumbnailImageFileName,
+  thumbnailImageFileName: DIGITALCARD_LABEL.thumbnailImageFileName,
   ...DIGITALCARD_EXTRA,
   // price: DIGITALCARD_LABEL.price,
   // priceUsd: DIGITALCARD_LABEL.priceUsd,
@@ -87,10 +87,11 @@ export const ECHO_NAME = {
   PAINTING: "회화",
   DRAWING: "드로잉",
   PRINT: "판화",
-  PHOTO: "사진",
   SCULPTURE: "조각",
+  PHOTO: "사진",
   VIDEO: "미디어",
   INSTALLATION: "설치",
+  ANCIENT_ART: "고미술",
 } as const;
 
 export const ART_SIZE_DEFAULT_VALUE: ArtSizeType = {
@@ -110,6 +111,7 @@ export const DIGITALCARD_FORM_DEFAULT_VALUE = {
   size: ART_SIZE_DEFAULT_VALUE,
   material: "",
   productionYear: "",
+  originalImageUrl: "",
   thumbnailImageFile: null,
   workProofFile: null,
   workIndexImageFile: null,
@@ -124,4 +126,10 @@ export const DIGITALCARD_FORM_DEFAULT_VALUE = {
   provenance: [],
   contactType: "",
   contactValue: SELECT_SELF_WORD_OPTION, // @ 뒤에
+  uploading: {
+    thumbnail: false,
+    additional: false,
+    workProofFile: false,
+    workIndexImageFile: false,
+  },
 };

@@ -11,6 +11,7 @@ import { forwardRef, useRef } from "react";
 import Calendar from "../calender";
 import { CloseIcon, FileIcon, UploadIcon } from "@icons/index";
 import Dnd from "../dnd";
+import { checkFileSize, isAcceptedImage } from "@/utils/handler";
 
 export const TextInput = forwardRef<HTMLInputElement, BaseInputProps>(
   (
@@ -132,6 +133,7 @@ export const TextAreaInput = ({
   onBlur,
   error,
   label,
+  placeholder,
   customClass,
   readOnly,
 }: TextareaProps) => (
@@ -142,6 +144,7 @@ export const TextAreaInput = ({
       value={value}
       onChange={(e) => onChange(e.target.value)}
       onBlur={onBlur}
+      placeholder={placeholder}
       disabled={readOnly}
       readOnly={readOnly}
     />
@@ -221,12 +224,20 @@ export const FileInput = forwardRef<
       value,
       id,
       accept,
+      readOnly,
       ...rest
     },
     ref
   ) => {
     const handleChange = (files: File[]) => {
-      onChange(multiple ? files : files[0]);
+      const filterFiles = files.filter((file) => {
+        if (!isAcceptedImage(file)) return true;
+        const passedSize = checkFileSize(file.size, 100);
+        return passedSize;
+      });
+      if (!filterFiles.length) return;
+
+      onChange(multiple ? filterFiles : filterFiles[0]);
     };
 
     const isFile =
@@ -243,9 +254,10 @@ export const FileInput = forwardRef<
       <Dnd
         accept={accept}
         customClass={`${S["fileWrap"]} ${value ? S["active"] : ""} ${
-          rest.readOnly ? S["readOnly"] : ""
+          readOnly ? S["readOnly"] : ""
         } ${!value ? S["placeholder"] : ""} ${error ? S["error"] : ""}`}
         handleFiles={handleChange}
+        readonly={readOnly}
       >
         {value ? (
           <div className={S["preview"]}>

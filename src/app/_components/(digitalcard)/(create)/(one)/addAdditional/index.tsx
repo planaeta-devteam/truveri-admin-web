@@ -3,7 +3,7 @@ import Dnd from "@/app/_components/common/dnd";
 import { getNameUrlForUploadFile } from "@/service/photocard";
 import { DigitalCardFormType, UploadedFileType } from "@/types/form";
 import FilePreview from "../filePreview";
-import { splitFilename } from "@/utils/handler";
+import { checkFileSize, splitFilename } from "@/utils/handler";
 import { useFormContext } from "react-hook-form";
 import S from "./styles.module.scss";
 import { useState } from "react";
@@ -12,7 +12,9 @@ import { LoadingSpinner } from "@icons/index";
 const AddAditional = () => {
   const [isLoading, setIsLoading] = useState(0);
   const { watch, setValue } = useFormContext<DigitalCardFormType>();
+  const uploading = watch("uploading");
   const fileList = watch("additionalMediaList");
+
   const handleAddingFile = (
     fileList: DigitalCardFormType["additionalMediaList"]
   ) => {
@@ -55,15 +57,24 @@ const AddAditional = () => {
             })}
         </ul>
       )}
+      {!fileList.length && (
+        <p className={S["placeholder"]}>
+          대표이미지 외의 추가이미지 업로드가 가능합니다
+        </p>
+      )}
       <Dnd
         accept="image/*"
         // accept="image/*,video/*"
         multiple
         handleFiles={async (files) => {
+          if (!files.length) return;
+
+          setValue("uploading", { ...uploading, additional: true });
           setIsLoading(files.length);
-          const fileArray = files.filter(
-            (file): file is File => file instanceof File
-          );
+          const fileArray = files.filter((file): file is File => {
+            const passedSize = checkFileSize(file.size, 100);
+            return passedSize || file instanceof File;
+          });
 
           const results = await Promise.allSettled(
             fileArray.map((file) => getNameUrlForUploadFile(file))
@@ -80,6 +91,7 @@ const AddAditional = () => {
             handleAddingFile([...fileList, ...successfulUploads]);
           }
 
+          setValue("uploading", { ...uploading, additional: false });
           setIsLoading(0);
 
           // 실패한 파일 로깅 또는 알림 (선택)
@@ -93,7 +105,7 @@ const AddAditional = () => {
           }
         }}
       >
-        <Button type="DASHED" text="+" onClick={() => {}} />
+        <Button type="DASHED" text="+ 작품이미지 추가" onClick={() => {}} />
       </Dnd>
     </div>
   );

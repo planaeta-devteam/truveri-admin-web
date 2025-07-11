@@ -57,7 +57,7 @@ const ModifyHistory = ({ id }: Props) => {
   );
 };
 
-function setHistoryType<T>(from: string, to: string) {
+function setHistoryType<T>(from: string, to: string, field: DigitalCardField) {
   const fixedContentFormat = (txt: string) => {
     const parsed = parseJSONString(txt);
 
@@ -66,6 +66,7 @@ function setHistoryType<T>(from: string, to: string) {
     }
 
     if (typeof parsed === "number") {
+      if (field === "productionYear") return parsed;
       return parsed.toLocaleString("ko-KR");
     }
 
@@ -125,12 +126,13 @@ const setUpdateListView = ({ field, from, to }: DigitalCardUpdate) => {
 
   if (field === "echoName") {
     from = ECHO_NAME[from as keyof typeof ECHO_NAME];
-    to = ECHO_NAME[from as keyof typeof ECHO_NAME];
+    to = ECHO_NAME[to as keyof typeof ECHO_NAME];
   }
+
   return (
     <li>
       <p className={S["field"]}>{setFieldName(field)}</p>
-      {setHistoryType(from, to)}
+      {setHistoryType(from, to, field)}
     </li>
   );
 };

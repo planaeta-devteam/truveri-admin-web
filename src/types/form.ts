@@ -49,11 +49,18 @@ export type DigitalCardFormType = {
   size: ArtSizeType;
   material: string;
   productionYear: string;
+  originalImageUrl: string;
   thumbnailImageFile: UploadedFileType | null;
   additionalMediaList: UploadedFileType[];
   artWorkVideo: string[];
   workProofFile: UploadedFileType | null;
   workIndexImageFile: UploadedFileType | null;
+  uploading: {
+    thumbnail: boolean;
+    additional: boolean;
+    workProofFile: boolean;
+    workIndexImageFile: boolean;
+  };
   // contactType: string;
   // contactValue: { id: string; name: string } | null; // @ 뒤에
   // price: {

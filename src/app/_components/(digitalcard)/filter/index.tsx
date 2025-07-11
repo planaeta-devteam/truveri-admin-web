@@ -106,14 +106,14 @@ const DigitalCardFilter = ({ searchParams }: Props) => {
             render={({ field }) => (
               <TextInput
                 value={field.value}
-                placeholder="검색어를 입력해 주세요."
+                placeholder="검색어를 입력해 주세요"
                 onChange={field.onChange}
               />
             )}
           />
         </div>
         <div className={S["row"]}>
-          <LabelWrap label="생성일자 검색" labelW="160px" />
+          <LabelWrap label="생성일자" labelW="160px" />
           <div className={S["date-wrap"]}>
             <Controller
               name="startDate"
