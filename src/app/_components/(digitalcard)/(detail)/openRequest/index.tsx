@@ -23,9 +23,9 @@ const OpenRequest = ({ id }: Props) => {
   return isLoading ? (
     <div>Loading ...</div>
   ) : isError ? (
-    <NoData txt="잠시 후 다시 시도해주세요." />
+    <NoData txt="잠시 후 다시 시도해주세요" />
   ) : !data?.length ? (
-    <NoData txt="요청 현황이 없습니다." />
+    <NoData txt="요청 현황이 없습니다" />
   ) : (
     <ul className={S["container"]}>
       {data?.map((req) => {

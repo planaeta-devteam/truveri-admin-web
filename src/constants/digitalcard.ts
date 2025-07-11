@@ -16,7 +16,7 @@ export const DIGITALCARD_LABEL = {
   nationality: "Nationality",
   echoName: "Type of Art",
   size: "Size",
-  sizeEtc: "SizeEtc",
+  sizeEtc: "Size Etc",
   meterial: "Materials",
   productionYear: "Year",
   workProofFileName: "Authenticity Guarantee",

@@ -19,8 +19,8 @@ const RegistCancelBtn = ({
   const handleCancel = () => {
     if (hasChanges) {
       Modal.confirm({
-        title: "작성을 취소합니다.",
-        content: "현재까지 작성된 내용은 삭제됩니다.",
+        title: "작성을 취소합니다",
+        content: "현재까지 작성된 내용은 삭제됩니다",
         onConfirm: () => {
           router.back();
         },

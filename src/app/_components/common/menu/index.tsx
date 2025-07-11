@@ -65,7 +65,7 @@ const Menu = ({ id }: Props) => {
       console.error("로그아웃 실패:", error);
       // Modal.alert({
       //   title: "에러",
-      //   content: "로그아웃 처리 중 문제가 발생했습니다.",
+      //   content: "로그아웃 처리 중 문제가 발생했습니다",
       // });
     }
   };

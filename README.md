@@ -1,6 +1,6 @@
 # Planeta Admin
 
-Planeta Admin은 관리자 대시보드 플랫폼으로, Next.js 14와 React 18을 기반으로 구축되었습니다.
+Planeta Admin은 관리자 대시보드 플랫폼으로, Next.js 14와 React 18을 기반으로 구축되었습니다
 
 ## 🚀 Getting Started
 
@@ -25,7 +25,7 @@ npm install
 npm run dev
 ```
 
-브라우저에서 [http://localhost:3000](http://localhost:3000)를 열어 애플리케이션을 확인하세요.
+브라우저에서 [http://localhost:3000](http://localhost:3000)를 열어 애플리케이션을 확인하세요
 
 ## 🛠️ 기술 스택
 

@@ -40,13 +40,13 @@ const AddDoubleStringList = ({ setValue }: Props) => {
         value={strs[0]}
         onChange={(v) => handleContent(1, v)}
         error={error[0] ? "제목을 입력해주세요" : undefined}
-        placeholder="영상 제목을 입력해주세요."
+        placeholder="영상 제목을 입력해주세요"
       />
       <TextInput
         value={strs[1]}
         onChange={(v) => handleContent(2, v)}
         error={error[1] ? "URL을 입력해주세요" : undefined}
-        placeholder="영상 URL을 입력해주세요."
+        placeholder="영상 URL을 입력해주세요"
       />
       <button
         className={S["close"]}
