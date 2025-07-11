@@ -30,6 +30,7 @@ const CompressedThumbnail = ({ readonly }: Props) => {
           setValue("uploading", { ...uploading, thumbnail: true });
           const compressedFile = await imageCompression(imgFile, {
             maxSizeMB: 0.9,
+            maxWidthOrHeight: 512,
             useWebWorker: true,
           });
 
