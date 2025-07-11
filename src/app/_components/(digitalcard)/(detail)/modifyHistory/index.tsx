@@ -59,6 +59,8 @@ const ModifyHistory = ({ id }: Props) => {
 
 function setHistoryType<T>(from: string, to: string, field: DigitalCardField) {
   const fixedContentFormat = (txt: string) => {
+    if (field === "productionYear" || field === "sizeEtc") return txt;
+
     const parsed = parseJSONString(txt);
 
     if (typeof parsed === "string") {
@@ -66,7 +68,6 @@ function setHistoryType<T>(from: string, to: string, field: DigitalCardField) {
     }
 
     if (typeof parsed === "number") {
-      if (field === "productionYear") return parsed;
       return parsed.toLocaleString("ko-KR");
     }
 
