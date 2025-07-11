@@ -58,7 +58,7 @@ const FilePreview = ({ readOnly }: Props) => {
     );
   }
 
-  return <p>지원하지 않는 파일 형식입니다.</p>;
+  return <p>지원하지 않는 파일 형식입니다</p>;
 };
 
 export default FilePreview;

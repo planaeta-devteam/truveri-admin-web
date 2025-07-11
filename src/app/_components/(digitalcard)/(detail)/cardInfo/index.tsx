@@ -77,9 +77,9 @@ const CardInfo = ({ id }: Props) => {
   return isLoading ? (
     <div>Loading ...</div>
   ) : isError ? (
-    <NoData txt="잠시 후 다시 시도해주세요." />
+    <NoData txt="잠시 후 다시 시도해주세요" />
   ) : !data ? (
-    <NoData txt="데이터가 없습니다." />
+    <NoData txt="데이터가 없습니다" />
   ) : (
     <ul className={S["info"]}>
       {Object.entries(DIGITALCARD_EXTRA).map(([key, label]) => {

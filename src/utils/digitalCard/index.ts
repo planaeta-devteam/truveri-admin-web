@@ -118,7 +118,7 @@ export const buildDigitalCardPayload = (
 
   if (mode === "create") {
     if (!userId || !foxtrotId) {
-      throw new Error("userId 또는 foxtrotId가 누락되었습니다.");
+      throw new Error("userId 또는 foxtrotId가 누락되었습니다");
     }
 
     return {
@@ -130,7 +130,7 @@ export const buildDigitalCardPayload = (
 
   if (mode === "modify") {
     if (!echoName) {
-      throw new Error("echoName이 누락되었습니다.");
+      throw new Error("echoName이 누락되었습니다");
     }
 
     return {
@@ -139,5 +139,5 @@ export const buildDigitalCardPayload = (
     };
   }
 
-  throw new Error("알 수 없는 mode입니다.");
+  throw new Error("알 수 없는 mode입니다");
 };

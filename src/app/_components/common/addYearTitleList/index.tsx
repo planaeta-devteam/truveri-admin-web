@@ -52,7 +52,7 @@ const AddYearTitleList = ({ setValue }: Props) => {
       />
       <TextInput
         value={content.title}
-        placeholder="내용을 입력해 주세요."
+        placeholder="내용을 입력해 주세요"
         error={error.title ? "내용을 입력해 주세요" : ""}
         onChange={(v) => handleTitle("title", v)}
       />

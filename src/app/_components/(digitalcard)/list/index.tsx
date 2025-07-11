@@ -85,7 +85,7 @@ const DigitalCardList = ({ searchParams }: Props) => {
         fixedRowCount={10}
         height="760px"
         data={listData || []}
-        noDataText="데이터가 없습니다."
+        noDataText="데이터가 없습니다"
         onRowClick={(row) =>
           router.push(`/digitalcard/detail/${row.id}?tab=ADDED`)
         }

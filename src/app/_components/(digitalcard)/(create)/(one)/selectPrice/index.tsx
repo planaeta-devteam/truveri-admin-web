@@ -30,7 +30,7 @@ import { TextInput } from "@/app/_components/common";
 //         onlyNumber
 //         thousand
 //         right
-//         placeholder={`가격을 입력해 주세요.`}
+//         placeholder={`가격을 입력해 주세요`}
 //         onChange={(v) => setPrice({ type, price: v.length ? Number(v) : null })}
 //         icon={type}
 //       />

@@ -121,7 +121,7 @@ const RequestTable = () => {
         columns={requestColumns}
         fixedRowCount={10}
         data={list}
-        noDataText={isLoading ? "Loading..." : "데이터가 없습니다."}
+        noDataText={isLoading ? "Loading..." : "데이터가 없습니다"}
         noDataHeight="400px"
       />
       <Pagination

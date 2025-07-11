@@ -100,7 +100,7 @@ const AddAditional = () => {
           ).length;
           if (failedCount > 0) {
             Toast({
-              title: `${failedCount}개의 파일 업로드에 실패했습니다.`,
+              title: `${failedCount}개의 파일 업로드에 실패했습니다`,
             });
           }
         }}

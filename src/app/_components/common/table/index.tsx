@@ -95,7 +95,7 @@ const Table = <T,>({
       }}
     >
       <td colSpan={columns.length}>
-        {isLoading ? "로딩중..." : noDataText || "데이터가 없습니다."}
+        {isLoading ? "로딩중..." : noDataText || "데이터가 없습니다"}
       </td>
     </tr>
   );

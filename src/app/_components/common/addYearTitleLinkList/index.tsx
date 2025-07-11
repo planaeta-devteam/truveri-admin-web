@@ -54,13 +54,13 @@ const AddYearTitleLinkList = ({ setValue }: Props) => {
       />
       <TextInput
         value={video.title}
-        placeholder="내용을 입력해 주세요."
+        placeholder="내용을 입력해 주세요"
         error={error.title ? "내용을 입력해 주세요" : ""}
         onChange={(v) => handleVideo("title", v)}
       />
       <TextInput
         value={video.link}
-        placeholder="링크를 입력해 주세요."
+        placeholder="링크를 입력해 주세요"
         error={error.link ? "링크를 입력해 주세요" : ""}
         onChange={(v) => handleVideo("link", v)}
       />

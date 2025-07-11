@@ -123,7 +123,7 @@ const BannerRegist = ({ bannerId, type }: Props) => {
         queryKey: [APIS.BANNER_LIST.queryKey],
       });
       Toast({
-        title: "등록되었습니다.",
+        title: "등록되었습니다",
       });
       router.push(`/banner/detail/${data.id}`);
     },
@@ -135,7 +135,7 @@ const BannerRegist = ({ bannerId, type }: Props) => {
         if (errorCode === "MAX") {
           Modal.alert({
             title: "등록 불가",
-            content: "최대 10개까지 등록 가능합니다.",
+            content: "최대 10개까지 등록 가능합니다",
           });
         }
       }
@@ -156,7 +156,7 @@ const BannerRegist = ({ bannerId, type }: Props) => {
             queryKey: [APIS.BANNER_LIST.queryKey],
           });
           Toast({
-            title: "수정되었습니다.",
+            title: "수정되었습니다",
           });
           router.push(`/banner/detail/${bannerId}`);
         },
@@ -211,7 +211,7 @@ const BannerRegist = ({ bannerId, type }: Props) => {
 
   const onSubmit: SubmitHandler<BannerFormType> = async (data) => {
     Modal.confirm({
-      title: "배너를 등록합니다.",
+      title: "배너를 등록합니다",
       onConfirm: async () => {
         setIsLoading(true);
         createMutate.mutate(await setBodyData(data, type === "CREATE"));
@@ -290,7 +290,7 @@ const BannerRegist = ({ bannerId, type }: Props) => {
                     validate: (value) => {
                       const values = getValues();
                       if (!values.isPeriodUnlimited && !value) {
-                        return "시작일은 필수입니다.";
+                        return "시작일은 필수입니다";
                       }
                       return true;
                     },
@@ -312,7 +312,7 @@ const BannerRegist = ({ bannerId, type }: Props) => {
                     validate: (value) => {
                       const values = getValues();
                       if (!values.isPeriodUnlimited && !value) {
-                        return "종료일은 필수입니다.";
+                        return "종료일은 필수입니다";
                       }
                       return true;
                     },
@@ -337,7 +337,7 @@ const BannerRegist = ({ bannerId, type }: Props) => {
                 rules={{
                   validate: (value) => {
                     if (!value) {
-                      return "배너명을 입력해 주세요.";
+                      return "배너명을 입력해 주세요";
                     }
                     return true;
                   },
@@ -347,7 +347,7 @@ const BannerRegist = ({ bannerId, type }: Props) => {
                     {...field}
                     customClass={S["bannerTitle"]}
                     error={fieldState.error?.message}
-                    placeholder="배너명을 입력해 주세요."
+                    placeholder="배너명을 입력해 주세요"
                     readOnly={isDetail}
                   />
                 )}
@@ -360,10 +360,10 @@ const BannerRegist = ({ bannerId, type }: Props) => {
             rules={{
               validate: (value) => {
                 if (!value) {
-                  return "파일을 업로드해주세요.";
+                  return "파일을 업로드해주세요";
                 }
                 if (!isAcceptedImage(value) && !isAcceptedVideo(value)) {
-                  return "이미지 또는 영상 파일만 업로드 가능합니다.";
+                  return "이미지 또는 영상 파일만 업로드 가능합니다";
                 }
                 return true;
               },
@@ -376,7 +376,7 @@ const BannerRegist = ({ bannerId, type }: Props) => {
                       {...field}
                       id={field.name}
                       accept="image/*,video/*"
-                      placeholder="파일을 선택해 주세요."
+                      placeholder="파일을 선택해 주세요"
                       error={fieldState.error?.message}
                       readOnly={isDetail}
                     />
@@ -431,7 +431,7 @@ const BannerRegist = ({ bannerId, type }: Props) => {
                   validate: (value) => {
                     const values = getValues();
                     if (values.hasLink && !value) {
-                      return "링크를 입력해 주세요.";
+                      return "링크를 입력해 주세요";
                     }
                     return true;
                   },
@@ -459,7 +459,7 @@ const BannerRegist = ({ bannerId, type }: Props) => {
                 color="ERROR"
                 onClick={() =>
                   Modal.confirm({
-                    title: "배너를 삭제합니다.",
+                    title: "배너를 삭제합니다",
                     confirmBtn: "삭제",
                     onConfirm: () => {
                       bannerId && deleteMutate.mutate(bannerId);

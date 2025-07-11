@@ -194,7 +194,7 @@ const DndList = () => {
             onClick={(e) => {
               e.stopPropagation();
               Modal.confirm({
-                title: "배너를 삭제합니다.",
+                title: "배너를 삭제합니다",
                 confirmBtn: "삭제",
                 onConfirm: () => {
                   deleteMutate(_row.id);
@@ -218,7 +218,7 @@ const DndList = () => {
         data={bannerList}
         handleDragEnd={(e) => handleDragEnd(bannerList, e)}
         onRowClick={(item) => router.push(`/banner/detail/${item.id}`)}
-        noData={<div className={S["noData"]}>등록된 배너가 없습니다.</div>}
+        noData={<div className={S["noData"]}>등록된 배너가 없습니다</div>}
       />
     </div>
   );
