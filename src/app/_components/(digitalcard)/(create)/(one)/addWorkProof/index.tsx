@@ -16,6 +16,7 @@ const AddWorkProof = ({ readonly }: Props) => {
   });
 
   const file = field.value as DigitalCardFormType["workProofFile"];
+  const isLoading = uploading.workProofFile;
 
   return (
     <FileInput
@@ -24,7 +25,7 @@ const AddWorkProof = ({ readonly }: Props) => {
       value={uploading?.workProofFile ? "업로드중..." : file?.name || ""}
       accept="image/*"
       placeholder="작품 인보이스 업로드가 가능합니다"
-      readOnly={readonly}
+      readOnly={readonly || isLoading}
       onDelete={() => field.onChange(null)}
       onChange={async (imgFile) => {
         setValue("uploading", {

@@ -15,6 +15,7 @@ const AddInvoice = ({ readonly }: Props) => {
   });
 
   const file = field.value as DigitalCardFormType["workIndexImageFile"];
+  const isLoading = uploading.workIndexImageFile;
 
   return (
     <FileInput
@@ -23,7 +24,7 @@ const AddInvoice = ({ readonly }: Props) => {
       value={uploading?.workIndexImageFile ? "업로드중..." : file?.name || ""}
       accept="image/*"
       placeholder="작품보증서, 작가확인서 업로드가 가능합니다"
-      readOnly={readonly}
+      readOnly={readonly || isLoading}
       onDelete={() => field.onChange(null)}
       onChange={async (imgFile) => {
         setValue("uploading", {
