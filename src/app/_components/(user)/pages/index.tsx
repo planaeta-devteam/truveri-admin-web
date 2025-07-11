@@ -89,7 +89,7 @@ const UserPage = ({ searchParams }: Props) => {
         fixedRowCount={10}
         height="760px"
         data={userList}
-        noDataText={isLoading ? "Loading..." : "데이터가 없습니다."}
+        noDataText={isLoading ? "Loading..." : "데이터가 없습니다"}
         onRowClick={(row) => router.push(`/user/${row.userId}`)}
       />
       <Pagination

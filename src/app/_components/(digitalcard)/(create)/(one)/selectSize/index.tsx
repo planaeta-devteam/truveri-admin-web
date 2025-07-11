@@ -24,7 +24,7 @@ const SelectSize = () => {
                   validate: (value) => {
                     const sizeType = getValues().sizeType;
                     if (sizeType === "WH" && !value)
-                      return "가로 사이즈는 필수입니다.";
+                      return "가로 사이즈는 필수입니다";
 
                     return true;
                   },
@@ -43,7 +43,7 @@ const SelectSize = () => {
                       }}
                       error={
                         fieldState.error?.message
-                          ? "가로 사이즈는 필수입니다."
+                          ? "가로 사이즈는 필수입니다"
                           : ""
                       }
                       placeholder="가로"
@@ -61,7 +61,7 @@ const SelectSize = () => {
                   validate: (value) => {
                     const sizeType = getValues().sizeType;
                     if (sizeType === "WH" && !value)
-                      return "세로 사이즈는 필수입니다.";
+                      return "세로 사이즈는 필수입니다";
 
                     return true;
                   },
@@ -80,7 +80,7 @@ const SelectSize = () => {
                       }}
                       error={
                         fieldState.error?.message
-                          ? "세로 사이즈는 필수입니다."
+                          ? "세로 사이즈는 필수입니다"
                           : ""
                       }
                       placeholder="세로"
@@ -101,7 +101,7 @@ const SelectSize = () => {
                   validate: (value) => {
                     const sizeType = getValues().sizeType;
                     if (sizeType === "WHD" && !value)
-                      return "가로 사이즈는 필수입니다.";
+                      return "가로 사이즈는 필수입니다";
 
                     return true;
                   },
@@ -120,7 +120,7 @@ const SelectSize = () => {
                       }}
                       error={
                         fieldState.error?.message
-                          ? "가로 사이즈는 필수입니다."
+                          ? "가로 사이즈는 필수입니다"
                           : ""
                       }
                       placeholder="가로"
@@ -138,7 +138,7 @@ const SelectSize = () => {
                   validate: (value) => {
                     const sizeType = getValues().sizeType;
                     if (sizeType === "WHD" && !value)
-                      return "세로 사이즈는 필수입니다.";
+                      return "세로 사이즈는 필수입니다";
 
                     return true;
                   },
@@ -157,7 +157,7 @@ const SelectSize = () => {
                       }}
                       error={
                         fieldState.error?.message
-                          ? "세로 사이즈는 필수입니다."
+                          ? "세로 사이즈는 필수입니다"
                           : ""
                       }
                       placeholder="세로"
@@ -175,7 +175,7 @@ const SelectSize = () => {
                   validate: (value) => {
                     const sizeType = getValues().sizeType;
                     if (sizeType === "WHD" && !value)
-                      return "높이 사이즈는 필수입니다.";
+                      return "높이 사이즈는 필수입니다";
 
                     return true;
                   },
@@ -194,7 +194,7 @@ const SelectSize = () => {
                       }}
                       error={
                         fieldState.error?.message
-                          ? "높이 사이즈는 필수입니다."
+                          ? "높이 사이즈는 필수입니다"
                           : ""
                       }
                       placeholder="높이"
@@ -212,7 +212,7 @@ const SelectSize = () => {
             rules={{
               validate: (value) => {
                 const sizeType = getValues().sizeType;
-                if (sizeType === "ETC" && !value) return "사이즈는 필수입니다.";
+                if (sizeType === "ETC" && !value) return "사이즈는 필수입니다";
 
                 return true;
               },
@@ -223,7 +223,7 @@ const SelectSize = () => {
                   {...field}
                   className={S["input-item"]}
                   error={
-                    fieldState.error?.message ? "가로 사이즈는 필수입니다." : ""
+                    fieldState.error?.message ? "가로 사이즈는 필수입니다" : ""
                   }
                   placeholder="직접입력"
                 />

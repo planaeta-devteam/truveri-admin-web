@@ -236,7 +236,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                 rules={{
                   validate: (value) => {
                     if (!value) {
-                      return "아티스트명을 입력해 주세요.";
+                      return "아티스트명을 입력해 주세요";
                     }
                     return true;
                   },
@@ -245,7 +245,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                   <TextInput
                     {...field}
                     error={fieldState.error?.message}
-                    placeholder="아티스트명을 입력해 주세요."
+                    placeholder="아티스트명을 입력해 주세요"
                     readOnly={isDetail}
                   />
                 )}
@@ -255,12 +255,12 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                 control={control}
                 render={({ field }) =>
                   isDetail && !field.value ? (
-                    <EmptyText text="등록된 영문명이 없습니다." />
+                    <EmptyText text="등록된 영문명이 없습니다" />
                   ) : (
                     <TextInput
                       {...field}
                       placeholder={
-                        isDetail ? "" : "아티스트 영문명을 입력해 주세요.(선택)"
+                        isDetail ? "" : "아티스트 영문명을 입력해 주세요(선택)"
                       }
                       readOnly={isDetail}
                     />
@@ -272,12 +272,12 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                 control={control}
                 render={({ field }) =>
                   isDetail && !field.value ? (
-                    <EmptyText text="등록된 한문명이 없습니다." />
+                    <EmptyText text="등록된 한문명이 없습니다" />
                   ) : (
                     <TextInput
                       {...field}
                       placeholder={
-                        isDetail ? "" : "아티스트 한문명을 입력해 주세요.(선택)"
+                        isDetail ? "" : "아티스트 한문명을 입력해 주세요(선택)"
                       }
                       readOnly={isDetail}
                     />
@@ -314,7 +314,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                       {isDetail ? (
                         <>
                           <EmptyPhotoIcon width={120} height={120} />
-                          <p>등록된 이미지가 없습니다.</p>
+                          <p>등록된 이미지가 없습니다</p>
                         </>
                       ) : (
                         <>
@@ -365,7 +365,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                   rules={{
                     validate: (value) => {
                       if (!value) {
-                        return "생연도를 입력해 주세요.";
+                        return "생연도를 입력해 주세요";
                       }
                       return true;
                     },
@@ -392,7 +392,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                   rules={{
                     validate: (value) => {
                       if (value !== null && !value) {
-                        return "사망연도를 입력해 주세요.";
+                        return "사망연도를 입력해 주세요";
                       }
                       return true;
                     },
@@ -430,7 +430,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                 rules={{
                   validate: (value) => {
                     if (!value) {
-                      return "국적을 선택해 주세요.";
+                      return "국적을 선택해 주세요";
                     }
                     return true;
                   },
@@ -459,7 +459,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                   ) : (
                     <TextInput
                       {...field}
-                      placeholder={isDetail ? "" : "이메일을 입력해 주세요."}
+                      placeholder={isDetail ? "" : "이메일을 입력해 주세요"}
                       readOnly={isDetail}
                     />
                   )
@@ -476,7 +476,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                   ) : (
                     <TextInput
                       {...field}
-                      placeholder={isDetail ? "" : "SNS를 입력해 주세요."}
+                      placeholder={isDetail ? "" : "SNS를 입력해 주세요"}
                       readOnly={isDetail}
                     />
                   )
@@ -753,7 +753,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                     color="ERROR"
                     onClick={() =>
                       Modal.confirm({
-                        title: "아티스트를 삭제합니다.",
+                        title: "아티스트를 삭제합니다",
                         content: "정말로 삭제하시겠습니까?",
                         confirmBtn: "삭제",
                         onConfirm: () => {

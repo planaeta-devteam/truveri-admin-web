@@ -278,7 +278,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                         toastUploadingImg();
                         return false;
                       }
-                      return "썸네일이미지는 필수입니다.";
+                      return "썸네일이미지는 필수입니다";
                     }
                     return true;
                   },
@@ -296,7 +296,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                   rules={{
                     validate: (value) => {
                       if (!value) {
-                        return "작품명은 필수입니다.";
+                        return "작품명은 필수입니다";
                       }
                       return true;
                     },
@@ -335,7 +335,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
               rules={{
                 validate: (value) => {
                   if (!value.length) {
-                    return "작가는 1명 이상 필수입니다.";
+                    return "작가는 1명 이상 필수입니다";
                   }
                   return true;
                 },
@@ -410,7 +410,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
               rules={{
                 validate: (value) => {
                   if (!value) {
-                    return "작품타입은 필수입니다.";
+                    return "작품타입은 필수입니다";
                   }
                   return true;
                 },
@@ -441,7 +441,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
               name="material"
               rules={{
                 validate: (value) => {
-                  if (!value) return "재료는 필수입니다.";
+                  if (!value) return "재료는 필수입니다";
                   return true;
                 },
               }}
@@ -478,7 +478,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
               name="productionYear"
               rules={{
                 validate: (value) => {
-                  if (!value) return "년도는 필수입니다.";
+                  if (!value) return "년도는 필수입니다";
                   if (4 < value.length)
                     return "년도는 최대 4글자까지 가능합니다";
                   return true;

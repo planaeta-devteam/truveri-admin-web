@@ -14,7 +14,7 @@ const LinkInput = ({
   return (
     <TextInput
       error={error}
-      placeholder="링크를 입력해 주세요."
+      placeholder="링크를 입력해 주세요"
       customClass={customClass}
       disabled={!hasLink}
       readOnly={readOnly}

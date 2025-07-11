@@ -12,7 +12,7 @@ const BannerFilter = () => {
     <div className={S["searchbar"]}>
       <TextInput
         value={txt}
-        placeholder="배너명을 입력해 주세요."
+        placeholder="배너명을 입력해 주세요"
         onChange={setTxt}
         icon={
           <div

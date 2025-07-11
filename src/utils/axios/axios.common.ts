@@ -121,7 +121,7 @@ instance.interceptors.response.use(
             isRefreshing = false;
             Modal.alert({
               title: "토큰 만료",
-              content: "토큰이 만료되었습니다. 다시 로그인 해주세요.",
+              content: "토큰이 만료되었습니다 다시 로그인 해주세요",
               onConfirm: async () => {
                 await deleteServerCookie("auth");
                 window.location.href = "/";
