@@ -5,6 +5,7 @@
   @include flex($justify: flex-start);
 
   .toastTitle {
+    width: 100%;
     margin: 0 !important;
     @include popup_2_R;
     color: $--base-white;

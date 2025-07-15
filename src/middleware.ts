@@ -16,12 +16,14 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(url);
     }
   } else {
+    /* auth관련 에러 시 모달 띄워주기 위해
     if (path !== "/") {
       const url = request.nextUrl.clone();
       url.pathname = "/";
       url.search = "";
       return NextResponse.redirect(url);
     }
+    */
   }
 
   return NextResponse.next();

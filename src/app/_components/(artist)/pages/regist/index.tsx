@@ -50,6 +50,7 @@ import AddYearTitleList from "@/app/_components/common/addYearTitleList";
 import EmptyText from "@/app/_components/common/emptyText";
 import { checkFileSize, parseJSONString, setJSONString } from "@/utils/handler";
 import { setProtocol } from "@/utils/format";
+import REGEX from "@/utils/regex";
 
 interface Props {
   artistId?: number;
@@ -103,7 +104,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
     },
   });
 
-  const { handleSubmit, control, reset } = methods;
+  const { handleSubmit, control, reset, setError } = methods;
 
   useEffect(() => {
     if (!detailData) return;
@@ -134,7 +135,42 @@ const ArtistRegist = ({ artistId, type }: Props) => {
     reset(setData);
   }, [type, detailData]);
 
+  const validateRegex = (data: ArtistFormType) => {
+    let errMsg = "";
+    if (data.nameEn && !REGEX.ONLY_EN.test(data.nameEn)) {
+      errMsg = "영문 작품명은 영어,숫자,특수문자만 가능합니다.";
+      setError(
+        "nameEn",
+        {
+          type: "pattern",
+          message: errMsg,
+        },
+        {
+          shouldFocus: true,
+        }
+      );
+      Toast({ title: errMsg });
+    }
+    if (data.nameEtc && !REGEX.ONLY_CJK.test(data.nameEtc)) {
+      errMsg = "한자 작품명은 한자만 가능합니다.";
+      setError(
+        "nameEtc",
+        {
+          type: "pattern",
+          message: errMsg,
+        },
+        {
+          shouldFocus: true,
+        }
+      );
+      Toast({ title: errMsg });
+    }
+
+    return !errMsg;
+  };
+
   const onSubmit: SubmitHandler<ArtistFormType> = (data) => {
+    if (!validateRegex(data)) return;
     Modal.confirm({
       title: "아티스트 등록",
       content: "등록하시겠습니까?",
@@ -180,6 +216,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
   };
   const onModify: SubmitHandler<ArtistFormType> = async (data) => {
     if (!artistId) return;
+    if (!validateRegex(data)) return;
 
     try {
       const newData: CreateArtistParamsType = {
@@ -253,12 +290,13 @@ const ArtistRegist = ({ artistId, type }: Props) => {
               <Controller
                 name="nameEn"
                 control={control}
-                render={({ field }) =>
+                render={({ field, fieldState }) =>
                   isDetail && !field.value ? (
                     <EmptyText text="등록된 영문명이 없습니다" />
                   ) : (
                     <TextInput
                       {...field}
+                      error={fieldState.error?.message}
                       placeholder={
                         isDetail ? "" : "아티스트 영문명을 입력해 주세요(선택)"
                       }
@@ -270,12 +308,13 @@ const ArtistRegist = ({ artistId, type }: Props) => {
               <Controller
                 name="nameEtc"
                 control={control}
-                render={({ field }) =>
+                render={({ field, fieldState }) =>
                   isDetail && !field.value ? (
                     <EmptyText text="등록된 한문명이 없습니다" />
                   ) : (
                     <TextInput
                       {...field}
+                      error={fieldState.error?.message}
                       placeholder={
                         isDetail ? "" : "아티스트 한문명을 입력해 주세요(선택)"
                       }

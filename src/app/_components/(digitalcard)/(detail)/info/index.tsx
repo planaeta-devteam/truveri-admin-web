@@ -41,7 +41,7 @@ const DetailInfo = ({ id }: Props) => {
 
   useDataPageLoading(isLoading);
 
-  const setView = (key: DigitalCardField) => {
+  const setView = (key: keyof GetDigitalCardDetailType) => {
     const val = data?.[key];
 
     if (!val) return;
@@ -69,7 +69,9 @@ const DetailInfo = ({ id }: Props) => {
 
     if (key === "thumbnailImageUrl") {
       const img = val as string;
-      return <DndImgPreview zoomImg={img} img={img} readonly />;
+      return (
+        <DndImgPreview zoomImg={data["originalImageUrl"]} img={img} readonly />
+      );
     }
 
     if (key === "title") {

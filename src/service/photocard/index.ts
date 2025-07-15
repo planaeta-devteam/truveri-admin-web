@@ -35,7 +35,9 @@ export const getDigitalCardList = async (
 };
 
 export interface GetDigitalCardDetailType
-  extends Partial<Record<DigitalCardField, any>> {}
+  extends Partial<Record<DigitalCardField, any>> {
+  originalImageUrl: string;
+}
 export const getDigitalCardDetail = async (
   id: number
 ): Promise<GetDigitalCardDetailType> => {

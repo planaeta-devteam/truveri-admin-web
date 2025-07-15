@@ -219,3 +219,29 @@ export const checkFileSize = (
 
   return true;
 };
+
+export function decodeJWT(token: string) {
+  try {
+    const base64Url = token.split(".")[1]; // payload 부분
+    const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+    const jsonPayload = decodeURIComponent(
+      atob(base64)
+        .split("")
+        .map((c) => "%" + c.charCodeAt(0).toString(16).padStart(2, "0"))
+        .join("")
+    );
+    return JSON.parse(jsonPayload);
+  } catch (e) {
+    console.error("Invalid JWT:", e);
+    return null;
+  }
+}
+
+export function isTokenValid(token: string): boolean {
+  const payload = decodeJWT(token);
+  if (!payload || typeof payload.exp !== "number") return false;
+
+  const now = Math.floor(Date.now() / 1000); // 현재 시간 (초)
+  console.log("--payload::", payload.exp, now, payload.exp > now);
+  return payload.exp > now; // 만료되지 않았으면 true
+}
