@@ -30,7 +30,6 @@ const DigitalCardDetail = async (params: Props) => {
   }
 
   const qc = getQueryClient();
-
   await Promise.all([
     qc.prefetchQuery({
       queryKey: [APIS.DIGITALCARD_DETAIL.queryKey, id],
