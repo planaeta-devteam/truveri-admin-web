@@ -50,6 +50,7 @@ import CheckBox from "@/app/_components/common/checkBox";
 import CompressedThumbnail from "@/app/_components/(digitalcard)/compressedThumbnail";
 import AddWorkProof from "../../addWorkProof";
 import AddInvoice from "../../addInvoice";
+import REGEX from "@/utils/regex";
 
 interface Props {
   digitalCardId?: number;
@@ -94,7 +95,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
     defaultValues: DIGITALCARD_FORM_DEFAULT_VALUE,
     shouldFocusError: true,
   });
-  const { handleSubmit, control, reset, getValues, setValue } = methods;
+  const { handleSubmit, control, reset, getValues, setError } = methods;
 
   useEffect(() => {
     if (!detailData) return;
@@ -187,11 +188,48 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
     reset(setData);
   }, [type, detailData]);
 
+  const validateRegex = (data: DigitalCardFormType) => {
+    let errMsg = "";
+    if (data.titleEn && !REGEX.ONLY_EN.test(data.titleEn)) {
+      errMsg = "영문 작품명은 영어,숫자,특수문자만 가능합니다.";
+      setError(
+        "titleEn",
+        {
+          type: "pattern",
+          message: errMsg,
+        },
+        {
+          shouldFocus: true,
+        }
+      );
+      Toast({ title: errMsg });
+    }
+    if (data.titleEtc && !REGEX.ONLY_CJK.test(data.titleEtc)) {
+      errMsg = "한자 작품명은 한자만 가능합니다.";
+      setError(
+        "titleEtc",
+        {
+          type: "pattern",
+          message: errMsg,
+        },
+        {
+          shouldFocus: true,
+        }
+      );
+      Toast({ title: errMsg });
+    }
+
+    return !errMsg;
+  };
+
   const onSubmit: SubmitHandler<DigitalCardFormType> = (data) => {
     if (Object.values(data.uploading).some(Boolean)) {
       toastUploadingImg();
       return;
     }
+
+    if (!validateRegex(data)) return;
+
     Modal.confirm({
       title: "디지털카드 생성",
       onConfirm: async () => {
@@ -236,6 +274,8 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
       return;
     }
 
+    if (!validateRegex(data)) return;
+
     try {
       const newData = buildDigitalCardPayload(data, {
         mode: "modify",
@@ -257,6 +297,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
     Toast({
       title: `파일을 업로드중입니다`,
     });
+
   return (
     <FormProvider {...methods}>
       <form
@@ -312,15 +353,23 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                 <Controller
                   name="titleEn"
                   control={control}
-                  render={({ field }) => (
-                    <TextInput {...field} placeholder="영문 작품명 (선택)" />
+                  render={({ field, fieldState }) => (
+                    <TextInput
+                      {...field}
+                      error={fieldState.error?.message}
+                      placeholder="영문 작품명 (선택)"
+                    />
                   )}
                 />
                 <Controller
                   name="titleEtc"
                   control={control}
-                  render={({ field }) => (
-                    <TextInput {...field} placeholder="한자 작품명 (선택)" />
+                  render={({ field, fieldState }) => (
+                    <TextInput
+                      {...field}
+                      error={fieldState.error?.message}
+                      placeholder="한자 작품명 (선택)"
+                    />
                   )}
                 />
               </div>

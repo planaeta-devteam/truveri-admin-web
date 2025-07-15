@@ -8,6 +8,7 @@ import {
   Modal,
   SelectBox,
   TextInput,
+  Toast,
 } from "@/app/_components/common";
 import {
   CreateArtistParamsType,
@@ -20,6 +21,7 @@ import { NATIONAL_LIST } from "@/constants/form";
 import getQueryClient from "@/utils/queryClient";
 import APIS from "@/utils/apis";
 import CheckBox from "@/app/_components/common/checkBox";
+import REGEX from "@/utils/regex";
 
 interface Props {
   onAdd: (newArtist: GetSearchArtistType) => void;
@@ -105,28 +107,49 @@ const AddArtist = ({ onAdd }: Props) => {
   };
 
   const onSubmit = () => {
-    const hasError = REQUIRED_KEYS.some((key) => {
+    const requiredError = REQUIRED_KEYS.some((key) => {
       if (key === "deathDate") {
         return !inAction && !artist.deathDate.value;
       }
       return !artist[key].value;
     });
-    if (hasError) {
-      setArtist((prev) => {
-        const updated = { ...prev };
+
+    const updated = { ...artist };
+
+    setArtist(() => {
+      if (requiredError) {
         REQUIRED_KEYS.forEach((key) => {
           if (key === "deathDate") {
-            if (!inAction && !prev.deathDate.value) {
+            if (!inAction && !updated.deathDate.value) {
               updated.deathDate.error = true;
             }
-          } else if (!prev[key].value) {
+          } else if (!updated[key].value) {
             updated[key].error = true;
           }
         });
-        return updated;
-      });
-      return;
-    }
+      }
+
+      if (updated.nameEn.value && !REGEX.ONLY_EN.test(updated.nameEn.value)) {
+        Toast({
+          title: "영문 작가명은 영어,숫자,특수문자만 가능합니다.",
+        });
+        updated["nameEn"].error = true;
+      }
+
+      if (
+        updated.nameEtc.value &&
+        !REGEX.ONLY_CJK.test(updated.nameEtc.value)
+      ) {
+        Toast({
+          title: "한자 작가명은 영어,숫자,특수문자만 가능합니다.",
+        });
+        updated["nameEtc"].error = true;
+      }
+      return updated;
+    });
+
+    const hasError = Object.values(artist).some((item) => item.error);
+    if (hasError) return;
 
     Modal.confirm({
       title: "작가를 등록하시겠습니까?",
@@ -180,6 +203,7 @@ const AddArtist = ({ onAdd }: Props) => {
           <TextInput
             type="text"
             value={artist.nameEn.value}
+            error={artist.nameEn.error ? "required" : ""}
             placeholder="영문 작가명 (선택)"
             onChange={(v) => handleValue("nameEn", v)}
           />
@@ -188,6 +212,7 @@ const AddArtist = ({ onAdd }: Props) => {
           <TextInput
             type="text"
             value={artist.nameEtc.value}
+            error={artist.nameEtc.error ? "required" : ""}
             placeholder="한자 작가명 (선택)"
             onChange={(v) => handleValue("nameEtc", v)}
           />
