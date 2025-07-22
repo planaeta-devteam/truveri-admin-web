@@ -113,7 +113,7 @@ const DigitalCardFilter = ({ searchParams }: Props) => {
           />
         </div>
         <div className={S["row"]}>
-          <LabelWrap label="생성일자" labelW="160px" />
+          <LabelWrap label="생성일 검색" labelW="160px" />
           <div className={S["date-wrap"]}>
             <Controller
               name="startDate"

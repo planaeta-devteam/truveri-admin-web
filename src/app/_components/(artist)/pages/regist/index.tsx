@@ -641,7 +641,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
               }}
             />
           </LabelWrap>
-          <LabelWrap dir="column" label="Awards" full>
+          <LabelWrap dir="column" label="Awards, Grants & Fellowship" full>
             <Controller
               name="awards"
               render={({ field }) => {
@@ -691,9 +691,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                     value={field.value}
                     onChange={(v) => field.onChange(v)}
                     error={fieldState.error?.message}
-                    placeholder={
-                      isDetail ? "" : "작가의 주요 소장처를 입력해 주세요"
-                    }
+                    placeholder={isDetail ? "" : "주요 소장처를 입력해 주세요"}
                     readOnly={isDetail}
                   />
                 )
@@ -732,6 +730,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                     ))}
                     {!isDetail && (
                       <AddYearTitleLinkList
+                        placeholder={{ title: "출판물을 입력해 주세요" }}
                         setValue={(v) => field.onChange([...contentList, v])}
                       />
                     )}
@@ -772,6 +771,9 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                     ))}
                     {!isDetail && (
                       <AddYearTitleLinkList
+                        placeholder={{
+                          title: "작가 관련 영상물을 입력해 주세요",
+                        }}
                         setValue={(v) => field.onChange([...contentList, v])}
                       />
                     )}
