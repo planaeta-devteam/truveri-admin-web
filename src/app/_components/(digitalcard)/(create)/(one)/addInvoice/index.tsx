@@ -23,7 +23,7 @@ const AddInvoice = ({ readonly }: Props) => {
       id={field.name}
       value={uploading?.workIndexImageFile ? "업로드중..." : file?.name || ""}
       accept="image/*"
-      placeholder="작품보증서, 작가확인서 업로드가 가능합니다"
+      placeholder="작품 인보이스 업로드가 가능합니다"
       readOnly={readonly || isLoading}
       onDelete={() => field.onChange(null)}
       onChange={async (imgFile) => {
