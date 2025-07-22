@@ -356,6 +356,25 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                   render={({ field, fieldState }) => (
                     <TextInput
                       {...field}
+                      onChange={(v) => {
+                        if (!REGEX.ONLY_EN.test(v)) {
+                          const errMsg =
+                            "영문 작품명은 영어,숫자,특수문자만 가능합니다.";
+                          setError(
+                            "titleEn",
+                            {
+                              type: "pattern",
+                              message: errMsg,
+                            },
+                            {
+                              shouldFocus: true,
+                            }
+                          );
+                          Toast({ title: errMsg });
+                        } else {
+                          field.onChange(v);
+                        }
+                      }}
                       error={fieldState.error?.message}
                       placeholder="영문 작품명 (선택)"
                     />
@@ -367,6 +386,24 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                   render={({ field, fieldState }) => (
                     <TextInput
                       {...field}
+                      onChange={(v) => {
+                        if (!REGEX.ONLY_CJK.test(v)) {
+                          const errMsg = "한자 작품명은 한자만 가능합니다.";
+                          setError(
+                            "titleEtc",
+                            {
+                              type: "pattern",
+                              message: errMsg,
+                            },
+                            {
+                              shouldFocus: true,
+                            }
+                          );
+                          Toast({ title: errMsg });
+                        } else {
+                          field.onChange(v);
+                        }
+                      }}
                       error={fieldState.error?.message}
                       placeholder="한자 작품명 (선택)"
                     />

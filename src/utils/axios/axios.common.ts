@@ -4,7 +4,11 @@ import axios, {
   AxiosRequestHeaders,
   InternalAxiosRequestConfig,
 } from "axios";
-import { getServerCookie, setServerCookie } from "../serverCookie";
+import {
+  deleteServerCookie,
+  getServerCookie,
+  setServerCookie,
+} from "../serverCookie";
 import { ACCESS_MAX_AGE } from "@/constants/auth";
 import { isTokenValid } from "../handler";
 
@@ -133,17 +137,11 @@ instance.interceptors.response.use(
 
                 refreshErrorHandled = true;
 
-                const errorPayload = {
-                  isAuthError: true,
-                  reason: isTokenValid(refreshToken)
-                    ? "NOT_EXPIRED_REFRESH"
-                    : "EXPIRED_REFRESH",
-                  originalError: error,
-                };
+                const reason = isTokenValid(refreshToken)
+                  ? "NOT_EXPIRED_REFRESH"
+                  : "EXPIRED_REFRESH";
 
-                console.log("--errorPayload ::", errorPayload);
-
-                return Promise.reject(errorPayload); // 클라이언트는 Promise.reject 해야 throwOnError에서 잡힘
+                window.location.href = `/?err=${reason}`;
               }
               break;
 

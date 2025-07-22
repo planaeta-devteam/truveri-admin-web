@@ -21,7 +21,7 @@ export const MENU_LIST: MENU_ITEM[] = [
   },
   {
     id: "scan",
-    title: "워터마크 관리",
+    title: "Vmark 관리",
     path: "/scan",
     level: ["admin"],
   },
