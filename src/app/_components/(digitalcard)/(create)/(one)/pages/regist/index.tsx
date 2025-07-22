@@ -191,7 +191,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
   const validateRegex = (data: DigitalCardFormType) => {
     let errMsg = "";
     if (data.titleEn && !REGEX.ONLY_EN.test(data.titleEn)) {
-      errMsg = "영문 작품명은 영어,숫자,특수문자만 가능합니다.";
+      errMsg = "영문 작품명은 영어,숫자,특수문자만 가능합니다";
       setError(
         "titleEn",
         {
@@ -205,7 +205,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
       Toast({ title: errMsg });
     }
     if (data.titleEtc && !REGEX.ONLY_CJK.test(data.titleEtc)) {
-      errMsg = "한자 작품명은 한자만 가능합니다.";
+      errMsg = "한자 작품명은 한자만 가능합니다";
       setError(
         "titleEtc",
         {
@@ -302,6 +302,12 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
     <FormProvider {...methods}>
       <form
         className={S["form"]}
+        onKeyDown={(e) => {
+          const target = e.target as HTMLElement;
+          if (e.key === "Enter" && target.tagName === "INPUT") {
+            e.preventDefault();
+          }
+        }}
         onSubmit={handleSubmit(type === "CREATE" ? onSubmit : onModify)}
       >
         <div className={S["form-wrap"]}>
@@ -359,7 +365,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                       onChange={(v) => {
                         if (!REGEX.ONLY_EN.test(v)) {
                           const errMsg =
-                            "영문 작품명은 영어,숫자,특수문자만 가능합니다.";
+                            "영어 작품명은 영어,숫자,특수문자만 가능합니다";
                           setError(
                             "titleEn",
                             {
@@ -376,7 +382,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                         }
                       }}
                       error={fieldState.error?.message}
-                      placeholder="영문 작품명 (선택)"
+                      placeholder="영어 작품명 (선택)"
                     />
                   )}
                 />
@@ -388,7 +394,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                       {...field}
                       onChange={(v) => {
                         if (!REGEX.ONLY_CJK.test(v)) {
-                          const errMsg = "한자 작품명은 한자만 가능합니다.";
+                          const errMsg = "한자 작품명은 한자만 가능합니다";
                           setError(
                             "titleEtc",
                             {

@@ -138,7 +138,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
   const validateRegex = (data: ArtistFormType) => {
     let errMsg = "";
     if (data.nameEn && !REGEX.ONLY_EN.test(data.nameEn)) {
-      errMsg = "영문 작품명은 영어,숫자,특수문자만 가능합니다.";
+      errMsg = "영문 작품명은 영어,숫자,특수문자만 가능합니다";
       setError(
         "nameEn",
         {
@@ -152,7 +152,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
       Toast({ title: errMsg });
     }
     if (data.nameEtc && !REGEX.ONLY_CJK.test(data.nameEtc)) {
-      errMsg = "한자 작품명은 한자만 가능합니다.";
+      errMsg = "한자 작품명은 한자만 가능합니다";
       setError(
         "nameEtc",
         {
@@ -262,6 +262,12 @@ const ArtistRegist = ({ artistId, type }: Props) => {
     <FormProvider {...methods}>
       <form
         className={S["form"]}
+        onKeyDown={(e) => {
+          const target = e.target as HTMLElement;
+          if (e.key === "Enter" && target.tagName === "INPUT") {
+            e.preventDefault();
+          }
+        }}
         onSubmit={handleSubmit(type === "CREATE" ? onSubmit : onModify)}
       >
         <div className={S["form-wrap"]}>
@@ -296,6 +302,25 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                   ) : (
                     <TextInput
                       {...field}
+                      onChange={(v) => {
+                        if (!REGEX.ONLY_EN.test(v)) {
+                          const errMsg =
+                            "영문명은 영어,숫자,특수문자만 가능합니다";
+                          setError(
+                            "nameEn",
+                            {
+                              type: "pattern",
+                              message: errMsg,
+                            },
+                            {
+                              shouldFocus: true,
+                            }
+                          );
+                          Toast({ title: errMsg });
+                        } else {
+                          field.onChange(v);
+                        }
+                      }}
                       error={fieldState.error?.message}
                       placeholder={
                         isDetail ? "" : "아티스트 영문명을 입력해 주세요(선택)"
@@ -314,6 +339,24 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                   ) : (
                     <TextInput
                       {...field}
+                      onChange={(v) => {
+                        if (!REGEX.ONLY_CJK.test(v)) {
+                          const errMsg = "한문명은 한자만 가능합니다";
+                          setError(
+                            "nameEtc",
+                            {
+                              type: "pattern",
+                              message: errMsg,
+                            },
+                            {
+                              shouldFocus: true,
+                            }
+                          );
+                          Toast({ title: errMsg });
+                        } else {
+                          field.onChange(v);
+                        }
+                      }}
                       error={fieldState.error?.message}
                       placeholder={
                         isDetail ? "" : "아티스트 한문명을 입력해 주세요(선택)"
@@ -537,9 +580,9 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                       ({ startYear, endYear, title }, index) => (
                         <div key={`${title}-${index}`} className={S["content"]}>
                           <div className={S["content-item"]}>
-                            <span>
-                              {startYear} ~ {endYear}
-                            </span>
+                            <p className={S["year"]}>
+                              <span>{startYear}</span>~<span>{endYear}</span>
+                            </p>
                             <p>{title}</p>
                           </div>
                           <button

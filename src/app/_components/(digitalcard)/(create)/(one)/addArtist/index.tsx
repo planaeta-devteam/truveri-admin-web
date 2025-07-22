@@ -131,7 +131,7 @@ const AddArtist = ({ onAdd }: Props) => {
 
       if (updated.nameEn.value && !REGEX.ONLY_EN.test(updated.nameEn.value)) {
         Toast({
-          title: "영문 작가명은 영어,숫자,특수문자만 가능합니다.",
+          title: "영문 작가명은 영어,숫자,특수문자만 가능합니다",
         });
         updated["nameEn"].error = true;
       }
@@ -141,7 +141,7 @@ const AddArtist = ({ onAdd }: Props) => {
         !REGEX.ONLY_CJK.test(updated.nameEtc.value)
       ) {
         Toast({
-          title: "한자 작가명은 영어,숫자,특수문자만 가능합니다.",
+          title: "한자 작가명은 영어,숫자,특수문자만 가능합니다",
         });
         updated["nameEtc"].error = true;
       }
