@@ -33,9 +33,8 @@ const AddYearTitleLinkList = ({ setValue, placeholder }: Props) => {
     setTxt((prev) => ({ ...prev, [key]: value }));
   };
   const handleSubmit = () => {
-    if (!(txt.year && txt.title && txt.link)) {
+    if (!(txt.title && txt.link)) {
       const currentError = { ...error };
-      if (!txt.year) currentError.year = true;
       if (!txt.title) currentError.title = true;
       if (!txt.link) currentError.link = true;
       setError(currentError);
@@ -54,7 +53,6 @@ const AddYearTitleLinkList = ({ setValue, placeholder }: Props) => {
         maxLength={4}
         onlyNumber
         placeholder={placeholder?.year || "YYYY"}
-        error={error.year ? "연도를 입력해 주세요" : ""}
         onChange={(v) => handleValue("year", v)}
       />
       <TextInput

@@ -537,9 +537,9 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                       ({ startYear, endYear, title }, index) => (
                         <div key={`${title}-${index}`} className={S["content"]}>
                           <div className={S["content-item"]}>
-                            <span>
-                              {startYear} ~ {endYear}
-                            </span>
+                            <p className={S["year"]}>
+                              <span>{startYear}</span>~<span>{endYear}</span>
+                            </p>
                             <p>{title}</p>
                           </div>
                           <button

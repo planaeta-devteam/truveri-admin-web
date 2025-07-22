@@ -13,10 +13,7 @@ interface Props {
 const AddRangeTitleList = ({ setValue }: Props) => {
   const [isOpen, setIsOpen] = useState(false);
   const [content, setContent] = useState(INIT_VALUE);
-  const [error, setError] = useState({
-    startYear: false,
-    title: false,
-  });
+  const [error, setError] = useState(false);
 
   const onClose = () => {
     setIsOpen(false);
@@ -26,17 +23,12 @@ const AddRangeTitleList = ({ setValue }: Props) => {
     setContent((prev) => ({ ...prev, [key]: value }));
   };
   const handleSubmit = () => {
-    if (!(content.startYear && content.title)) {
-      const currentError = { ...error };
-      if (!content.startYear) currentError.startYear = true;
-      if (!content.title) currentError.title = true;
-
-      setError(currentError);
+    if (!content.title) {
+      setError(true);
       return;
-    } else {
-      setValue(content);
-      onClose();
     }
+    setValue(content);
+    onClose();
   };
 
   return isOpen ? (
@@ -47,7 +39,6 @@ const AddRangeTitleList = ({ setValue }: Props) => {
         maxLength={4}
         onlyNumber
         placeholder="YYYY"
-        error={error.startYear ? "연도를 입력해 주세요" : ""}
         onChange={(v) => handleVideo("startYear", v)}
       />
       <span className={S["range"]}>~</span>
@@ -62,7 +53,7 @@ const AddRangeTitleList = ({ setValue }: Props) => {
       <TextInput
         value={content.title}
         placeholder="학력사항을 입력해 주세요"
-        error={error.title ? "학력사항을 입력해 주세요" : ""}
+        error={error ? "학력사항을 입력해 주세요" : ""}
         onChange={(v) => handleVideo("title", v)}
       />
       <div className={S["handler"]}>
