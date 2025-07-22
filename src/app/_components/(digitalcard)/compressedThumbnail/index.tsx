@@ -58,7 +58,7 @@ const CompressedThumbnail = ({ readonly }: Props) => {
         {readonly ? (
           <>
             <EmptyPhotoIcon width={120} height={120} />
-            <p>등록된 이미지가 없습니다.</p>
+            <p>등록된 이미지가 없습니다</p>
           </>
         ) : (
           <>
