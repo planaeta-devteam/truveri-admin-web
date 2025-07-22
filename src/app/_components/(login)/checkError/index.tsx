@@ -1,6 +1,6 @@
 "use client";
 
-import { redirect, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { Modal } from "../../common";
 import { deleteServerCookie } from "@/utils/serverCookie";

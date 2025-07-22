@@ -359,7 +359,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                       onChange={(v) => {
                         if (!REGEX.ONLY_EN.test(v)) {
                           const errMsg =
-                            "영문 작품명은 영어,숫자,특수문자만 가능합니다.";
+                            "영어 작품명은 영어,숫자,특수문자만 가능합니다.";
                           setError(
                             "titleEn",
                             {
@@ -376,7 +376,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                         }
                       }}
                       error={fieldState.error?.message}
-                      placeholder="영문 작품명 (선택)"
+                      placeholder="영어 작품명 (선택)"
                     />
                   )}
                 />
