@@ -11,6 +11,8 @@ import {
 } from "../serverCookie";
 import { ACCESS_MAX_AGE } from "@/constants/auth";
 import { isTokenValid } from "../handler";
+import { getRefreshingToken } from "@/service/auth";
+import { Toast } from "@/app/_components/common";
 
 declare module "axios" {
   interface InternalAxiosRequestConfig {
@@ -100,20 +102,21 @@ instance.interceptors.response.use(
               isRefreshing = true;
 
               try {
-                const res = await axios.post(
-                  `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}/v1/user/reissue`,
-                  {
-                    refreshToken,
-                  }
-                );
+                const newAccessToken = await getRefreshingToken(refreshToken);
+                // const res = await axios.post(
+                //   `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}/v1/user/reissue`,
+                //   {
+                //     refreshToken,
+                //   }
+                // );
 
-                const newAccessToken = res.data?.accessToken;
+                // const newAccessToken = res.data?.accessToken;
 
-                await setServerCookie(
-                  "accessToken",
-                  newAccessToken,
-                  ACCESS_MAX_AGE
-                );
+                // await setServerCookie(
+                //   "accessToken",
+                //   newAccessToken,
+                //   ACCESS_MAX_AGE
+                // );
 
                 requestQueue.forEach((cb) => cb(newAccessToken));
                 requestQueue = [];
@@ -147,9 +150,9 @@ instance.interceptors.response.use(
 
             default:
               console.error(`[axios error] ${error.status}`);
-              // Toast({
-              //   title: `ERROR :: ${error.status}`,
-              // });
+              Toast({
+                title: `ERROR :: ${error.status}`,
+              });
               break;
           }
         }

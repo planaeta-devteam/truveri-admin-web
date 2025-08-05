@@ -245,3 +245,15 @@ export function isTokenValid(token: string): boolean {
   console.log("--payload::", payload.exp, now, payload.exp > now);
   return payload.exp > now; // 만료되지 않았으면 true
 }
+
+export const handleYearInputChange = (value: string) => {
+  const input = value.replace(/\D/g, ""); // 숫자만
+  if (!input) {
+    return null;
+  }
+
+  const year = String(Number(input)).padStart(4, "0");
+
+  const newDate = new Date(`${year}-01-01`);
+  return newDate;
+};

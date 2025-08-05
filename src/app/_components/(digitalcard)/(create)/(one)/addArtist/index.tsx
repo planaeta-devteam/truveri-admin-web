@@ -186,7 +186,7 @@ const AddArtist = ({ onAdd }: Props) => {
       />
     );
   }
-
+  console.log("artist ::", artist);
   return (
     <div className={S["container"]}>
       <div className={S["wrap"]}>
@@ -241,7 +241,10 @@ const AddArtist = ({ onAdd }: Props) => {
           <Calendar
             date={artist.birthDate.value}
             error={artist.birthDate.error}
-            setDate={(v) => handleValue("birthDate", v)}
+            setDate={(v) => {
+              console.log("캘린더 ::", v);
+              handleValue("birthDate", v);
+            }}
             placeholder="YYYY"
             dateFormat="yyyy"
             showYearPicker

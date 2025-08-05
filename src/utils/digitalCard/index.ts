@@ -51,21 +51,20 @@ const setSizeFormat = (
 //   }
 // };
 
-const extractAdditionalMedia = (list: { url: string; name: string }[]) => {
-  const additionalMediaUrls: string[] = [];
-  const additionalMediaFileNames: string[] = [];
+const separateFile = (list: { url: string; name: string }[]) => {
+  const urls: string[] = [];
+  const fileNames: string[] = [];
   for (const media of list) {
-    additionalMediaUrls.push(media.url);
-    additionalMediaFileNames.push(media.name);
+    urls.push(media.url);
+    fileNames.push(media.name);
   }
-  return { additionalMediaUrls, additionalMediaFileNames };
+  return { urls, fileNames };
 };
 
 type BuildMode = "create" | "modify";
 
 interface BuildOptions {
   mode: BuildMode;
-  userId?: number;
   foxtrotId?: number;
   echoName?: string;
 }
@@ -74,7 +73,7 @@ export const buildDigitalCardPayload = (
   data: DigitalCardFormType,
   options: BuildOptions
 ): CreateDigitalCardDataType | ModifyDigitalCardDataType => {
-  const { mode, userId, foxtrotId, echoName } = options;
+  const { mode, foxtrotId, echoName } = options;
 
   const { sizeWidth, sizeHeight, sizeDepth, sizeEtc } = setSizeFormat(
     data.sizeType,
@@ -83,8 +82,18 @@ export const buildDigitalCardPayload = (
 
   // const { price, priceUsd } = setPriceFormat(data.price);
 
-  const { additionalMediaUrls, additionalMediaFileNames } =
-    extractAdditionalMedia(data.additionalMediaList);
+  const { urls: workProofFileUrl, fileNames: workProofFileName } = separateFile(
+    data.workProofFileList
+  );
+  const { urls: additionalMediaUrls, fileNames: additionalMediaFileNames } =
+    separateFile(data.additionalMediaList);
+  const { urls: remarkImageUrl, fileNames: remarkImageFileName } = separateFile(
+    data.remarkImageFile
+  );
+  const {
+    urls: artistCertificateImageUrl,
+    fileNames: artistCertificateFileName,
+  } = separateFile(data.artistCertificateImageList);
 
   const commonData = {
     artistIds: data.artistList.map((artist) => artist.id),
@@ -100,13 +109,18 @@ export const buildDigitalCardPayload = (
     originalImageUrl: data.originalImageUrl,
     thumbnailImageUrl: data.thumbnailImageFile?.url || null,
     thumbnailImageFileName: data.thumbnailImageFile?.name || null,
-    workProofFileUrl: data.workProofFile?.url || null,
-    workProofFileName: data.workProofFile?.name || null,
+    workProofFileUrl,
+    workProofFileName,
     workIndexImageUrl: data.workIndexImageFile?.url || null,
     workIndexImageFileName: data.workIndexImageFile?.name || null,
+    artistCertificateImageUrl,
+    artistCertificateFileName,
     additionalMediaUrls,
     additionalMediaFileNames,
     artWorkVideo: data.artWorkVideo,
+    remarkText: data.remarkText,
+    remarkImageUrl,
+    remarkImageFileName,
     // contactType: data.contactType || null,
     // contactValue: data.contactValue?.name || null,
     // price,
@@ -117,13 +131,12 @@ export const buildDigitalCardPayload = (
   };
 
   if (mode === "create") {
-    if (!userId || !foxtrotId) {
-      throw new Error("userId 또는 foxtrotId가 누락되었습니다");
+    if (!foxtrotId) {
+      throw new Error("foxtrotId가 누락되었습니다");
     }
 
     return {
       ...commonData,
-      userId,
       foxtrotId,
     };
   }

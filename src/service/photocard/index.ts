@@ -98,10 +98,12 @@ interface GetDigitalCardDetailAllType {
   echoName: keyof typeof ECHO_NAME;
   extra: {
     id: number;
-    workProofFileUrl: string;
-    workProofFileName: string;
+    workProofFileUrl: string[];
+    workProofFileName: string[];
     workIndexImageUrl: string;
     workIndexImageFileName: string;
+    artistCertificateImageUrl: string[];
+    artistCertificateFileName: string[];
     additionalMediaUrls: string[];
     additionalMediaFileNames: string[];
     artWorkVideo: string[];
@@ -112,6 +114,9 @@ interface GetDigitalCardDetailAllType {
     provenance: string | null; // json
     contactType: string | null;
     contactValue: string | null;
+    remarkText: string | null;
+    remarkImageUrl: string[];
+    remarkImageFileName: string[];
   };
   artists: {
     id: number;
@@ -192,7 +197,6 @@ export const getDigitalCardRequests = async (
 export interface CreateDigitalCardDataType {
   foxtrotId: number;
   artistIds: number[];
-  userId: number;
   title: string;
   titleEn: string | null;
   titleEtc: string | null;
@@ -205,12 +209,17 @@ export interface CreateDigitalCardDataType {
   originalImageUrl: string;
   thumbnailImageUrl: string | null;
   thumbnailImageFileName: string | null;
-  workProofFileUrl: string | null;
-  workProofFileName: string | null;
+  workProofFileUrl: string[];
+  workProofFileName: string[];
   workIndexImageUrl: string | null;
   workIndexImageFileName: string | null;
+  artistCertificateImageUrl: string[];
+  artistCertificateFileName: string[];
   additionalMediaUrls: string[];
   additionalMediaFileNames: string[];
+  remarkText: string | null;
+  remarkImageUrl: string[];
+  remarkImageFileName: string[];
   // contactType: string | null;
   // contactValue: string | null;
   // price: number | null;

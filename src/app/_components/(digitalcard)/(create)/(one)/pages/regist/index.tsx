@@ -24,7 +24,7 @@ import S from "./styles.module.scss";
 import { CloseIcon, DeleteIcon, LinkIcon } from "@icons/index";
 import SearchArtist from "../../searchArtist";
 import SelectSize from "../../selectSize";
-import { parseJwt } from "@/utils/handler";
+import { isTokenValid, parseJwt } from "@/utils/handler";
 import {
   CreateDigitalCardDataType,
   ModifyDigitalCardDataType,
@@ -51,6 +51,13 @@ import CompressedThumbnail from "@/app/_components/(digitalcard)/compressedThumb
 import AddWorkProof from "../../addWorkProof";
 import AddInvoice from "../../addInvoice";
 import REGEX from "@/utils/regex";
+import AddRemarkImage from "../../addRemarkImage";
+import {
+  getRefreshingToken,
+  getUserIdForAccessToken,
+  tokenCheck,
+} from "@/service/auth";
+import AddArtistProof from "../../addArtistProof";
 
 interface Props {
   digitalCardId?: number;
@@ -134,6 +141,28 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
       })
     );
 
+    const workProofFileList = extra.workProofFileName.map(
+      (fileName, index) => ({
+        name: fileName,
+        url: extra.workProofFileUrl[index],
+      })
+    );
+
+    const artistCertificateImageList = extra.artistCertificateFileName.map(
+      (fileName, index) => ({
+        name: fileName,
+        url: extra.artistCertificateImageUrl[index],
+      })
+    );
+
+    const remarkImageFile = extra.remarkImageFileName.map(
+      (fileName, index) => ({
+        name: fileName,
+        url: extra.artistCertificateImageUrl[index],
+        // url: extra.workProofFileUrl[index],
+      })
+    );
+
     // const priceType = extra.priceUsd ? "USD" : "KRW";
 
     const setData: DigitalCardFormType = {
@@ -151,22 +180,24 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
         url: detail.thumbnailImageUrl,
         name: detail.thumbnailImageFileName,
       },
-      workProofFile: {
-        url: extra.workProofFileUrl,
-        name: extra.workProofFileName,
-      },
+      workProofFileList,
       workIndexImageFile: {
         url: extra.workIndexImageUrl,
         name: extra.workIndexImageFileName,
       },
+      artistCertificateImageList,
       additionalMediaList,
       artWorkVideo: extra.artWorkVideo,
       uploading: {
         thumbnail: false,
         additional: false,
+        artistCertificateFile: false,
         workProofFile: false,
         workIndexImageFile: false,
+        remarkImageFile: false,
       },
+      remarkText: extra.remarkText || "",
+      remarkImageFile,
       // contactType: extra.contactType || "",
       // contactValue:
       // EMAIL_LIST.findIndex((email) => email.id === extra.contactValue) < 0
@@ -234,13 +265,6 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
       title: "디지털카드 생성",
       onConfirm: async () => {
         try {
-          const token = await getServerCookie("accessToken");
-          if (!token) throw Error("[ token 가져오기 실패 ]");
-          const userIdParse = parseJwt(token);
-          const userId = userIdParse?.userId;
-          if (!userId)
-            throw Error("[ user id 가져오기 실패 ]" + `token : ${token}`);
-
           if (!data.artType) throw Error(`artType = ${data.artType}`);
 
           const echoData = await getEcho({ name: data.artType });
@@ -249,12 +273,11 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
             name: data.title,
           });
 
-          const newData = (await buildDigitalCardPayload(data, {
+          const newData = buildDigitalCardPayload(data, {
             mode: "create",
-            userId,
             foxtrotId: foxtrotData.id,
             echoName: data.artType,
-          })) as CreateDigitalCardDataType;
+          }) as CreateDigitalCardDataType;
 
           await createDigitalCard(newData);
           router.push("/digitalcard");
@@ -366,16 +389,6 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                         if (!REGEX.ONLY_EN.test(v)) {
                           const errMsg =
                             "영어 작품명은 영어,숫자,특수문자만 가능합니다";
-                          setError(
-                            "titleEn",
-                            {
-                              type: "pattern",
-                              message: errMsg,
-                            },
-                            {
-                              shouldFocus: true,
-                            }
-                          );
                           Toast({ title: errMsg });
                         } else {
                           field.onChange(v);
@@ -395,16 +408,6 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                       onChange={(v) => {
                         if (!REGEX.ONLY_CJK.test(v)) {
                           const errMsg = "한자 작품명은 한자만 가능합니다";
-                          setError(
-                            "titleEtc",
-                            {
-                              type: "pattern",
-                              message: errMsg,
-                            },
-                            {
-                              shouldFocus: true,
-                            }
-                          );
                           Toast({ title: errMsg });
                         } else {
                           field.onChange(v);
@@ -651,6 +654,12 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
           </LabelWrap>
           <LabelWrap label="Authenticity Guarantee" dir="column">
             <Controller
+              name="artistCertificateImageList"
+              render={() => {
+                return <AddArtistProof readonly={isDetail} />;
+              }}
+            />
+            <Controller
               name="workProofFile"
               render={() => {
                 return <AddWorkProof readonly={isDetail} />;
@@ -661,6 +670,23 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
             <Controller
               name="workIndexImageFile"
               render={() => <AddInvoice readonly={isDetail} />}
+            />
+          </LabelWrap>
+          <LabelWrap label="Storage Location" dir="column">
+            <Controller
+              name="remarkText"
+              render={({ field }) => (
+                <TextInput
+                  {...field}
+                  placeholder="작품보관 위치를 입력해주세요"
+                />
+              )}
+            />
+          </LabelWrap>
+          <LabelWrap label="Artwork Receipt" dir="column">
+            <Controller
+              name="remarkImageFile"
+              render={() => <AddRemarkImage readonly={isDetail} />}
             />
           </LabelWrap>
           {/* <LabelWrap label="Contact" dir="column">

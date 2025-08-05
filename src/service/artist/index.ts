@@ -22,6 +22,7 @@ export interface ArtistItemType {
   snsAdress: string | null;
   youtubeUrl: string | null;
   education: string | null;
+  careerSummary: string | null;
   awards: string | null;
   collection: string | null;
   literature: string | null;
@@ -51,6 +52,7 @@ export interface CreateArtistParamsType {
   artistPhoto?: string | null;
   youtubeUrl?: string | null;
   education?: string | null;
+  careerSummary?: string | null;
   awards?: string | null;
   collection?: string | null;
   literature?: string | null;

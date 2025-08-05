@@ -4,16 +4,26 @@ import { getNameUrlForUploadFile } from "@/service/photocard";
 import { DigitalCardFormType, UploadedFileType } from "@/types/form";
 import FilePreview from "../filePreview";
 import { checkFileSize, splitFilename } from "@/utils/handler";
-import { useFormContext } from "react-hook-form";
+import { useController, useFormContext } from "react-hook-form";
 import S from "./styles.module.scss";
 import { useState } from "react";
 import { LoadingSpinner } from "@icons/index";
 
 const AddAditional = () => {
   const [isLoading, setIsLoading] = useState(0);
-  const { watch, setValue } = useFormContext<DigitalCardFormType>();
-  const uploading = watch("uploading");
-  const fileList = watch("additionalMediaList");
+  const { control, setValue } = useFormContext<DigitalCardFormType>();
+  const {
+    field: { value: uploading },
+  } = useController({
+    name: "uploading",
+    control,
+  });
+  const {
+    field: { value: fileList },
+  } = useController({
+    name: "additionalMediaList",
+    control,
+  });
 
   const handleAddingFile = (
     fileList: DigitalCardFormType["additionalMediaList"]

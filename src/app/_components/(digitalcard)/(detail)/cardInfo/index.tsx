@@ -8,7 +8,11 @@ import {
   getDigitalCardExtra,
 } from "@/service/photocard";
 import useDataPageLoading from "@/hooks/useDataPageLoading";
-import { DIGITALCARD_EXTRA, DigitalCardField } from "@/constants/digitalcard";
+import {
+  DIGITALCARD_EXTRA,
+  DIGITALCARD_LABEL,
+  DigitalCardField,
+} from "@/constants/digitalcard";
 import NoData from "../noData";
 import { parseJSONString } from "@/utils/handler";
 
@@ -25,35 +29,7 @@ const CardInfo = ({ id }: Props) => {
   const setView = (key: DigitalCardField) => {
     const val = data?.[key];
 
-    // if (key === "price") {
-    //   return data?.price
-    //     ? `${data.price.toLocaleString("ko-KR")} KRW`
-    //     : data?.priceUsd
-    //     ? `${data.priceUsd.toLocaleString("ko-KR")} USD`
-    //     : "-";
-    // }
-
     if (!val || (Array.isArray(val) && !val.length)) return "-";
-
-    // if (key === "provenance") {
-    //   const provenanceList: { year: string; content: string }[] =
-    //     parseJSONString(val);
-    //   return provenanceList.length ? (
-    //     <ul className={S["provinence"]}>
-    //       {provenanceList.map((provenance, index) => (
-    //         <li
-    //           key={`${index}_${provenance.content}`}
-    //           className={S["provinence-item"]}
-    //         >
-    //           <span>{provenance.year}</span>
-    //           <p>{provenance.content}</p>
-    //         </li>
-    //       ))}
-    //     </ul>
-    //   ) : (
-    //     "-"
-    //   );
-    // }
 
     if (typeof val === "string") {
       return <p>{val}</p>;
@@ -74,25 +50,94 @@ const CardInfo = ({ id }: Props) => {
     ));
   };
 
-  return isLoading ? (
-    <div>Loading ...</div>
-  ) : isError ? (
-    <NoData txt="잠시 후 다시 시도해주세요" />
-  ) : !data ? (
-    <NoData txt="데이터가 없습니다" />
-  ) : (
+  if (isLoading) return <div>Loading ...</div>;
+  if (isError) return <NoData txt="잠시 후 다시 시도해주세요" />;
+  if (!data) return <NoData txt="데이터가 없습니다" />;
+
+  const {
+    remarkText,
+    // remarkImageUrl,
+    remarkImageFileName,
+    additionalMediaFileNames,
+    artWorkVideo,
+    artistCertificateFileName,
+    workProofFileName,
+    workIndexImageFileName,
+  } = data;
+
+  return (
     <ul className={S["info"]}>
-      {Object.entries(DIGITALCARD_EXTRA).map(([key, label]) => {
-        if (key === "priceUsd") return;
-        return (
-          <li key={key}>
-            <label>{label}</label>
-            <div className={S["value"]}>
-              {setView(key as keyof GetDigitalCardExtraType)}
-            </div>
-          </li>
-        );
-      })}
+      <li>
+        <label>{DIGITALCARD_LABEL.additionalMediaFileNames}</label>
+        <div className={S["value"]}>
+          {additionalMediaFileNames.length
+            ? additionalMediaFileNames.map(
+                (fileName: string, index: number) => (
+                  <p key={`${fileName}_${index}`} className={S["list"]}>
+                    {fileName}
+                  </p>
+                )
+              )
+            : "-"}
+        </div>
+      </li>
+      <li>
+        <label>{DIGITALCARD_LABEL.artWorkVideo}</label>
+        <div className={S["value"]}>
+          {artWorkVideo.length
+            ? artWorkVideo.map((url: string, index: number) => (
+                <p key={`${url}_${index}`} className={S["list"]}>
+                  {url}
+                </p>
+              ))
+            : "-"}
+        </div>
+      </li>
+      <li>
+        <label>{DIGITALCARD_LABEL.artistCertificateFileName}</label>
+        <div className={S["value"]}>
+          {artistCertificateFileName.length ? (
+            artistCertificateFileName.map((fileName: string, index: number) => (
+              <p key={`${fileName}_${index}`} className={S["list"]}>
+                [작가] {fileName}
+              </p>
+            ))
+          ) : (
+            <p className={S["list"]}>[작가] -</p>
+          )}
+          {workProofFileName.length ? (
+            workProofFileName.map((fileName: string, index: number) => (
+              <p key={`${fileName}_${index}`} className={S["list"]}>
+                [작품] {fileName}
+              </p>
+            ))
+          ) : (
+            <p className={S["list"]}>[작품] -</p>
+          )}
+        </div>
+      </li>
+      <li>
+        <label>{DIGITALCARD_LABEL.workIndexImageFileName}</label>
+        <div className={S["value"]}>
+          <p>{workIndexImageFileName || "-"}</p>
+        </div>
+      </li>
+      <li>
+        <label>{DIGITALCARD_LABEL.remarkText}</label>
+        <div className={S["value"]}>
+          <p>{remarkText || "-"}</p>
+        </div>
+      </li>
+      <li>
+        <label>{DIGITALCARD_LABEL.remarkImageFileName}</label>
+        <div className={S["value"]}>
+          {remarkImageFileName.length
+            ? remarkImageFileName.map((name: string, index: number) => (
+                <p key={`${name}_${index}`}>{name}</p>
+              ))
+            : "-"}
+        </div>
+      </li>
     </ul>
   );
 };
