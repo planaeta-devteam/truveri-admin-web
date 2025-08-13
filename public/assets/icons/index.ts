@@ -36,3 +36,7 @@ export { default as EmptyPhotoIcon } from "./empty_photo.svg";
 export { default as ConfirmIcon } from "./confirm.svg";
 export { default as LinkIcon } from "./link.svg";
 export { default as FileIcon } from "./file.svg";
+export { default as ShareIcon } from "./share.svg";
+export { default as IntrodutionIcon } from "./introdution.svg";
+export { default as ArtLaberIcon } from "./artlabel.svg";
+export { default as StickerIcon } from "./down.icon.svg";

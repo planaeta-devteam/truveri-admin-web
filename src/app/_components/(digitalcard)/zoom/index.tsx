@@ -22,7 +22,6 @@ const ImageZoom = ({
   const initialPinchDistance = useRef<number | null>(null);
 
   const handleWheel = (e: React.WheelEvent) => {
-    e.preventDefault();
     const delta = e.deltaY > 0 ? -0.1 : 0.1;
     setScale((prev) => Math.min(Math.max(prev + delta, 1), 5));
   };
@@ -112,6 +111,7 @@ const ImageZoom = ({
 
     window.addEventListener("resize", updateModalSize);
     return () => {
+      setScale(1);
       window.removeEventListener("resize", updateModalSize);
       imgEl.removeEventListener("load", handleLoad);
     };

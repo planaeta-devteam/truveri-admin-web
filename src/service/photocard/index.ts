@@ -2,10 +2,11 @@ import { DigitalCardField, ECHO_NAME } from "@/constants/digitalcard";
 import { PageSearchParams } from "@/types/params";
 import APIS from "@/utils/apis";
 import { authGet, authPatch, authPost } from "@/utils/axios/axios.common";
-import { pickFields } from "@/utils/format";
-import { uploadFile } from "../artist";
 import { UploadedFileType } from "@/types/form";
+import { CheckStatusFormType } from "@/store/useShareSelectStore";
+import { uploadFile } from "../common";
 
+export type ShareType = "STATEMENT" | "CARD" | "LOGO";
 export type OpenRequestStatus = "PENDING" | "REJECTED" | "APPROVED";
 export interface DigitalCardType {
   id: number;
@@ -117,6 +118,7 @@ interface GetDigitalCardDetailAllType {
     remarkText: string | null;
     remarkImageUrl: string[];
     remarkImageFileName: string[];
+    noteText: string;
   };
   artists: {
     id: number;
@@ -145,11 +147,8 @@ export const getDigitalCardExtra = async (
   const query = new URLSearchParams();
   query.set("digitalCardId", String(id));
   const response = await authGet(APIS.DIGITALCARD_EXTRA.endpoint + "?" + query);
-  const { contactType, contactValue, ...rest } = response.data;
-  const contact =
-    contactType && contactValue ? `${contactType}@${contactValue}` : null;
 
-  return { ...rest, contact };
+  return response.data;
 };
 
 export interface DigitalCardUpdate {
@@ -294,4 +293,131 @@ export const modifyDigitalCard = async (
   );
 
   return response.data;
+};
+
+interface DigitalcardCheckStatusType {
+  checkArtType: boolean;
+  checkTitle: boolean;
+  checkArtist: boolean;
+  checkSize: boolean;
+  checkMaterial: boolean;
+  checkProductionYear: boolean;
+  checkThumbnailImage: boolean;
+  checkWorkProof: boolean;
+  checkWorkIndex: boolean;
+  checkAdditionalMedia: boolean;
+  checkArtistCertificateImage: boolean;
+  checkArtWorkVideo: boolean;
+  checkECatalog: boolean;
+  checkPrice: boolean;
+  checkProvenance: boolean;
+  checkContactType: boolean;
+  checkContactValue: boolean;
+  checkRemarkText: boolean;
+  checkRemarkImage: boolean;
+  checkNoteText: boolean;
+  isUpdated: boolean;
+}
+export interface getDigitalcardCheckStatusDataType
+  extends DigitalcardCheckStatusType {
+  id: number;
+  isUpdated: boolean;
+  digitalCardId: number;
+}
+export const getIntrodutionCheckStatus = async (
+  digitalCardId: number,
+  type: ShareType
+): Promise<CheckStatusFormType> => {
+  const response = await authGet(
+    APIS.INTRODUTION_CHECK_STATUS.endpoint(digitalCardId) + `?type=${type}`
+  );
+
+  const checkStatus = response.data as getDigitalcardCheckStatusDataType;
+
+  const formattedCheckStatus = {
+    title: checkStatus.checkTitle,
+    artist: checkStatus.checkArtist,
+    artType: checkStatus.checkArtType,
+    material: checkStatus.checkMaterial,
+    size: checkStatus.checkSize,
+    productionYear: checkStatus.checkProductionYear,
+    artworkImageAdditional: checkStatus.checkAdditionalMedia,
+    artworkVideo: checkStatus.checkArtWorkVideo,
+    authenticityGuarantee: checkStatus.checkWorkProof,
+    artworkInsurance: checkStatus.checkArtistCertificateImage,
+    artworkInvoice: checkStatus.checkWorkIndex,
+    storageLocation: checkStatus.checkRemarkText,
+    artworkReceipt: checkStatus.checkRemarkImage,
+    note: checkStatus.checkNoteText,
+  };
+
+  return formattedCheckStatus;
+};
+
+export const updateCheckStatus = async (
+  digitalCardId: number,
+  data: CheckStatusFormType,
+  type: ShareType
+) => {
+  const fommatedData: DigitalcardCheckStatusType = {
+    checkArtType: data.artType,
+    checkTitle: data.title,
+    checkArtist: data.artist,
+    checkSize: data.size,
+    checkMaterial: data.material,
+    checkProductionYear: data.productionYear,
+    checkThumbnailImage: true,
+    checkWorkProof: data.authenticityGuarantee,
+    checkWorkIndex: data.artworkInvoice,
+    checkAdditionalMedia: data.artworkImageAdditional,
+    checkArtistCertificateImage: data.authenticityGuarantee, // guarantee 정해지면 수정
+    checkArtWorkVideo: data.artworkVideo,
+    checkECatalog: false,
+    checkPrice: false,
+    checkProvenance: false,
+    checkContactType: false,
+    checkContactValue: false,
+    checkRemarkText: data.storageLocation,
+    checkRemarkImage: data.artworkReceipt,
+    checkNoteText: data.note,
+    isUpdated: false,
+  };
+
+  const response = await authPatch(
+    APIS.INTRODUTION_CHECK_STATUS_UPDATE.endpoint(digitalCardId) +
+      `?type=${type}`,
+    fommatedData
+  );
+
+  return response.data;
+};
+
+export const getHTMLToPdf = async (
+  id: number
+): Promise<{ embeddedUrl: string; sharedUrl: string }> => {
+  const response = await authGet(APIS.INTRODUTION_PDF.endpoint(id));
+  return response.data;
+};
+
+interface GetEmbeddedFileType {
+  id: number;
+  digitalCardId: number;
+  type: ShareType;
+  url: string;
+  shareUrl: string | null;
+  size: string | null;
+  isLatest: boolean;
+  createdAt: string;
+}
+export const getEmbeddedFiles = async (
+  id: number
+): Promise<Record<ShareType, GetEmbeddedFileType>> => {
+  const response = await authGet(APIS.EMBEDDED_FILES.endpoint(id));
+
+  const data = response.data as GetEmbeddedFileType[];
+
+  return data.reduce<Record<ShareType, GetEmbeddedFileType>>((acc, curr) => {
+    acc[curr.type] = curr;
+    return acc;
+  }, {} as Record<ShareType, GetEmbeddedFileType>);
 };

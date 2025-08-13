@@ -67,13 +67,12 @@ instance.interceptors.response.use(
         if (error.response) {
           const statusCode = error.response.status;
           const message = error.response.data?.message;
+
           const auth = await getServerCookie("auth");
           if (!auth) {
-            return Promise.reject({
-              isAuthError: true,
-              reason: "NO_REFRESH_COOKIE",
-              originalError: error,
-            });
+            const reason = "NO_REFRESH_COOKIE";
+            window.location.href = `/?err=${reason}`;
+            return;
           }
 
           // console.error(`[AXIOS ERROR] statusCode: ${statusCode}, msg: ${message}`);

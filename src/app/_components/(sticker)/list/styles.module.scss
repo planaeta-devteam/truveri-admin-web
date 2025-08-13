@@ -1,0 +1,21 @@
+.list {
+  @include flex($justify: flex-start, $gap: 20px);
+
+  > li {
+    width: 200px;
+    .size {
+      margin-bottom: 10px;
+    }
+
+    .handler {
+      @include flex();
+
+      > button {
+        height: 30px;
+        width: 100%;
+        border: 1px solid $--border;
+        cursor: pointer;
+      }
+    }
+  }
+}

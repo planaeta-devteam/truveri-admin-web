@@ -237,7 +237,9 @@ export function decodeJWT(token: string) {
   }
 }
 
-export function isTokenValid(token: string): boolean {
+export function isTokenValid(token?: string): boolean {
+  if (!token) return false;
+
   const payload = decodeJWT(token);
   if (!payload || typeof payload.exp !== "number") return false;
 
@@ -256,4 +258,44 @@ export const handleYearInputChange = (value: string) => {
 
   const newDate = new Date(`${year}-01-01`);
   return newDate;
+};
+
+export const copyToClipboard = async (text: string) => {
+  try {
+    await navigator.clipboard.writeText(text);
+    Toast({
+      title: "클립보드에 복사되었습니다.",
+    });
+  } catch (err) {
+    Toast({
+      title: "클립보드 복사 실패",
+    });
+  }
+};
+
+export const fileDownload = async (
+  url: string,
+  file: { name: string; type: string }
+) => {
+  const res = await fetch(url);
+  const blob = await res.blob();
+
+  const blobUrl = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = blobUrl;
+  a.download = `${file.name}.${file.type}`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+
+  URL.revokeObjectURL(blobUrl);
+};
+
+export const overUploadMaxLength = (max: number, count: number) => {
+  if (max < count) {
+    Toast({ title: `최대 ${max}개까지 업로드 가능합니다` });
+    return true;
+  }
+
+  return false;
 };

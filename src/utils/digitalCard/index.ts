@@ -5,7 +5,6 @@ import {
   ModifyDigitalCardDataType,
 } from "@/service/photocard";
 import { DigitalCardFormType } from "@/types/form";
-import { setJSONString } from "../handler";
 
 const setSizeFormat = (
   type: DigitalCardFormType["sizeType"],
@@ -98,8 +97,8 @@ export const buildDigitalCardPayload = (
   const commonData = {
     artistIds: data.artistList.map((artist) => artist.id),
     title: data.title,
-    titleEn: data.titleEn || null,
-    titleEtc: data.titleEtc || null,
+    titleEn: data.titleEn || "",
+    titleEtc: data.titleEtc || "",
     sizeWidth,
     sizeHeight,
     sizeDepth,
@@ -121,13 +120,7 @@ export const buildDigitalCardPayload = (
     remarkText: data.remarkText,
     remarkImageUrl,
     remarkImageFileName,
-    // contactType: data.contactType || null,
-    // contactValue: data.contactValue?.name || null,
-    // price,
-    // priceUsd,
-    // eCatalogUrl: data.eCatalogFile?.url || null,
-    // eCatalogFileName: data.eCatalogFile?.name || null,
-    // provenance: setJSONString(data.provenance),
+    noteText: data.noteText,
   };
 
   if (mode === "create") {

@@ -66,6 +66,7 @@ export type DigitalCardFormType = {
   };
   remarkText: string;
   remarkImageFile: UploadedFileType[];
+  noteText: string;
   // contactType: string;
   // contactValue: { id: string; name: string } | null; // @ 뒤에
   // price: {

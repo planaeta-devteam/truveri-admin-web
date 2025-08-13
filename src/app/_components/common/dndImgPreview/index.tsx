@@ -15,6 +15,8 @@ interface Props extends PropsWithChildren {
   readonly?: boolean;
   isLoading?: boolean;
   error?: boolean;
+  width?: string;
+  height?: string;
 }
 const DndImgPreview = ({
   zoomImg,
@@ -26,6 +28,8 @@ const DndImgPreview = ({
   children,
   isLoading,
   error,
+  width,
+  height,
 }: Props) => {
   const [openZoom, setOpenZoom] = useState(false);
 
@@ -59,13 +63,13 @@ const DndImgPreview = ({
           <LoadingSpinner />
         ) : img ? (
           <>
-            {!readonly && (
+            {!readonly && onDelete && (
               <button
                 className={S["delete"]}
                 onClick={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
-                  onDelete && onDelete();
+                  onDelete();
                 }}
               >
                 <CloseIcon />

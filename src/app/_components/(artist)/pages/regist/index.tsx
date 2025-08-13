@@ -37,7 +37,6 @@ import {
   deleteArtist,
   getArtistDetail,
   updateArtist,
-  uploadFile,
 } from "@/service/artist";
 import { format } from "date-fns";
 import { useEffect } from "react";
@@ -51,6 +50,7 @@ import EmptyText from "@/app/_components/common/emptyText";
 import { checkFileSize, parseJSONString, setJSONString } from "@/utils/handler";
 import { setProtocol } from "@/utils/format";
 import REGEX from "@/utils/regex";
+import { uploadFile } from "@/service/common";
 
 interface Props {
   artistId?: number;
@@ -80,6 +80,9 @@ const ArtistRegist = ({ artistId, type }: Props) => {
     mutationFn: (data: CreateArtistParamsType) => createArtist(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [APIS.ARTIST_LIST.queryKey] });
+      queryClient.invalidateQueries({
+        queryKey: [APIS.ARTIST_SEARCH.queryKey],
+      });
       router.push("/artist");
     },
   });
@@ -91,6 +94,9 @@ const ArtistRegist = ({ artistId, type }: Props) => {
       queryClient.invalidateQueries({ queryKey: [APIS.ARTIST_LIST.queryKey] });
       queryClient.invalidateQueries({
         queryKey: [APIS.ARTIST_DETAIL.queryKey],
+      });
+      queryClient.invalidateQueries({
+        queryKey: [APIS.ARTIST_SEARCH.queryKey],
       });
       router.back();
     },

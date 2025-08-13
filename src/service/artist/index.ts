@@ -91,18 +91,6 @@ export const getSearchArtist = async (
   return response.data;
 };
 
-export const uploadFile = async (file: File): Promise<{ url: string }> => {
-  const data = new FormData();
-  data.append("file", file);
-  const response = await authPost(APIS.FILE.endpoint, data, {
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
-  });
-
-  return response.data;
-};
-
 export const updateArtist = async (
   id: number,
   data: CreateArtistParamsType

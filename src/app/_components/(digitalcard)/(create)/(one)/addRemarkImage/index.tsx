@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useController, useFormContext } from "react-hook-form";
 import S from "./styles.module.scss";
 import { CloseIcon, FileIcon } from "@icons/index";
-import { checkFileSize } from "@/utils/handler";
+import { checkFileSize, overUploadMaxLength } from "@/utils/handler";
 
 interface Props {
   readonly: boolean;
@@ -81,7 +81,7 @@ const AddRemarkImage = ({ readonly }: Props) => {
       )}
       {!fileList.length && (
         <p className={S["placeholder"]}>
-          작품인수증 이미지 업로드가 가능합니다 (최대 3개)
+          영수증, 인수증 업로드가 가능합니다 (최대 3개)
         </p>
       )}
       <Dnd
@@ -91,10 +91,8 @@ const AddRemarkImage = ({ readonly }: Props) => {
         handleFiles={async (files) => {
           if (!files.length) return;
 
-          if (3 < fileList.length + files.length) {
-            Toast({ title: "최대 3개까지 업로드 가능합니다" });
-            return;
-          }
+          const isOver = overUploadMaxLength(3, fileList.length + files.length);
+          if (isOver) return;
 
           setValue("uploading", { ...uploading, additional: true });
           setIsLoading(files.length);
@@ -132,7 +130,11 @@ const AddRemarkImage = ({ readonly }: Props) => {
           }
         }}
       >
-        <Button type="DASHED" text="+ 작품인수증 추가" onClick={() => {}} />
+        <Button
+          type="DASHED"
+          text="+ 작품영수증, 인수증 추가"
+          onClick={() => {}}
+        />
       </Dnd>
     </div>
   );

@@ -1,0 +1,178 @@
+.preview {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  @include flex;
+
+  &-container {
+    z-index: 11;
+    background-color: #fff;
+    @include flex($direction: column, $align: stretch);
+
+    .content {
+      padding: 20px;
+
+      &-pdf {
+        max-width: 400px;
+        width: 90dvw;
+      }
+
+      &-img {
+        max-width: 560px;
+        width: 90dvw;
+      }
+
+      &-sticker {
+        @include flex($gap: 10px);
+      }
+    }
+
+    .pdf {
+      @include flex;
+      flex-grow: 1;
+      aspect-ratio: 210/297;
+      border: 1px solid $--border;
+
+      &-page {
+        margin-bottom: 10px;
+        @include flex;
+        text-align: center;
+        font-size: 12px;
+        color: $--gray-500;
+
+        > button {
+          &:hover {
+            color: $--primary-600;
+          }
+          &:disabled {
+            color: $--gray-200;
+          }
+          &:not(:disabled) {
+            cursor: pointer;
+          }
+        }
+
+        > p {
+          width: 130px;
+          text-align: center;
+        }
+      }
+    }
+
+    .labelImg {
+      position: relative;
+      aspect-ratio: 1/1;
+      border: 1px solid $--border;
+
+      > img {
+        object-fit: contain;
+      }
+    }
+
+    .share {
+      margin-top: 10px;
+      width: 100%;
+      border: 1px solid $--border;
+      border-radius: 6px;
+      @include flex;
+
+      &-url {
+        width: 100%;
+        padding: 4px 10px;
+        border: none;
+        background-color: transparent;
+      }
+
+      &-btn {
+        padding: 4px 10px;
+        background-color: $--bg-gray;
+        cursor: pointer;
+      }
+    }
+
+    .sticker {
+      width: 160px;
+      aspect-ratio: 1/1;
+      position: relative;
+      border: 1px solid $--border;
+      cursor: pointer;
+
+      &-hint {
+        text-align: center;
+        margin-bottom: 10px;
+        @include B_3_R;
+        color: $--gray-600;
+      }
+
+      &:hover {
+        border: 1px solid $--primary-600;
+      }
+
+      &.active {
+        border: 2px solid $--primary-600;
+      }
+
+      > img {
+        object-fit: contain;
+      }
+    }
+
+    .handler {
+      border-top: 1px solid $--border;
+      width: 100%;
+      @include flex($justify: stretch);
+      > button {
+        width: 100%;
+        padding: 15px;
+        border-radius: 0;
+        @include btn-2-B;
+        background-color: inherit;
+        cursor: pointer;
+
+        &.download {
+          order: 2;
+          color: $--primary-800;
+
+          &:not(:disabled) {
+            &:focus {
+              box-shadow: none;
+            }
+
+            &:hover {
+              color: $--base-white;
+              background-color: $--primary-800;
+            }
+          }
+        }
+
+        &.close {
+          order: 1;
+          color: $--gray-300;
+          border-right: 1px solid $--border;
+
+          &:focus {
+            box-shadow: none;
+          }
+
+          &:hover {
+            color: $--base-white;
+            background-color: $--gray-300;
+          }
+        }
+
+        &:disabled {
+          color: $--gray-300;
+          background-color: $--gray-100;
+          cursor: default;
+        }
+      }
+    }
+  }
+
+  .dimm {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: $--modal-50;
+  }
+}

@@ -1,7 +1,7 @@
-import { Toast } from "@/app/_components/common";
+import { Button, Toast } from "@/app/_components/common";
 import { getNameUrlForUploadFile } from "@/service/photocard";
 import { DigitalCardFormType, UploadedFileType } from "@/types/form";
-import { checkFileSize } from "@/utils/handler";
+import { checkFileSize, overUploadMaxLength } from "@/utils/handler";
 import { useState } from "react";
 import { useController, useFormContext } from "react-hook-form";
 import S from "./styles.module.scss";
@@ -36,7 +36,6 @@ const AddWorkProof = ({ readonly }: Props) => {
 
   return (
     <div className={S["container"]}>
-      <p className={S["subTitle"]}>작품 보증서</p>
       {(!!fileList.length || !!isLoading) && (
         <ul className={S["addedList"]}>
           {!!fileList.length &&
@@ -79,6 +78,11 @@ const AddWorkProof = ({ readonly }: Props) => {
             })}
         </ul>
       )}
+      {!fileList.length && (
+        <p className={S["placeholder"]}>
+          작품포증서, 작가확인서 업로드가 가능합니다 (최대 3개)
+        </p>
+      )}
       <Dnd
         accept="image/*"
         // accept="image/*,video/*"
@@ -86,10 +90,8 @@ const AddWorkProof = ({ readonly }: Props) => {
         handleFiles={async (files) => {
           if (!files.length) return;
 
-          if (3 < fileList.length + files.length) {
-            Toast({ title: "최대 3개까지 업로드 가능합니다" });
-            return;
-          }
+          const isOver = overUploadMaxLength(3, fileList.length + files.length);
+          if (isOver) return;
 
           setValue("uploading", { ...uploading, additional: true });
           setIsLoading(files.length);
@@ -127,11 +129,17 @@ const AddWorkProof = ({ readonly }: Props) => {
           }
         }}
       >
-        <div className={S["empty"]}>
+        {/* <div className={S["empty"]}>
           <UploadIcon width={24} height={24} />
-          <span>{"작품보증서 이미지 업로드해 주세요 (최대 3개)"}</span>
-        </div>
-        {/* <Button type="DASHED" text="+ 작가확인서 추가" onClick={() => {}} /> */}
+          <span>
+            {"작품보증서, 작가확인서 업로드가 가능합니다. (최대 3개)"}
+          </span>
+        </div> */}
+        <Button
+          type="DASHED"
+          text="+ 작품보증서, 작가확인서 추가"
+          onClick={() => {}}
+        />
       </Dnd>
     </div>
   );

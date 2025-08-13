@@ -38,6 +38,12 @@ export const MENU_LIST: MENU_ITEM[] = [
     path: "/banner",
     level: [],
   },
+  {
+    id: "sticker",
+    title: "스티커 관리",
+    path: "/sticker",
+    level: [],
+  },
 ];
 
 export enum USER_DETAIL_TAB {
@@ -50,4 +56,5 @@ export enum DIGITALCARD_DETAIL_TAB {
   ADDED = "카드 추가 정보",
   HISTORY = "수정 히스토리",
   REQUEST = "정보 열람 요청 현황",
+  FOLDER = "문서함",
 }

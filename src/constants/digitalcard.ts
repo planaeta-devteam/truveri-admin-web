@@ -17,20 +17,16 @@ export const DIGITALCARD_LABEL = {
   echoName: "Type of Art",
   size: "Size",
   sizeEtc: "Size Etc",
-  meterial: "Materials",
+  material: "Materials",
   productionYear: "Year",
-  artistCertificateFileName: "Authenticity Guarantee",
+  artistCertificateFileName: "Artwork Insurance",
   workProofFileName: "Authenticity Guarantee",
   workIndexImageFileName: "Artwork Invoice",
   additionalMediaFileNames: "Artwork Image (additional)",
   artWorkVideo: "Artwork Video",
   remarkImageFileName: "Artwork Receipt",
-  remarkText: "Storage Location",
-  // price: "Price(KRW)",
-  // priceUsd: "Price(USD)",
-  // eCatalogFileName: "E-도록",
-  // contact: "Contact",
-  // provenance: "Artwork Exhitition",
+  remarkText: "Artwork Location",
+  noteText: "Note",
 } as const;
 
 export type DigitalCardField = keyof typeof DIGITALCARD_LABEL;
@@ -42,7 +38,7 @@ export const DIGITALCARD_INFO: Record<string, string> = {
   title: DIGITALCARD_LABEL.title,
   artistName: DIGITALCARD_LABEL.artistName,
   echoName: DIGITALCARD_LABEL.echoName,
-  material: DIGITALCARD_LABEL.meterial,
+  material: DIGITALCARD_LABEL.material,
   size: DIGITALCARD_LABEL.size,
   productionYear: DIGITALCARD_LABEL.productionYear,
 };
@@ -71,6 +67,7 @@ export const DIGITALCARD_HISTORY: Record<string, string> = {
   sizeEtc: DIGITALCARD_LABEL.sizeEtc,
   ...DIGITALCARD_EXTRA,
   workProofFileName: DIGITALCARD_EXTRA.workProofFileName + " (작품)",
+  noteText: DIGITALCARD_LABEL.noteText,
   // price: DIGITALCARD_LABEL.price,
   // priceUsd: DIGITALCARD_LABEL.priceUsd,
 };
@@ -145,4 +142,21 @@ export const DIGITALCARD_FORM_DEFAULT_VALUE = {
   },
   remarkText: "",
   remarkImageFile: [],
+};
+
+export const SHARE_CHECK_DEFAULT_VALUE = {
+  title: false,
+  artist: false,
+  artType: false,
+  material: false,
+  size: false,
+  productionYear: false,
+  artworkImageAdditional: false,
+  artworkVideo: false,
+  authenticityGuarantee: false,
+  artworkInsurance: false,
+  artworkInvoice: false,
+  storageLocation: false,
+  artworkReceipt: false,
+  note: false,
 };

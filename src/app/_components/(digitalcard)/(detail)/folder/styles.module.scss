@@ -1,0 +1,92 @@
+.container {
+  > div {
+    h3 {
+      @include B-2-B;
+    }
+
+    &.introdution {
+      padding-bottom: 14px;
+    }
+
+    &.artLabel,
+    &.sticker {
+      padding-top: 24px;
+      border-top: 1px solid $--border;
+      padding-bottom: 14px;
+    }
+
+    &.sticker {
+      padding-top: 24px;
+      border-top: 1px solid $--border;
+
+      .preview {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        .thumbnail {
+          position: relative;
+          width: 80px;
+          height: 80px;
+          border: 1px solid $--border;
+
+          img {
+            object-fit: contain;
+          }
+        }
+      }
+    }
+
+    .content {
+      @include flex($justify: space-between);
+      margin-top: 16px;
+
+      .file {
+        cursor: pointer;
+
+        .name {
+          @include B_3_M;
+        }
+        .date {
+          margin-top: 4px;
+          color: $--gray-500;
+          @include B_3_R;
+        }
+      }
+
+      .handler {
+        @include flex($gap: 6px);
+
+        button {
+          @include flex;
+          width: 80px;
+          height: 30px;
+          border-radius: 15px;
+          @include btn_3_M;
+          background-color: $--base-white;
+          cursor: pointer;
+          transition: all 0.3s ease;
+
+          &.create,
+          &.share {
+            border: 1px solid $--border;
+            color: $--primary-800;
+
+            &:hover {
+              background-color: $--primary-50;
+              border: 1px solid $--primary-600;
+            }
+          }
+
+          &.download {
+            background-color: $--primary-600;
+            color: $--base-white;
+            &:hover {
+              background-color: $--primary-800;
+            }
+          }
+        }
+      }
+    }
+  }
+}
