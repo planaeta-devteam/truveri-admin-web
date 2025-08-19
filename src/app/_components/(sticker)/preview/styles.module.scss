@@ -1,11 +1,17 @@
 .logoWrap {
   position: relative;
-  aspect-ratio: 1/1;
+  width: 4cm;
+  height: 4cm;
   border: 1px dashed $--border;
   background-color: $--base-white;
+  @include flex;
+  overflow: hidden;
 
   > img {
-    object-fit: contain;
+    &.SIZE {
+      width: var(--size);
+      height: var(--size);
+    }
   }
 
   &.readonly {

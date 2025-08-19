@@ -3,7 +3,6 @@
 import { getLogoDetail } from "@/service/logo";
 import APIS from "@/utils/apis";
 import { useQuery } from "@tanstack/react-query";
-import Image from "next/image";
 import S from "./styles.module.scss";
 import Preview from "../preview";
 

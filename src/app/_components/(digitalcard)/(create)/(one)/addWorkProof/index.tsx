@@ -129,17 +129,7 @@ const AddWorkProof = ({ readonly }: Props) => {
           }
         }}
       >
-        {/* <div className={S["empty"]}>
-          <UploadIcon width={24} height={24} />
-          <span>
-            {"작품보증서, 작가확인서 업로드가 가능합니다. (최대 3개)"}
-          </span>
-        </div> */}
-        <Button
-          type="DASHED"
-          text="+ 작품보증서, 작가확인서 추가"
-          onClick={() => {}}
-        />
+        <Button type="DASHED" text="+ 증서 추가" onClick={() => {}} />
       </Dnd>
     </div>
   );

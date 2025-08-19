@@ -71,8 +71,11 @@ const DIGITALCARD_APIS = {
   INTRODUTION_CHECK_STATUS_UPDATE: {
     endpoint: (id: number) => `/v1/digital-card/${id}/checked-update`,
   },
-  INTRODUTION_PDF: {
+  INTRODUTION_EMBEDDING: {
     endpoint: (id: number) => `/v1/html-to-pdf/${id}/embed-pdf`,
+  },
+  LABEL_EMBEDDING: {
+    endpoint: (id: number) => `/v1/html-to-pdf/${id}/embed-label-from-web`,
   },
   EMBEDDED_FILES: {
     endpoint: (id: number) => `/v1/share/${id}/embeddings`,

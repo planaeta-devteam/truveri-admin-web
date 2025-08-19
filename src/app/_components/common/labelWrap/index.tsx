@@ -3,6 +3,7 @@ import S from "./styles.module.scss";
 
 interface Props extends PropsWithChildren {
   label?: string;
+  labelHint?: string;
   full?: boolean;
   dir?: "row" | "column";
   labelW?: string;
@@ -10,6 +11,7 @@ interface Props extends PropsWithChildren {
 }
 const LabelWrap = ({
   label = "",
+  labelHint,
   full,
   dir = "row",
   labelW,
@@ -24,6 +26,7 @@ const LabelWrap = ({
       <div className={S["label"]} style={{ minWidth: labelW || undefined }}>
         {label}
         {required && <span className={S["required"]}>*</span>}
+        {labelHint && <span className={S["hint"]}>{labelHint}</span>}
       </div>
       {children}
     </div>

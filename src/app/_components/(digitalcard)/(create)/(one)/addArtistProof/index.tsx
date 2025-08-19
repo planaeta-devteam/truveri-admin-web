@@ -32,7 +32,7 @@ const addArtistProof = ({ readonly }: Props) => {
         uploading?.artistCertificateFile ? "업로드중..." : file?.name || ""
       }
       accept="image/*"
-      placeholder="작품보험 업로드가 가능합니다"
+      placeholder="보험증서 업로드가 가능합니다"
       readOnly={readonly || isLoading}
       onDelete={() => field.onChange([])}
       onChange={async (imgFile) => {

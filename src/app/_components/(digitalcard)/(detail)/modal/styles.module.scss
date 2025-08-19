@@ -91,11 +91,13 @@
     }
 
     .sticker {
-      width: 160px;
-      aspect-ratio: 1/1;
+      width: 4cm;
+      height: 4cm;
       position: relative;
       border: 1px solid $--border;
       cursor: pointer;
+      @include flex;
+      overflow: hidden;
 
       &-hint {
         text-align: center;
@@ -113,7 +115,10 @@
       }
 
       > img {
-        object-fit: contain;
+        &.SIZE {
+          width: var(--size);
+          height: var(--size);
+        }
       }
     }
 

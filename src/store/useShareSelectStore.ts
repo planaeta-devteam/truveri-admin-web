@@ -51,7 +51,8 @@ const useShareSelectStore = create<State & Action>((set, get) => ({
     set({ checkedStatus: data || SHARE_CHECK_DEFAULT_VALUE }),
   setShareType: async (shareData) => {
     if (shareData) {
-      if (!shareData.shareType) return;
+      // if (!shareData.shareType) return;
+      if (shareData.shareType !== "STATEMENT") return;
       const data = await getIntrodutionCheckStatus(
         shareData.digitalCardId,
         shareData.shareType

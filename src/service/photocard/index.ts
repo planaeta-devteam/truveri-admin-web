@@ -392,10 +392,18 @@ export const updateCheckStatus = async (
   return response.data;
 };
 
-export const getHTMLToPdf = async (
+export const getHTMLToIntrodution = async (
   id: number
 ): Promise<{ embeddedUrl: string; sharedUrl: string }> => {
-  const response = await authGet(APIS.INTRODUTION_PDF.endpoint(id));
+  const response = await authGet(APIS.INTRODUTION_EMBEDDING.endpoint(id));
+  return response.data;
+};
+
+export const getHTMLToLabel = async (
+  id: number
+): Promise<{ embeddedUrl: string }> => {
+  const response = await authPost(APIS.LABEL_EMBEDDING.endpoint(id));
+
   return response.data;
 };
 

@@ -35,6 +35,7 @@ const Preview = ({ id, imgUrl, size }: Props) => {
   }, [isModify]);
 
   const readonly = !isModify;
+
   return (
     <>
       <Dnd
@@ -45,11 +46,15 @@ const Preview = ({ id, imgUrl, size }: Props) => {
         readonly={readonly}
       >
         <Image
+          className={S["SIZE"]}
+          style={{ ["--size" as any]: `${size}cm` }}
+          width={118 * +size}
+          height={118 * +size}
           src={
             typeof sticker === "string" ? sticker : URL.createObjectURL(sticker)
           }
           alt={`logo_${size}`}
-          fill
+          unoptimized
         />
       </Dnd>
       <div className={S["handler"]}>

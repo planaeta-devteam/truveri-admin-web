@@ -2,7 +2,6 @@
   @include flex($justify: flex-start, $gap: 20px);
 
   > li {
-    width: 200px;
     .size {
       margin-bottom: 10px;
     }

@@ -8,7 +8,7 @@ import {
   ShareType,
   deleteDigitalCard,
   getDigitalCardDetail,
-  getHTMLToPdf,
+  getHTMLToIntrodution,
   updateCheckStatus,
 } from "@/service/photocard";
 import { formatDateTime } from "@/utils/format";
@@ -73,7 +73,7 @@ const DetailInfo = ({ id }: Props) => {
         queryKey: ["shareCheckStatus", id, type],
       });
       if (type === "STATEMENT") {
-        const pdfData = await getHTMLToPdf(id);
+        const pdfData = await getHTMLToIntrodution(id);
         handlePreview({
           type,
           title: data?.title,

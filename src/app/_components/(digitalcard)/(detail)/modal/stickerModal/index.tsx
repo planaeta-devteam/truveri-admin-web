@@ -46,21 +46,33 @@ const StickerModal = () => {
       <div className={S["content"]}>
         <p className={S["sticker-hint"]}>스티커를 선택해주세요</p>
         <ul className={S["content-sticker"]}>
-          {data?.map((sticker) => (
-            <li
-              key={sticker.id}
-              className={`${S["sticker"]} ${
-                selectSticker?.id === sticker.id ? S["active"] : ""
-              }`}
-              onClick={() =>
-                setSelectSticker(
-                  selectSticker?.id !== sticker.id ? sticker : null
-                )
-              }
-            >
-              <Image src={sticker.logoUrl} alt={sticker.size} fill />
-            </li>
-          ))}
+          {data?.map((sticker) => {
+            const size = +sticker.size.split("_")[1];
+
+            return (
+              <li
+                key={sticker.id}
+                className={`${S["sticker"]} ${
+                  selectSticker?.id === sticker.id ? S["active"] : ""
+                }`}
+                onClick={() =>
+                  setSelectSticker(
+                    selectSticker?.id !== sticker.id ? sticker : null
+                  )
+                }
+              >
+                <Image
+                  className={S["SIZE"]}
+                  style={{ ["--size" as any]: `${size}cm` }}
+                  width={118 * +size}
+                  height={118 * +size}
+                  src={sticker.logoUrl}
+                  alt={sticker.size}
+                  unoptimized
+                />
+              </li>
+            );
+          })}
         </ul>
       </div>
       <div className={S["handler"]}>

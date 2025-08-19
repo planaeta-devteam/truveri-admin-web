@@ -647,12 +647,13 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
               )}
             />
           </LabelWrap>
-          <LabelWrap label="Note" dir="column">
+          <LabelWrap label="Note" labelHint="(최대 1300자)" dir="column">
             <Controller
               name="noteText"
               render={({ field }) => (
                 <TextAreaInput
                   {...field}
+                  maxLength={1300}
                   customClass={S["note"]}
                   placeholder="기타 정보 입력이 가능합니다"
                 />

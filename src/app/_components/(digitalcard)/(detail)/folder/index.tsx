@@ -55,7 +55,7 @@ const Folder = ({ id, nowTab }: Props) => {
                 {setFileName(`작품소개서_${artName}`, "pdf")}
               </p>
               <p className={S["date"]}>
-                {format(introdution.createdAt, "yyyy.MM.dd hh:mm")}
+                {format(introdution.createdAt, "yyyy.MM.dd HH:mm")}
               </p>
             </div>
             <div className={S["handler"]}>
@@ -117,7 +117,7 @@ const Folder = ({ id, nowTab }: Props) => {
                 {setFileName(`작품라벨_${artName}`, "png")}
               </p>
               <p className={S["date"]}>
-                {format(cardLabel.createdAt, "yyyy.MM.dd hh:mm")}
+                {format(cardLabel.createdAt, "yyyy.MM.dd HH:mm")}
               </p>
             </div>
             <div className={S["handler"]}>
@@ -173,7 +173,7 @@ const Folder = ({ id, nowTab }: Props) => {
               >
                 <p className={S["name"]}>{sticker.size}</p>
                 <p className={S["date"]}>
-                  {format(sticker.createdAt, "yyyy.MM.dd hh:mm")}
+                  {format(sticker.createdAt, "yyyy.MM.dd HH:mm")}
                 </p>
               </div>
             </div>

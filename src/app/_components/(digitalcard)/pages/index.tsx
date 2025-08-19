@@ -18,9 +18,10 @@ import {
 import useShareSelectStore from "@/store/useShareSelectStore";
 import { PageTitle } from "../../common";
 import { useRouter } from "next/navigation";
-import { ShareType } from "@/service/photocard";
+import { ShareType, getHTMLToLabel } from "@/service/photocard";
 import Folder from "../(detail)/folder";
 import StickerModal from "../(detail)/modal/stickerModal";
+import useLoadingStore from "@/store/useLoadingStore";
 
 const PreviewModal = dynamic(() => import("../(detail)/modal/previewModal"), {
   ssr: false,
@@ -61,6 +62,7 @@ const DigitalcardPage = ({ id, nowTab }: Props) => {
     setShareType,
     setSticker,
     resetChecked,
+    handlePreview,
   } = useShareSelectStore();
 
   useLayoutEffect(() => {
@@ -99,11 +101,18 @@ const DigitalcardPage = ({ id, nowTab }: Props) => {
               <span>|</span>
               <button
                 type="button"
-                onClick={() => {
-                  setShareType({ shareType: "CARD", digitalCardId: id });
-                  if (nowTab !== "ADDED") {
-                    router.replace(`/digitalcard/detail/${id}?tab=ADDED`);
-                  }
+                onClick={async () => {
+                  useLoadingStore.getState().setIsLoading(true);
+
+                  const data = await getHTMLToLabel(id);
+
+                  handlePreview({
+                    type: "CARD",
+                    title: `작품라벨_${id}`,
+                    previewUrl: data.embeddedUrl,
+                  });
+
+                  useLoadingStore.getState().setIsLoading(false);
                 }}
               >
                 <ArtLaberIcon /> 작품라벨 생성
