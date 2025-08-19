@@ -33,7 +33,7 @@ const Button = ({
   const setIcon = (iconType: IconType) => {
     switch (iconType) {
       case "DOWNLOAD":
-        return <DownIcon />;
+        return <DownIcon width={20} height={20} />;
       case "ADD":
         return <PlusIcon />;
       default:

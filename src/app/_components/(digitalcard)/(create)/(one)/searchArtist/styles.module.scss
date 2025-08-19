@@ -50,6 +50,7 @@
       }
 
       > button {
+        flex-shrink: 0;
         padding: 4px 10px;
         color: $--primary-600;
         border: 1px solid $--primary-300;

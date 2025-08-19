@@ -125,3 +125,7 @@ export function setProtocol(url: string) {
   const urlRegex = /^https?:\/\//;
   return urlRegex.test(url) ? url : `https://${url}`;
 }
+
+export const setFileName = (title: string, mime?: string) => {
+  return `${title}${mime ? `.${mime}` : ""}`;
+};

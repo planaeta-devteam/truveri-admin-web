@@ -3,17 +3,31 @@ import Dnd from "@/app/_components/common/dnd";
 import { getNameUrlForUploadFile } from "@/service/photocard";
 import { DigitalCardFormType, UploadedFileType } from "@/types/form";
 import FilePreview from "../filePreview";
-import { checkFileSize, splitFilename } from "@/utils/handler";
-import { useFormContext } from "react-hook-form";
+import {
+  checkFileSize,
+  overUploadMaxLength,
+  splitFilename,
+} from "@/utils/handler";
+import { useController, useFormContext } from "react-hook-form";
 import S from "./styles.module.scss";
 import { useState } from "react";
 import { LoadingSpinner } from "@icons/index";
 
 const AddAditional = () => {
   const [isLoading, setIsLoading] = useState(0);
-  const { watch, setValue } = useFormContext<DigitalCardFormType>();
-  const uploading = watch("uploading");
-  const fileList = watch("additionalMediaList");
+  const { control, setValue } = useFormContext<DigitalCardFormType>();
+  const {
+    field: { value: uploading },
+  } = useController({
+    name: "uploading",
+    control,
+  });
+  const {
+    field: { value: fileList },
+  } = useController({
+    name: "additionalMediaList",
+    control,
+  });
 
   const handleAddingFile = (
     fileList: DigitalCardFormType["additionalMediaList"]
@@ -48,9 +62,9 @@ const AddAditional = () => {
               );
             })}
           {!!isLoading &&
-            loadingArr.map(() => {
+            loadingArr.map((_, index) => {
               return (
-                <li key="loading" className={S["loading"]}>
+                <li key={`loading_${index}`} className={S["loading"]}>
                   <LoadingSpinner />
                 </li>
               );
@@ -59,7 +73,7 @@ const AddAditional = () => {
       )}
       {!fileList.length && (
         <p className={S["placeholder"]}>
-          대표이미지 외의 추가이미지 업로드가 가능합니다
+          대표이미지 외의 추가이미지 업로드가 가능합니다 (최대 3개)
         </p>
       )}
       <Dnd
@@ -68,6 +82,9 @@ const AddAditional = () => {
         multiple
         handleFiles={async (files) => {
           if (!files.length) return;
+
+          const isOver = overUploadMaxLength(3, fileList.length + files.length);
+          if (isOver) return;
 
           setValue("uploading", { ...uploading, additional: true });
           setIsLoading(files.length);

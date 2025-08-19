@@ -127,29 +127,46 @@ export const TextInput = forwardRef<HTMLInputElement, BaseInputProps>(
   }
 );
 
-export const TextAreaInput = ({
-  value,
-  onChange,
-  onBlur,
-  error,
-  label,
-  placeholder,
-  customClass,
-  readOnly,
-}: TextareaProps) => (
-  <div className={customClass}>
-    {label && <label>{label}</label>}
-    <textarea
-      className={S["textarea"]}
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      onBlur={onBlur}
-      placeholder={placeholder}
-      disabled={readOnly}
-      readOnly={readOnly}
-    />
-    {error && <span style={{ color: "red" }}>{error}</span>}
-  </div>
+export const TextAreaInput = forwardRef<HTMLTextAreaElement, TextareaProps>(
+  (
+    {
+      value,
+      onChange,
+      onBlur,
+      error,
+      label,
+      placeholder,
+      customClass,
+      readOnly,
+    },
+    ref
+  ) => {
+    const inputRef = useRef<HTMLTextAreaElement | null>(null);
+
+    return (
+      <div className={customClass}>
+        {label && <label>{label}</label>}
+        <textarea
+          ref={(el) => {
+            inputRef.current = el;
+            if (typeof ref === "function") ref(el);
+            else if (ref)
+              (
+                ref as React.MutableRefObject<HTMLTextAreaElement | null>
+              ).current = el;
+          }}
+          className={S["textarea"]}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          onBlur={onBlur}
+          placeholder={placeholder}
+          disabled={readOnly}
+          readOnly={readOnly}
+        />
+        {error && <span style={{ color: "red" }}>{error}</span>}
+      </div>
+    );
+  }
 );
 
 export const RadioBtn = forwardRef<HTMLInputElement, RadioInputProps>(

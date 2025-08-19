@@ -11,17 +11,17 @@ const nextConfig = {
       {
         protocol: "https",
         hostname: "truveri-dev-bucket.s3.ap-northeast-2.amazonaws.com",
-        pathname: "/uploads/**",
+        // pathname: "/uploads/**",
       },
       {
         protocol: "https",
         hostname: "truveri-prod-bucket.s3.ap-northeast-2.amazonaws.com",
-        pathname: "/uploads/**",
+        // pathname: "/uploads/**",
       },
       {
         protocol: "https",
         hostname: "truveri-bucket.s3.ap-northeast-2.amazonaws.com",
-        pathname: "/uploads/**",
+        // pathname: "/uploads/**",
       },
     ],
   },

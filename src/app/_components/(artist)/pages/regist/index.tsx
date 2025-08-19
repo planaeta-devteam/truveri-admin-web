@@ -37,7 +37,6 @@ import {
   deleteArtist,
   getArtistDetail,
   updateArtist,
-  uploadFile,
 } from "@/service/artist";
 import { format } from "date-fns";
 import { useEffect } from "react";
@@ -51,6 +50,7 @@ import EmptyText from "@/app/_components/common/emptyText";
 import { checkFileSize, parseJSONString, setJSONString } from "@/utils/handler";
 import { setProtocol } from "@/utils/format";
 import REGEX from "@/utils/regex";
+import { uploadFile } from "@/service/common";
 
 interface Props {
   artistId?: number;
@@ -80,6 +80,9 @@ const ArtistRegist = ({ artistId, type }: Props) => {
     mutationFn: (data: CreateArtistParamsType) => createArtist(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [APIS.ARTIST_LIST.queryKey] });
+      queryClient.invalidateQueries({
+        queryKey: [APIS.ARTIST_SEARCH.queryKey],
+      });
       router.push("/artist");
     },
   });
@@ -91,6 +94,9 @@ const ArtistRegist = ({ artistId, type }: Props) => {
       queryClient.invalidateQueries({ queryKey: [APIS.ARTIST_LIST.queryKey] });
       queryClient.invalidateQueries({
         queryKey: [APIS.ARTIST_DETAIL.queryKey],
+      });
+      queryClient.invalidateQueries({
+        queryKey: [APIS.ARTIST_SEARCH.queryKey],
       });
       router.back();
     },
@@ -123,6 +129,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
       artistPhoto: detailData.artistPhoto,
       youtubeUrl: parseJSONString(detailData.youtubeUrl) || [],
       education: parseJSONString(detailData.education) || [],
+      careerSummary: parseJSONString(detailData.careerSummary) || [],
       awards: parseJSONString(detailData.awards) || [],
       collection: detailData.collection || "",
       literature: parseJSONString(detailData.literature) || [],
@@ -189,6 +196,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
             // snsAdress: data.snsAdress || null,
             youtubeUrl: setJSONString(data.youtubeUrl),
             education: setJSONString(data.education),
+            careerSummary: setJSONString(data.careerSummary),
             awards: setJSONString(data.awards),
             collection: data.collection || null,
             literature: setJSONString(data.literature),
@@ -230,6 +238,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
         // snsAdress: data.snsAdress || null,
         youtubeUrl: setJSONString(data.youtubeUrl),
         education: setJSONString(data.education),
+        careerSummary: setJSONString(data.careerSummary),
         awards: setJSONString(data.awards),
         collection: data.collection || null,
         literature: setJSONString(data.literature),
@@ -600,6 +609,51 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                     )}
                     {!isDetail && (
                       <AddRangeTitleList
+                        placeholder={{ title: "학력사항을 입력해 주세요" }}
+                        setValue={(v) => field.onChange([...contentList, v])}
+                      />
+                    )}
+                  </>
+                );
+              }}
+            />
+          </LabelWrap>
+          <LabelWrap dir="column" label="Professional Experience" full>
+            <Controller
+              name="careerSummary"
+              render={({ field }) => {
+                const contentList: ArtistFormType["careerSummary"] =
+                  field.value;
+
+                return isDetail && !contentList.length ? (
+                  <EmptyText />
+                ) : (
+                  <>
+                    {contentList?.map(
+                      ({ startYear, endYear, title }, index) => (
+                        <div key={`${title}-${index}`} className={S["content"]}>
+                          <div className={S["content-item"]}>
+                            <p className={S["year"]}>
+                              <span>{startYear}</span>~<span>{endYear}</span>
+                            </p>
+                            <p>{title}</p>
+                          </div>
+                          <button
+                            onClick={(e) => {
+                              e.preventDefault();
+                              field.onChange(
+                                contentList.filter((_, i) => index !== i)
+                              );
+                            }}
+                          >
+                            {!isDetail && <CloseIcon width={18} height={18} />}
+                          </button>
+                        </div>
+                      )
+                    )}
+                    {!isDetail && (
+                      <AddRangeTitleList
+                        placeholder={{ title: "경력사항을 입력해 주세요" }}
                         setValue={(v) => field.onChange([...contentList, v])}
                       />
                     )}

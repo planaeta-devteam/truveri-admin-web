@@ -53,14 +53,20 @@ export type DigitalCardFormType = {
   thumbnailImageFile: UploadedFileType | null;
   additionalMediaList: UploadedFileType[];
   artWorkVideo: string[];
-  workProofFile: UploadedFileType | null;
+  artistCertificateImageList: UploadedFileType[];
+  workProofFileList: UploadedFileType[];
   workIndexImageFile: UploadedFileType | null;
   uploading: {
     thumbnail: boolean;
     additional: boolean;
+    artistCertificateFile: boolean;
     workProofFile: boolean;
     workIndexImageFile: boolean;
+    remarkImageFile: boolean;
   };
+  remarkText: string;
+  remarkImageFile: UploadedFileType[];
+  noteText: string;
   // contactType: string;
   // contactValue: { id: string; name: string } | null; // @ 뒤에
   // price: {
@@ -83,6 +89,7 @@ export type ArtistFormType = {
   artistPhoto: File | string | null;
   youtubeUrl: { year: string; title: string; link: string }[];
   education: { startYear: string; endYear: string; title: string }[];
+  careerSummary: { startYear: string; endYear: string; title: string }[];
   awards: { year: string; title: string }[];
   collection: string;
   literature: { year: string; title: string; link: string }[];

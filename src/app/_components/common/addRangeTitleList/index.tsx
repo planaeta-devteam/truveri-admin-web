@@ -9,8 +9,13 @@ type ValueType = typeof INIT_VALUE;
 
 interface Props {
   setValue: (v: ValueType) => void;
+  placeholder?: {
+    startYear?: string;
+    endYear?: string;
+    title?: string;
+  };
 }
-const AddRangeTitleList = ({ setValue }: Props) => {
+const AddRangeTitleList = ({ setValue, placeholder }: Props) => {
   const [isOpen, setIsOpen] = useState(false);
   const [content, setContent] = useState(INIT_VALUE);
   const [error, setError] = useState(false);
@@ -38,7 +43,7 @@ const AddRangeTitleList = ({ setValue }: Props) => {
         value={content.startYear}
         maxLength={4}
         onlyNumber
-        placeholder="YYYY"
+        placeholder={placeholder?.startYear || "YYYY"}
         onChange={(v) => handleVideo("startYear", v)}
       />
       <span className={S["range"]}>~</span>
@@ -47,13 +52,13 @@ const AddRangeTitleList = ({ setValue }: Props) => {
         value={content.endYear}
         maxLength={4}
         onlyNumber
-        placeholder="YYYY"
+        placeholder={placeholder?.endYear || "YYYY"}
         onChange={(v) => handleVideo("endYear", v)}
       />
       <TextInput
         value={content.title}
-        placeholder="학력사항을 입력해 주세요"
-        error={error ? "학력사항을 입력해 주세요" : ""}
+        placeholder={placeholder?.title}
+        error={error ? placeholder?.title : ""}
         onChange={(v) => handleVideo("title", v)}
       />
       <div className={S["handler"]}>

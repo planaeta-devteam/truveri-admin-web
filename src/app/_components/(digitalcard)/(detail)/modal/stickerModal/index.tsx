@@ -1,0 +1,97 @@
+import { useParams } from "next/navigation";
+import S from "../styles.module.scss";
+import { useState } from "react";
+import useShareSelectStore from "@/store/useShareSelectStore";
+import { useQuery } from "@tanstack/react-query";
+import APIS from "@/utils/apis";
+import {
+  LogoItemType,
+  downLoadLogoByDigitalCard,
+  getLogoDetail,
+} from "@/service/logo";
+import { fileDownload } from "@/utils/handler";
+import { Toast } from "@/app/_components/common";
+import ModalWrap from "..";
+import Image from "next/image";
+
+const StickerModal = () => {
+  const digitalcardId = Number(useParams().id as string);
+  const [selectSticker, setSelectSticker] = useState<LogoItemType | null>(null);
+  const modalClose = useShareSelectStore().modalClose;
+
+  const { data } = useQuery({
+    queryKey: [APIS.LOGO_FILE.queryKey],
+    queryFn: () => getLogoDetail(),
+  });
+
+  const handleStickerEmbedding = async (selectSticker: LogoItemType) => {
+    try {
+      const { embeddedUrls } = await downLoadLogoByDigitalCard(
+        digitalcardId,
+        selectSticker.size
+      );
+
+      const fileUrl = embeddedUrls[0];
+      fileDownload(fileUrl, {
+        name: `sticker_${selectSticker?.size}`,
+        type: "png",
+      });
+    } catch (err) {
+      Toast({ title: "스티커 임베딩 실패" });
+    }
+  };
+
+  return (
+    <ModalWrap>
+      <div className={S["content"]}>
+        <p className={S["sticker-hint"]}>스티커를 선택해주세요</p>
+        <ul className={S["content-sticker"]}>
+          {data?.map((sticker) => {
+            const size = +sticker.size.split("_")[1];
+
+            return (
+              <li
+                key={sticker.id}
+                className={`${S["sticker"]} ${
+                  selectSticker?.id === sticker.id ? S["active"] : ""
+                }`}
+                onClick={() =>
+                  setSelectSticker(
+                    selectSticker?.id !== sticker.id ? sticker : null
+                  )
+                }
+              >
+                <Image
+                  className={S["SIZE"]}
+                  style={{ ["--size" as any]: `${size}cm` }}
+                  width={118 * +size}
+                  height={118 * +size}
+                  src={sticker.logoUrl}
+                  alt={sticker.size}
+                  unoptimized
+                />
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <div className={S["handler"]}>
+        <button className={S["close"]} onClick={() => modalClose()}>
+          닫기
+        </button>
+        <button
+          className={S["download"]}
+          onClick={() => {
+            if (!selectSticker) return;
+            handleStickerEmbedding(selectSticker);
+          }}
+          disabled={!selectSticker}
+        >
+          다운로드
+        </button>
+      </div>
+    </ModalWrap>
+  );
+};
+
+export default StickerModal;

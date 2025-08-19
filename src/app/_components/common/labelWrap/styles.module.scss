@@ -22,5 +22,11 @@
       margin-left: 4px;
       color: $--primary-600;
     }
+
+    .hint {
+      @include B_3_R;
+      margin-left: 6px;
+      color: $--gray-600;
+    }
   }
 }

@@ -2,9 +2,9 @@
 
 import {
   Button,
-  FileInput,
   LabelWrap,
   Modal,
+  TextAreaInput,
   TextInput,
   Toast,
 } from "@/app/_components/common";
@@ -24,7 +24,6 @@ import S from "./styles.module.scss";
 import { CloseIcon, DeleteIcon, LinkIcon } from "@icons/index";
 import SearchArtist from "../../searchArtist";
 import SelectSize from "../../selectSize";
-import { parseJwt } from "@/utils/handler";
 import {
   CreateDigitalCardDataType,
   ModifyDigitalCardDataType,
@@ -32,10 +31,8 @@ import {
   getDigitalCardDetailAll,
   getEcho,
   getFoxtrot,
-  getNameUrlForUploadFile,
   modifyDigitalCard,
 } from "@/service/photocard";
-import { getServerCookie } from "@/utils/serverCookie";
 import { useRouter } from "next/navigation";
 import AddAditional from "../../addAdditional";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -45,12 +42,13 @@ import SelectSizeType from "../../selectSizeType";
 import { buildDigitalCardPayload } from "@/utils/digitalCard";
 import AddStringList from "@/app/_components/common/addStringList";
 import Link from "next/link";
-import imageCompression from "browser-image-compression";
 import CheckBox from "@/app/_components/common/checkBox";
 import CompressedThumbnail from "@/app/_components/(digitalcard)/compressedThumbnail";
 import AddWorkProof from "../../addWorkProof";
 import AddInvoice from "../../addInvoice";
 import REGEX from "@/utils/regex";
+import AddRemarkImage from "../../addRemarkImage";
+import AddArtistProof from "../../addArtistProof";
 
 interface Props {
   digitalCardId?: number;
@@ -134,7 +132,26 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
       })
     );
 
-    // const priceType = extra.priceUsd ? "USD" : "KRW";
+    const workProofFileList = extra.workProofFileName.map(
+      (fileName, index) => ({
+        name: fileName,
+        url: extra.workProofFileUrl[index],
+      })
+    );
+
+    const artistCertificateImageList = extra.artistCertificateFileName.map(
+      (fileName, index) => ({
+        name: fileName,
+        url: extra.artistCertificateImageUrl[index],
+      })
+    );
+
+    const remarkImageFile = extra.remarkImageFileName.map(
+      (fileName, index) => ({
+        name: fileName,
+        url: extra.remarkImageUrl[index],
+      })
+    );
 
     const setData: DigitalCardFormType = {
       title: detail.title || "",
@@ -151,39 +168,25 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
         url: detail.thumbnailImageUrl,
         name: detail.thumbnailImageFileName,
       },
-      workProofFile: {
-        url: extra.workProofFileUrl,
-        name: extra.workProofFileName,
-      },
+      workProofFileList,
       workIndexImageFile: {
         url: extra.workIndexImageUrl,
         name: extra.workIndexImageFileName,
       },
+      artistCertificateImageList,
       additionalMediaList,
       artWorkVideo: extra.artWorkVideo,
       uploading: {
         thumbnail: false,
         additional: false,
+        artistCertificateFile: false,
         workProofFile: false,
         workIndexImageFile: false,
+        remarkImageFile: false,
       },
-      // contactType: extra.contactType || "",
-      // contactValue:
-      // EMAIL_LIST.findIndex((email) => email.id === extra.contactValue) < 0
-      // ? { ...SELECT_SELF_WORD_OPTION, name: extra.contactValue || "" }
-      // : {
-      //   id: extra.contactValue || "",
-      //   name: extra.contactValue || "",
-      // },
-      // price: {
-      //   type: priceType,
-      //   price: (priceType === "KRW" ? extra.price : extra.priceUsd) || 0,
-      // },
-      // eCatalogFile: {
-      //   name: extra.eCatalogFileName,
-      //   url: extra.eCatalogUrl,
-      // },
-      // provenance: parseJSONString(extra.provenance) || [],
+      remarkText: extra.remarkText || "",
+      remarkImageFile,
+      noteText: extra.noteText,
     };
     reset(setData);
   }, [type, detailData]);
@@ -234,13 +237,6 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
       title: "디지털카드 생성",
       onConfirm: async () => {
         try {
-          const token = await getServerCookie("accessToken");
-          if (!token) throw Error("[ token 가져오기 실패 ]");
-          const userIdParse = parseJwt(token);
-          const userId = userIdParse?.userId;
-          if (!userId)
-            throw Error("[ user id 가져오기 실패 ]" + `token : ${token}`);
-
           if (!data.artType) throw Error(`artType = ${data.artType}`);
 
           const echoData = await getEcho({ name: data.artType });
@@ -249,12 +245,11 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
             name: data.title,
           });
 
-          const newData = (await buildDigitalCardPayload(data, {
+          const newData = buildDigitalCardPayload(data, {
             mode: "create",
-            userId,
             foxtrotId: foxtrotData.id,
             echoName: data.artType,
-          })) as CreateDigitalCardDataType;
+          }) as CreateDigitalCardDataType;
 
           await createDigitalCard(newData);
           router.push("/digitalcard");
@@ -366,16 +361,6 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                         if (!REGEX.ONLY_EN.test(v)) {
                           const errMsg =
                             "영어 작품명은 영어,숫자,특수문자만 가능합니다";
-                          setError(
-                            "titleEn",
-                            {
-                              type: "pattern",
-                              message: errMsg,
-                            },
-                            {
-                              shouldFocus: true,
-                            }
-                          );
                           Toast({ title: errMsg });
                         } else {
                           field.onChange(v);
@@ -395,16 +380,6 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
                       onChange={(v) => {
                         if (!REGEX.ONLY_CJK.test(v)) {
                           const errMsg = "한자 작품명은 한자만 가능합니다";
-                          setError(
-                            "titleEtc",
-                            {
-                              type: "pattern",
-                              message: errMsg,
-                            },
-                            {
-                              shouldFocus: true,
-                            }
-                          );
                           Toast({ title: errMsg });
                         } else {
                           field.onChange(v);
@@ -650,135 +625,41 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
             />
           </LabelWrap>
           <LabelWrap label="Authenticity Guarantee" dir="column">
-            <Controller
-              name="workProofFile"
-              render={() => {
-                return <AddWorkProof readonly={isDetail} />;
-              }}
-            />
+            <AddWorkProof readonly={isDetail} />
+          </LabelWrap>
+          <LabelWrap label="Artwork Insurance" dir="column">
+            <AddArtistProof readonly={isDetail} />
           </LabelWrap>
           <LabelWrap label="Artwork Invoice" dir="column">
+            <AddInvoice readonly={isDetail} />
+          </LabelWrap>
+          <LabelWrap label="Artwork Receipt" dir="column">
+            <AddRemarkImage readonly={isDetail} />
+          </LabelWrap>
+          <LabelWrap label="Artwork Location" dir="column">
             <Controller
-              name="workIndexImageFile"
-              render={() => <AddInvoice readonly={isDetail} />}
+              name="remarkText"
+              render={({ field }) => (
+                <TextInput
+                  {...field}
+                  placeholder="작품보관 위치를 입력해주세요"
+                />
+              )}
             />
           </LabelWrap>
-          {/* <LabelWrap label="Contact" dir="column">
-            <div className={S["contact"]}>
-              <Controller
-                name="contactType"
-                render={({ field }) => {
-                  return <TextInput {...field} placeholder="example" />;
-                }}
-              />
-              <span className={S["at"]}>@</span>
-              <Controller
-                name="contactValue"
-                render={({ field }) => {
-                  return (
-                    <SelectBox
-                      options={[...EMAIL_LIST, SELECT_SELF_WORD_OPTION]}
-                      selected={field.value}
-                      selfValue={
-                        <input
-                          value={
-                            field.value.name === "직접입력"
-                              ? ""
-                              : field.value.name
-                          }
-                          placeholder="직접입력"
-                          onChange={(e) =>
-                            field.onChange({ id: "self", name: e.target.value })
-                          }
-                        />
-                      }
-                      onChange={(type) => field.onChange(type)}
-                    />
-                  );
-                }}
-              />
-            </div>
-          </LabelWrap>
-          <LabelWrap label="Price" dir="column">
+          <LabelWrap label="Note" labelHint="(최대 1300자)" dir="column">
             <Controller
-              name="price"
-              render={({ field }) => {
-                const price: DigitalCardFormType["price"] = field.value;
-
-                return (
-                  <SelectPrice {...price} setPrice={(v) => field.onChange(v)} />
-                );
-              }}
+              name="noteText"
+              render={({ field }) => (
+                <TextAreaInput
+                  {...field}
+                  maxLength={1300}
+                  customClass={S["note"]}
+                  placeholder="기타 정보 입력이 가능합니다"
+                />
+              )}
             />
           </LabelWrap>
-          <LabelWrap label="E-도록" dir="column">
-            <Controller
-              name="eCatalogFile"
-              render={({ field }) => {
-                const pdfFile: DigitalCardFormType["eCatalogFile"] =
-                  field.value;
-                return (
-                  <FileInput
-                    {...field}
-                    value={pdfFile?.name || ""}
-                    id={field.name}
-                    accept="application/pdf"
-                    placeholder="PDF 업로드"
-                    readOnly={isDetail}
-                    onDelete={() => field.onChange(null)}
-                    onChange={async (file) => {
-                      const fileData = await getNameUrlForUploadFile(
-                        file as File
-                      );
-                      field.onChange(fileData);
-                    }}
-                  />
-                );
-              }}
-            />
-          </LabelWrap>
-          <LabelWrap label="Artwork Exhibition" dir="column">
-            <Controller
-              name="provenance"
-              render={({ field }) => {
-                const contentList: DigitalCardFormType["provenance"] =
-                  field.value;
-
-                return isDetail && !contentList.length ? (
-                  <EmptyText />
-                ) : (
-                  <>
-                    {contentList?.map(({ year, content }, index) => (
-                      <div key={`${content}-${index}`} className={S["content"]}>
-                        <div className={S["content-item"]}>
-                          <span>{year}</span>
-                          <p>{content}</p>
-                        </div>
-                        <button
-                          onClick={(e) => {
-                            e.preventDefault();
-                            field.onChange(
-                              contentList.filter((_, i) => index !== i)
-                            );
-                          }}
-                        >
-                          {!isDetail && <DeleteIcon />}
-                        </button>
-                      </div>
-                    ))}
-                    <AddYearTitleList
-                      setValue={(v) =>
-                        field.onChange([
-                          ...contentList,
-                          { year: v.year, content: v.title },
-                        ])
-                      }
-                    />
-                  </>
-                );
-              }}
-            />
-          </LabelWrap> */}
         </div>
         <div className={S["handler"]}>
           <Button

@@ -21,6 +21,8 @@ const QUERY_KEYS = {
   ARTIST_LIST: "artistList",
   ARTIST_DETAIL: "artistDetail",
   ARTIST_SEARCH: "artistSearch",
+  LOGO_FILE: "logo",
+  EMBEDDED_FILES: "embedded",
 };
 
 const DIGITALCARD_APIS = {
@@ -62,6 +64,25 @@ const DIGITALCARD_APIS = {
   },
   DIGITALCARD_DELETE: {
     endpoint: (id: number) => `/v1/folder/${id}/delete-card`,
+  },
+  INTRODUTION_CHECK_STATUS: {
+    endpoint: (id: number) => `/v1/digital-card/${id}/data-check-status`,
+  },
+  INTRODUTION_CHECK_STATUS_UPDATE: {
+    endpoint: (id: number) => `/v1/digital-card/${id}/checked-update`,
+  },
+  INTRODUTION_EMBEDDING: {
+    endpoint: (id: number) => `/v1/html-to-pdf/${id}/embed-pdf`,
+  },
+  LABEL_EMBEDDING: {
+    endpoint: (id: number) => `/v1/html-to-pdf/${id}/embed-label-from-web`,
+  },
+  EMBEDDED_FILES: {
+    endpoint: (id: number) => `/v1/share/${id}/embeddings`,
+    queryKey: QUERY_KEYS.EMBEDDED_FILES,
+  },
+  EMBEDDED_STICKER: {
+    endpoint: (id: number) => `/v1/logo/${id}/embed`,
   },
 } as const;
 
@@ -145,6 +166,16 @@ const USER_APIS = {
   },
 } as const;
 
+const LOGO_APIS = {
+  LOGO_FILE: {
+    endpoint: "/v1/logo",
+    queryKey: QUERY_KEYS.LOGO_FILE,
+  },
+  LOGO_UPDATE: {
+    endpoint: (id: number) => `/v1/logo/${id}`,
+  },
+};
+
 const APIS = {
   LOGIN: {
     endpoint: "/v1/user/admin/login",
@@ -160,6 +191,7 @@ const APIS = {
   ...USER_APIS,
   ...SCAN_APIS,
   ...ARTIST_APIS,
+  ...LOGO_APIS,
 } as const;
 
 export default APIS;

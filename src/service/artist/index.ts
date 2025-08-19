@@ -22,6 +22,7 @@ export interface ArtistItemType {
   snsAdress: string | null;
   youtubeUrl: string | null;
   education: string | null;
+  careerSummary: string | null;
   awards: string | null;
   collection: string | null;
   literature: string | null;
@@ -51,6 +52,7 @@ export interface CreateArtistParamsType {
   artistPhoto?: string | null;
   youtubeUrl?: string | null;
   education?: string | null;
+  careerSummary?: string | null;
   awards?: string | null;
   collection?: string | null;
   literature?: string | null;
@@ -85,18 +87,6 @@ export const getSearchArtist = async (
   const query = new URLSearchParams();
   query.set("keyword", name);
   const response = await authGet(APIS.ARTIST_SEARCH.endpoint + "?" + query);
-
-  return response.data;
-};
-
-export const uploadFile = async (file: File): Promise<{ url: string }> => {
-  const data = new FormData();
-  data.append("file", file);
-  const response = await authPost(APIS.FILE.endpoint, data, {
-    headers: {
-      "Content-Type": "multipart/form-data",
-    },
-  });
 
   return response.data;
 };

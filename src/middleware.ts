@@ -15,13 +15,6 @@ export async function middleware(request: NextRequest) {
 
       return NextResponse.redirect(url);
     }
-  } else {
-    if (path !== "/") {
-      const url = request.nextUrl.clone();
-      url.pathname = "/";
-      url.search = "?err=NO_REFRESH_COOKIE";
-      return NextResponse.redirect(url);
-    }
   }
 
   return NextResponse.next();

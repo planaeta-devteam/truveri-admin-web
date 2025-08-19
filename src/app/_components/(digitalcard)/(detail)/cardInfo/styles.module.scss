@@ -11,11 +11,39 @@
     @include flex($justify: flex-start, $align: flex-start, $gap: 10px);
 
     > label {
-      @include flex($justify: flex-start);
-      width: 120px;
+      @include flex($justify: flex-start, $align: flex-start);
+      width: 140px;
       flex-shrink: 0;
       @include B-3-M;
       color: $--gray-500;
+
+      .checkbox {
+        flex-shrink: 0;
+        margin-top: 2px;
+        margin-right: 6px;
+        width: 18px;
+        height: 18px;
+
+        &:disabled {
+          background-color: $--bg-gray;
+        }
+
+        &:not(:disabled) {
+          cursor: pointer;
+        }
+
+        &.active {
+          color: $--primary-600;
+          background-color: $--base-white;
+        }
+
+        &:not(.active) {
+          border: 1px solid $--border;
+          > svg {
+            display: none;
+          }
+        }
+      }
     }
 
     .value {
