@@ -192,7 +192,9 @@ const CardInfo = ({ id }: Props) => {
           )}
           {DIGITALCARD_LABEL.noteText}
         </label>
-        <div className={S["value"]}>{noteText || "-"}</div>
+        <div className={S["value"]}>
+          <p>{noteText || "-"}</p>
+        </div>
       </li>
     </ul>
   );

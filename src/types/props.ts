@@ -21,7 +21,9 @@ export type RadioInputProps = BaseInputProps & {
 };
 
 export type TextareaProps<T = string> = CustomInputProps<T> &
-  React.TextareaHTMLAttributes<HTMLTextAreaElement>;
+  React.TextareaHTMLAttributes<HTMLTextAreaElement> & {
+    viewCount?: boolean;
+  };
 
 export type CalendarInputProps<T> = BaseInputProps<T> & {
   startDate?: Date;
