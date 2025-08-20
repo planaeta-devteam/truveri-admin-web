@@ -8,9 +8,11 @@
     z-index: 11;
     background-color: #fff;
     @include flex($direction: column, $align: stretch);
+    border-radius: 8px;
+    overflow: hidden;
 
     .content {
-      padding: 20px;
+      padding: 30px 20px;
 
       &-pdf {
         max-width: 400px;
@@ -23,6 +25,7 @@
       }
 
       &-sticker {
+        margin-top: 18px;
         @include flex($gap: 10px);
       }
     }
@@ -63,6 +66,8 @@
       position: relative;
       aspect-ratio: 1/1;
       border: 1px solid $--border;
+      border-radius: 4px;
+      overflow: hidden;
 
       > img {
         object-fit: contain;
@@ -91,33 +96,53 @@
     }
 
     .sticker {
-      width: 4cm;
-      height: 4cm;
-      position: relative;
-      border: 1px solid $--border;
-      cursor: pointer;
-      @include flex;
+      width: 180px;
+      outline: 1px solid $--border-300;
+      border-radius: 4px;
       overflow: hidden;
 
-      &-hint {
-        text-align: center;
-        margin-bottom: 10px;
-        @include B_3_R;
-        color: $--gray-600;
-      }
-
-      &:hover {
-        border: 1px solid $--primary-600;
-      }
-
+      &:hover,
       &.active {
-        border: 2px solid $--primary-600;
+        outline: 2px solid $--primary-600;
+
+        .sticker-size {
+          background-color: $--primary-100;
+        }
       }
 
-      > img {
-        &.SIZE {
-          width: var(--size);
-          height: var(--size);
+      &-title {
+        @include popup_1_B;
+        text-align: center;
+      }
+
+      &-hint {
+        margin-top: 10px;
+        text-align: center;
+        @include B_3_R;
+        color: #9d9d9d;
+      }
+
+      &-size {
+        padding: 4px;
+        background-color: $--gray-50;
+        text-align: center;
+        @include popup_2_R;
+        vertical-align: middle;
+      }
+
+      &-item {
+        width: 100%;
+        aspect-ratio: 1/1;
+        position: relative;
+        cursor: pointer;
+        @include flex;
+        overflow: hidden;
+
+        > img {
+          &.SIZE {
+            width: var(--size);
+            height: var(--size);
+          }
         }
       }
     }
@@ -126,17 +151,17 @@
       border-top: 1px solid $--border;
       width: 100%;
       @include flex($justify: stretch);
+
       > button {
         width: 100%;
         padding: 15px;
-        border-radius: 0;
         @include btn-2-B;
         background-color: inherit;
         cursor: pointer;
 
         &.download {
           order: 2;
-          color: $--primary-800;
+          color: $--primary-600;
 
           &:not(:disabled) {
             &:focus {
@@ -165,11 +190,11 @@
           }
         }
 
-        &:disabled {
-          color: $--gray-300;
-          background-color: $--gray-100;
-          cursor: default;
-        }
+        // &:disabled {
+        //   color: $--gray-300;
+        //   background-color: $--gray-100;
+        //   cursor: default;
+        // }
       }
     }
   }

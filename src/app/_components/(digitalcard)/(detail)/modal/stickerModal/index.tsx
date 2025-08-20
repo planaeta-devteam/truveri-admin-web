@@ -44,7 +44,10 @@ const StickerModal = () => {
   return (
     <ModalWrap>
       <div className={S["content"]}>
-        <p className={S["sticker-hint"]}>스티커를 선택해주세요</p>
+        <p className={S["sticker-title"]}>스티커 생성</p>
+        <p className={S["sticker-hint"]}>
+          생성할 스티커 사이즈를 선택해 주세요
+        </p>
         <ul className={S["content-sticker"]}>
           {data?.map((sticker) => {
             const size = +sticker.size.split("_")[1];
@@ -61,15 +64,18 @@ const StickerModal = () => {
                   )
                 }
               >
-                <Image
-                  className={S["SIZE"]}
-                  style={{ ["--size" as any]: `${size}cm` }}
-                  width={118 * +size}
-                  height={118 * +size}
-                  src={sticker.logoUrl}
-                  alt={sticker.size}
-                  unoptimized
-                />
+                <div className={S["sticker-size"]}>{`${size}x${size}cm`}</div>
+                <div className={`${S["sticker-item"]} `}>
+                  <Image
+                    className={S["SIZE"]}
+                    style={{ ["--size" as any]: `${size}cm` }}
+                    width={118 * +size}
+                    height={118 * +size}
+                    src={sticker.logoUrl}
+                    alt={sticker.size}
+                    unoptimized
+                  />
+                </div>
               </li>
             );
           })}

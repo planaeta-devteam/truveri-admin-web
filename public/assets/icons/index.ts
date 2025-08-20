@@ -39,4 +39,4 @@ export { default as FileIcon } from "./file.svg";
 export { default as ShareIcon } from "./share.svg";
 export { default as IntrodutionIcon } from "./introdution.svg";
 export { default as ArtLaberIcon } from "./artlabel.svg";
-export { default as StickerIcon } from "./down.icon.svg";
+export { default as StickerIcon } from "./dropdown.svg";

@@ -87,6 +87,8 @@ const PreviewModal = () => {
               src={isPreview.previewUrl}
               alt={`${isPreview.title} label image`}
               fill
+              priority
+              unoptimized
             />
           </div>
         )}

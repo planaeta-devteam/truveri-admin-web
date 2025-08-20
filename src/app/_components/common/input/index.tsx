@@ -12,6 +12,7 @@ import Calendar from "../calender";
 import { CloseIcon, FileIcon, UploadIcon } from "@icons/index";
 import Dnd from "../dnd";
 import { checkFileSize, isAcceptedImage } from "@/utils/handler";
+import { formatNumber } from "@/utils/format";
 
 export const TextInput = forwardRef<HTMLInputElement, BaseInputProps>(
   (
@@ -128,19 +129,7 @@ export const TextInput = forwardRef<HTMLInputElement, BaseInputProps>(
 );
 
 export const TextAreaInput = forwardRef<HTMLTextAreaElement, TextareaProps>(
-  (
-    {
-      value,
-      onChange,
-      onBlur,
-      error,
-      label,
-      placeholder,
-      customClass,
-      readOnly,
-    },
-    ref
-  ) => {
+  ({ onChange, error, label, customClass, viewCount, ...rest }, ref) => {
     const inputRef = useRef<HTMLTextAreaElement | null>(null);
 
     return (
@@ -156,14 +145,17 @@ export const TextAreaInput = forwardRef<HTMLTextAreaElement, TextareaProps>(
               ).current = el;
           }}
           className={S["textarea"]}
-          value={value}
           onChange={(e) => onChange(e.target.value)}
-          onBlur={onBlur}
-          placeholder={placeholder}
-          disabled={readOnly}
-          readOnly={readOnly}
+          disabled={rest.readOnly}
+          {...rest}
         />
         {error && <span style={{ color: "red" }}>{error}</span>}
+        {viewCount && (
+          <div className={S["length"]}>
+            {formatNumber(rest.value?.length || 0)} /{" "}
+            {formatNumber(rest.maxLength || 0)}
+          </div>
+        )}
       </div>
     );
   }
