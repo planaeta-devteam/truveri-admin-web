@@ -80,7 +80,7 @@ const AddWorkProof = ({ readonly }: Props) => {
       )}
       {!fileList.length && (
         <p className={S["placeholder"]}>
-          작품포증서, 작가확인서 업로드가 가능합니다 (최대 3개)
+          작품보증서, 작가확인서 업로드가 가능합니다 (최대 3개)
         </p>
       )}
       <Dnd
