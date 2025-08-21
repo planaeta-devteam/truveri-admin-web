@@ -78,7 +78,6 @@ const DigitalcardPage = ({ id, nowTab }: Props) => {
             type="button"
             className={shareType === "STATEMENT" ? S["active"] : ""}
             onClick={() => {
-              console.log("작품소개클릭", shareType);
               if (shareType === "STATEMENT") {
                 setShareType();
                 return;

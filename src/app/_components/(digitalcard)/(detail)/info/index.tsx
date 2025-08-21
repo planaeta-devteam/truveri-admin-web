@@ -37,6 +37,7 @@ const DetailInfo = ({ id }: Props) => {
   const {
     shareType,
     resetChecked,
+    setShareType,
     handleChecked,
     checkedStatus,
     handlePreview,
@@ -86,6 +87,7 @@ const DetailInfo = ({ id }: Props) => {
       }
     },
     onSettled: () => {
+      setShareType();
       setIsLoading(false);
     },
   });
