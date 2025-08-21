@@ -642,7 +642,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
               render={({ field }) => (
                 <TextInput
                   {...field}
-                  placeholder="작품보관 위치를 입력해주세요"
+                  placeholder="작품보관 위치 입력이 가능합니다"
                 />
               )}
             />

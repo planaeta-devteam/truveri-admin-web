@@ -98,6 +98,9 @@ const ArtistRegist = ({ artistId, type }: Props) => {
       queryClient.invalidateQueries({
         queryKey: [APIS.ARTIST_SEARCH.queryKey],
       });
+      queryClient.invalidateQueries({
+        queryKey: [APIS.DIGITALCARD_DETAIL.queryKey],
+      });
       router.back();
     },
   });
