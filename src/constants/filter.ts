@@ -1,4 +1,5 @@
 import {
+  ArtistFilterType,
   DigitalcardFilterType,
   ScanFilterType,
   UserFilterType,
@@ -23,6 +24,10 @@ export const SCAN_FILTER_DEFAULT_VALUE: ScanFilterType = {
   title: "",
   startDate: null,
   endDate: null,
+};
+
+export const ARTIST_FILTER_DEFAULT_VALUE: ArtistFilterType = {
+  artistName: "",
 };
 
 export const USER_SEARCH_TYPE_FILTER = [
