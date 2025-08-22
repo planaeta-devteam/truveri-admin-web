@@ -1,3 +1,4 @@
+import { PageSearchParams } from "@/types/params";
 import APIS from "@/utils/apis";
 import {
   authDelete,
@@ -31,12 +32,17 @@ export interface ArtistItemType {
   biennials: string | null;
   deletable: boolean;
 }
-// export interface ArtistListType {
-//   totalCount: number;
-//   data: ArtistItemType[];
-// }
-export const getArtistList = async (): Promise<ArtistItemType[]> => {
-  const response = await authGet(APIS.ARTIST_LIST.endpoint);
+export interface ArtistListType {
+  totalCount: number;
+  data: ArtistItemType[];
+}
+export const getArtistList = async (
+  searchParams: PageSearchParams
+): Promise<ArtistListType> => {
+  const params = new URLSearchParams(searchParams);
+  const response = await authGet(
+    APIS.ARTIST_LIST.endpoint + "?" + params.toString()
+  );
   return response.data;
 };
 

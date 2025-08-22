@@ -24,3 +24,7 @@ export type ScanFilterType = {
   startDate: Date | null;
   endDate: Date | null;
 };
+
+export type ArtistFilterType = {
+  artistName: string;
+};
