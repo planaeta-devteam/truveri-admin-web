@@ -9,6 +9,7 @@ export const DIGITALCARD_LABEL = {
   title: "Title",
   titleEn: "Title(영문)",
   titleEtc: "Title(한문)",
+  artist: "Artist",
   artistName: "Artist",
   artistNameEn: "Artist(영문)",
   artistNameEtc: "Artist(한문)",
@@ -68,6 +69,7 @@ export const DIGITALCARD_HISTORY: Record<string, string> = {
   ...DIGITALCARD_EXTRA,
   workProofFileName: DIGITALCARD_EXTRA.workProofFileName + " (작품)",
   noteText: DIGITALCARD_LABEL.noteText,
+  artist: DIGITALCARD_LABEL.artist,
   // price: DIGITALCARD_LABEL.price,
   // priceUsd: DIGITALCARD_LABEL.priceUsd,
 };

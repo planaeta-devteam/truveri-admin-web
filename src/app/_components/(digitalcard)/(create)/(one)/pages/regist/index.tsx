@@ -279,6 +279,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
 
       Modal.confirm({
         title: "디지털카드 수정",
+        content: "수정 시 공유문서는\n재생성해야 반영됩니다",
         onConfirm: () => {
           mutate(newData);
         },
