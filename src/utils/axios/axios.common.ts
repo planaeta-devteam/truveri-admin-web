@@ -9,8 +9,10 @@ import {
   getServerCookie,
   setServerCookie,
 } from "../serverCookie";
-import { Modal } from "@/app/_components/common/modal";
 import { ACCESS_MAX_AGE } from "@/constants/auth";
+import { isTokenValid } from "../handler";
+import { getRefreshingToken } from "@/service/auth";
+import { Toast } from "@/app/_components/common";
 
 declare module "axios" {
   interface InternalAxiosRequestConfig {
@@ -49,97 +51,112 @@ instance.interceptors.request.use(async (config) => {
 
 let isRefreshing = false;
 let requestQueue: ((token: string) => void)[] = [];
+let refreshErrorHandled = false;
+
+const isServer = typeof window === "undefined";
 
 instance.interceptors.response.use(
   (res) => res,
-  async (error: AxiosError<{ message: string; statusCode: number }>) => {
-    const originalRequest = error.config as InternalAxiosRequestConfig;
+  isServer
+    ? (err) => {
+        return err;
+      }
+    : async (error: AxiosError<{ message: string; statusCode: number }>) => {
+        const originalRequest = error.config as InternalAxiosRequestConfig;
 
-    if (error.response) {
-      const statusCode = error.response.status;
-      const message = error.response.data?.message;
+        if (error.response) {
+          const statusCode = error.response.status;
+          const message = error.response.data?.message;
 
-      // console.error(`[AXIOS ERROR] statusCode: ${statusCode}, msg: ${message}`);
-
-      switch (statusCode) {
-        case 401:
-          if (originalRequest._retry) {
-            return Promise.reject(error);
+          const auth = await getServerCookie("auth");
+          if (!auth) {
+            const reason = "NO_REFRESH_COOKIE";
+            window.location.href = `/?err=${reason}`;
+            return;
           }
 
-          originalRequest._retry = true;
+          // console.error(`[AXIOS ERROR] statusCode: ${statusCode}, msg: ${message}`);
+          switch (statusCode) {
+            case 401:
+              if (originalRequest._retry) {
+                return Promise.reject(error);
+              }
 
-          if (isRefreshing) {
-            return new Promise((resolve) => {
-              requestQueue.push((newToken: string) => {
+              originalRequest._retry = true;
+
+              const refreshToken = JSON.parse(auth)?.refreshToken as string;
+
+              if (isRefreshing) {
+                return new Promise((resolve) => {
+                  requestQueue.push((newToken: string) => {
+                    if (originalRequest.headers) {
+                      (originalRequest.headers as AxiosRequestHeaders)[
+                        "Authorization"
+                      ] = `Bearer ${newToken}`;
+                    }
+                    resolve(instance(originalRequest));
+                  });
+                });
+              }
+              isRefreshing = true;
+
+              try {
+                const newAccessToken = await getRefreshingToken(refreshToken);
+                // const res = await axios.post(
+                //   `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}/v1/user/reissue`,
+                //   {
+                //     refreshToken,
+                //   }
+                // );
+
+                // const newAccessToken = res.data?.accessToken;
+
+                // await setServerCookie(
+                //   "accessToken",
+                //   newAccessToken,
+                //   ACCESS_MAX_AGE
+                // );
+
+                requestQueue.forEach((cb) => cb(newAccessToken));
+                requestQueue = [];
+                isRefreshing = false;
+                refreshErrorHandled = false;
+
                 if (originalRequest.headers) {
                   (originalRequest.headers as AxiosRequestHeaders)[
                     "Authorization"
-                  ] = `Bearer ${newToken}`;
+                  ] = `Bearer ${newAccessToken}`;
                 }
-                resolve(instance(originalRequest));
-              });
-            });
-          }
+                console.log("success get access token for refresh token !");
+                return instance(originalRequest);
+              } catch (error) {
+                requestQueue = [];
+                isRefreshing = false;
 
-          isRefreshing = true;
+                if (refreshErrorHandled) {
+                  return Promise.reject(); // 이후 요청은 에러만 리턴
+                }
 
-          try {
-            const auth = await getServerCookie("auth");
-            if (!auth) throw Error();
+                refreshErrorHandled = true;
 
-            const refreshToken = JSON.parse(auth)?.refreshToken as string;
+                const reason = isTokenValid(refreshToken)
+                  ? "NOT_EXPIRED_REFRESH"
+                  : "EXPIRED_REFRESH";
 
-            const res = await axios.post(
-              `${process.env.NEXT_PUBLIC_TRUVERI_ADMIN_SERVER_URL}/v1/user/reissue`,
-              {
-                refreshToken,
+                window.location.href = `/?err=${reason}`;
               }
-            );
+              break;
 
-            const newAccessToken = res.data?.accessToken;
-
-            await setServerCookie(
-              "accessToken",
-              newAccessToken,
-              ACCESS_MAX_AGE
-            );
-
-            requestQueue.forEach((cb) => cb(newAccessToken));
-            requestQueue = [];
-            isRefreshing = false;
-
-            if (originalRequest.headers) {
-              (originalRequest.headers as AxiosRequestHeaders)[
-                "Authorization"
-              ] = `Bearer ${newAccessToken}`;
-            }
-            console.log("success get access token for refresh token !");
-            return instance(originalRequest);
-          } catch {
-            requestQueue = [];
-            isRefreshing = false;
-            Modal.alert({
-              title: "토큰 만료",
-              content: "토큰이 만료되었습니다 다시 로그인 해주세요",
-              onConfirm: async () => {
-                await deleteServerCookie("auth");
-                window.location.href = "/";
-              },
-            });
+            default:
+              console.error(`[axios error] ${error.status}`);
+              Toast({
+                title: `ERROR :: ${error.status}`,
+              });
+              break;
           }
-          break;
-
-        default:
-          console.error(`[axios error] ${error.status}`);
-          // Toast({
-          //   title: `ERROR :: ${error.status}`,
-          // });
-          break;
+        }
+        return Promise.reject(error);
       }
-    }
-    return Promise.reject(error);
-  }
 );
 
 export const authGet = (url: string, config?: AxiosRequestConfig) =>

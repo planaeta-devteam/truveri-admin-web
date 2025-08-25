@@ -40,21 +40,27 @@
         @include inputBox;
 
         > p {
-          width: 100%;
+          @include flex($justify: flex-start);
+          width: calc(100% - 40px);
           .name {
-            width: 100%;
-            @include ellipsis;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
           }
 
           .birth {
+            // width: 100%;
+            flex-shrink: 0;
             margin-left: 10px;
-            min-width: fit-content;
+            // min-width: fit-content;
             color: $--gray-300;
             @include B_3_R;
           }
         }
 
         > button {
+          width: 20px;
+          height: 20px;
           cursor: pointer;
         }
       }
@@ -98,17 +104,6 @@
       @include flex($gap: 20px);
     }
 
-    .contact {
-      @include flex;
-
-      .at {
-        width: 50px;
-        text-align: center;
-        @include B_1_M;
-        color: $--gray-600;
-      }
-    }
-
     .content {
       @include flex($align: stretch, $gap: 10px);
       height: 48px;
@@ -141,6 +136,8 @@
         }
 
         .linkIcon {
+          width: 20px;
+          height: 20px;
           margin-right: 4px;
           color: $--gray-300;
         }
@@ -158,6 +155,10 @@
           background-color: $--bg-gray;
         }
       }
+    }
+
+    .note {
+      height: 160px;
     }
 
     .addFilesBtn {

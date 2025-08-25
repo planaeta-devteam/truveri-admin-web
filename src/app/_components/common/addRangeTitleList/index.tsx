@@ -9,14 +9,16 @@ type ValueType = typeof INIT_VALUE;
 
 interface Props {
   setValue: (v: ValueType) => void;
+  placeholder?: {
+    startYear?: string;
+    endYear?: string;
+    title?: string;
+  };
 }
-const AddRangeTitleList = ({ setValue }: Props) => {
+const AddRangeTitleList = ({ setValue, placeholder }: Props) => {
   const [isOpen, setIsOpen] = useState(false);
   const [content, setContent] = useState(INIT_VALUE);
-  const [error, setError] = useState({
-    startYear: false,
-    title: false,
-  });
+  const [error, setError] = useState(false);
 
   const onClose = () => {
     setIsOpen(false);
@@ -26,17 +28,12 @@ const AddRangeTitleList = ({ setValue }: Props) => {
     setContent((prev) => ({ ...prev, [key]: value }));
   };
   const handleSubmit = () => {
-    if (!(content.startYear && content.title)) {
-      const currentError = { ...error };
-      if (!content.startYear) currentError.startYear = true;
-      if (!content.title) currentError.title = true;
-
-      setError(currentError);
+    if (!content.title) {
+      setError(true);
       return;
-    } else {
-      setValue(content);
-      onClose();
     }
+    setValue(content);
+    onClose();
   };
 
   return isOpen ? (
@@ -46,8 +43,7 @@ const AddRangeTitleList = ({ setValue }: Props) => {
         value={content.startYear}
         maxLength={4}
         onlyNumber
-        placeholder="YYYY"
-        error={error.startYear ? "연도를 입력해 주세요" : ""}
+        placeholder={placeholder?.startYear || "YYYY"}
         onChange={(v) => handleVideo("startYear", v)}
       />
       <span className={S["range"]}>~</span>
@@ -56,13 +52,13 @@ const AddRangeTitleList = ({ setValue }: Props) => {
         value={content.endYear}
         maxLength={4}
         onlyNumber
-        placeholder="YYYY"
+        placeholder={placeholder?.endYear || "YYYY"}
         onChange={(v) => handleVideo("endYear", v)}
       />
       <TextInput
         value={content.title}
-        placeholder="내용을 입력해 주세요"
-        error={error.title ? "내용을 입력해 주세요" : ""}
+        placeholder={placeholder?.title}
+        error={error ? placeholder?.title : ""}
         onChange={(v) => handleVideo("title", v)}
       />
       <div className={S["handler"]}>

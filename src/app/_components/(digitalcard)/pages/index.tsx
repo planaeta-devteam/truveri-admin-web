@@ -1,22 +1,58 @@
 "use client";
 
+import { useEffect, useLayoutEffect, useRef } from "react";
+import dynamic from "next/dynamic";
+import Link from "next/link";
 import S from "./styles.module.scss";
 import DetailInfo from "@/app/_components/(digitalcard)/(detail)/info";
 import CardInfo from "@/app/_components/(digitalcard)/(detail)/cardInfo";
-import Link from "next/link";
 import ModifyHistory from "@/app/_components/(digitalcard)/(detail)/modifyHistory";
 import OpenRequest from "@/app/_components/(digitalcard)/(detail)/openRequest";
-import { useLayoutEffect, useRef } from "react";
 import { DIGITALCARD_DETAIL_TAB } from "@/constants/menu";
+import { ArtLaberIcon, IntrodutionIcon, StickerIcon } from "@icons/index";
+import useShareSelectStore from "@/store/useShareSelectStore";
+import { PageTitle } from "../../common";
+import { useRouter } from "next/navigation";
+import { ShareType, getHTMLToLabel } from "@/service/photocard";
+import Folder from "../(detail)/folder";
+import StickerModal from "../(detail)/modal/stickerModal";
+import useLoadingStore from "@/store/useLoadingStore";
 
+const PreviewModal = dynamic(() => import("../(detail)/modal/previewModal"), {
+  ssr: false,
+});
+
+const setTitleAndHintByShareType = (shareType: ShareType | undefined) => {
+  if (shareType === "STATEMENT") {
+    return {
+      title: "작품소개서 생성",
+      hint: "작품소개서에 들어갈 내용(필수/추가정보)을 선택해주세요.",
+    };
+  }
+
+  return {
+    title: "디지털카드 상세 정보",
+    hint: "",
+  };
+};
 const tabList = Object.entries(DIGITALCARD_DETAIL_TAB);
 interface Props {
   id: number;
   nowTab: string;
 }
 const DigitalcardPage = ({ id, nowTab }: Props) => {
+  const router = useRouter();
   const leftRef = useRef<HTMLDivElement>(null);
   const rightRef = useRef<HTMLDivElement>(null);
+  const {
+    isPreview,
+    isSticker,
+    shareType,
+    setShareType,
+    setSticker,
+    resetChecked,
+    handlePreview,
+  } = useShareSelectStore();
 
   useLayoutEffect(() => {
     if (leftRef.current && rightRef.current) {
@@ -24,31 +60,101 @@ const DigitalcardPage = ({ id, nowTab }: Props) => {
     }
   }, [leftRef.current?.clientHeight, id]);
 
+  useEffect(() => {
+    return () => {
+      resetChecked();
+    };
+  }, []);
+
+  const { title, hint } = setTitleAndHintByShareType(shareType);
+
   return (
-    <div className={S["container"]}>
-      <div className={S["left"]} ref={leftRef}>
-        <DetailInfo id={id} />
-      </div>
-      <div className={S["right"]} ref={rightRef}>
-        <div className={S["tabbar"]}>
-          {tabList.map(([key, label]) => (
-            <Link
-              key={key}
-              className={`${S["tab"]} ${nowTab === key ? S["active"] : ""}`}
-              href={`/digitalcard/detail/${id}?tab=${key}`}
-              replace={true}
-            >
-              {label}
-            </Link>
-          ))}
+    <>
+      {isPreview && <PreviewModal />}
+      {isSticker && <StickerModal />}
+      <PageTitle title={title}>
+        <div className={S["handler"]}>
+          <button
+            type="button"
+            className={shareType === "STATEMENT" ? S["active"] : ""}
+            onClick={() => {
+              if (shareType === "STATEMENT") {
+                setShareType();
+                return;
+              }
+
+              setShareType({ shareType: "STATEMENT", digitalCardId: id });
+              if (nowTab !== "ADDED") {
+                router.replace(`/digitalcard/detail/${id}?tab=ADDED`);
+              }
+            }}
+          >
+            <IntrodutionIcon /> 작품소개서 생성
+          </button>
+          <div className={S["divider"]} />
+          <button
+            type="button"
+            className={shareType === "CARD" ? S["active"] : ""}
+            onClick={async () => {
+              setShareType();
+
+              useLoadingStore.getState().setIsLoading(true);
+              setShareType({ shareType: "CARD", digitalCardId: id });
+              const data = await getHTMLToLabel(id);
+
+              handlePreview({
+                type: "CARD",
+                title: `작품라벨_${id}`,
+                previewUrl: data.embeddedUrl,
+              });
+
+              useLoadingStore.getState().setIsLoading(false);
+            }}
+          >
+            <ArtLaberIcon /> 작품라벨 생성
+          </button>
+          <div className={S["divider"]} />
+          <button
+            type="button"
+            className={shareType === "LOGO" ? S["active"] : ""}
+            onClick={() => {
+              setSticker(id);
+              if (nowTab !== "ADDED") {
+                router.replace(`/digitalcard/detail/${id}?tab=ADDED`);
+              }
+            }}
+          >
+            <StickerIcon /> 스티커 생성
+          </button>
+          {hint && <p className={S["share-hint"]}>{hint}</p>}
         </div>
-        <div className={S["tabView"]}>
-          {nowTab === "ADDED" && <CardInfo id={id} />}
-          {nowTab === "HISTORY" && <ModifyHistory id={id} />}
-          {nowTab === "REQUEST" && <OpenRequest id={id} />}
+      </PageTitle>
+      <div className={S["container"]}>
+        <div className={S["left"]} ref={leftRef}>
+          <DetailInfo id={id} />
+        </div>
+        <div className={S["right"]} ref={rightRef}>
+          <div className={S["tabbar"]}>
+            {tabList.map(([key, label]) => (
+              <Link
+                key={key}
+                className={`${S["tab"]} ${nowTab === key ? S["active"] : ""}`}
+                href={`/digitalcard/detail/${id}?tab=${key}`}
+                replace={true}
+              >
+                {label}
+              </Link>
+            ))}
+          </div>
+          <div className={S["tabView"]}>
+            {nowTab === "ADDED" && <CardInfo id={id} />}
+            {nowTab === "HISTORY" && <ModifyHistory id={id} />}
+            {nowTab === "REQUEST" && <OpenRequest id={id} />}
+            {nowTab === "FOLDER" && <Folder id={id} nowTab={nowTab} />}
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 

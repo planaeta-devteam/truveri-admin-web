@@ -25,6 +25,7 @@
     margin-top: 14px;
 
     > li {
+      word-break: break-all;
       &:not(:first-child) {
         margin-top: 16px;
       }

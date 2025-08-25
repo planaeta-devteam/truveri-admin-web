@@ -1,4 +1,3 @@
-import PageTitle from "@/app/_components/common/pageTitle";
 import { IdParams, PageSearchParams } from "@/types/params";
 import { RedirectType, redirect } from "next/navigation";
 import getQueryClient from "@/utils/queryClient";
@@ -30,7 +29,6 @@ const DigitalCardDetail = async (params: Props) => {
   }
 
   const qc = getQueryClient();
-
   await Promise.all([
     qc.prefetchQuery({
       queryKey: [APIS.DIGITALCARD_DETAIL.queryKey, id],
@@ -44,7 +42,6 @@ const DigitalCardDetail = async (params: Props) => {
 
   return (
     <PageContainer>
-      <PageTitle title="디지털카드 상세 정보" />
       <HydrationBoundary state={dehydrate(qc)}>
         <DigitalcardPage id={id} nowTab={tab} />
       </HydrationBoundary>

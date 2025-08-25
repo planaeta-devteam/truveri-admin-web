@@ -9,6 +9,7 @@ import CustomDatePickerHeader from "./CustomDatePickerHeader";
 import { useEffect, useRef, useState } from "react";
 import { CalendarIcon } from "@icons/index";
 import { useFormContext, useFormState } from "react-hook-form";
+import { handleYearInputChange } from "@/utils/handler";
 
 interface Props {
   name?: string;
@@ -96,22 +97,27 @@ const Calendar = ({
               className={!!timeFormat ? S["time"] : ""}
               type="text"
               disabled={disabled}
-              readOnly={readOnly}
-              defaultValue={
+              readOnly
+              value={
                 date ? format(date, setDateFormat(dateFormat, timeFormat)) : ""
               }
+              onChange={(e) => {
+                setOpen(false);
+                const date = handleYearInputChange(e.target.value);
+                setDate(date);
+              }}
               placeholder={placeholder}
             />
             <CalendarIcon className={S["date-icon"]} />
           </div>
         }
+        onCalendarOpen={handleSetOpen}
+        onCalendarClose={handleSetOpen}
         selected={date}
         onChange={(value) => setDate(value)}
         {...(minDate ? { minDate } : {})}
         {...(maxDate ? { maxDate } : {})}
         disabled={disabled}
-        onCalendarClose={handleSetOpen}
-        onCalendarOpen={handleSetOpen}
         renderCustomHeader={(props) => (
           <CustomDatePickerHeader {...props} showYearPicker={showYearPicker} />
         )}

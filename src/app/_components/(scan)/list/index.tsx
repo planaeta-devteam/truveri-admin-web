@@ -52,7 +52,7 @@ const ScanList = ({ searchParams }: Props) => {
       },
     },
     {
-      header: "디지털카드",
+      header: "대표이미지",
       key: "thumbnailImageUrl",
       width: "200px",
       render: (_row, index) => {

@@ -37,7 +37,6 @@ import {
   deleteArtist,
   getArtistDetail,
   updateArtist,
-  uploadFile,
 } from "@/service/artist";
 import { format } from "date-fns";
 import { useEffect } from "react";
@@ -50,6 +49,8 @@ import AddYearTitleList from "@/app/_components/common/addYearTitleList";
 import EmptyText from "@/app/_components/common/emptyText";
 import { checkFileSize, parseJSONString, setJSONString } from "@/utils/handler";
 import { setProtocol } from "@/utils/format";
+import REGEX from "@/utils/regex";
+import { uploadFile } from "@/service/common";
 
 interface Props {
   artistId?: number;
@@ -79,6 +80,9 @@ const ArtistRegist = ({ artistId, type }: Props) => {
     mutationFn: (data: CreateArtistParamsType) => createArtist(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [APIS.ARTIST_LIST.queryKey] });
+      queryClient.invalidateQueries({
+        queryKey: [APIS.ARTIST_SEARCH.queryKey],
+      });
       router.push("/artist");
     },
   });
@@ -90,6 +94,12 @@ const ArtistRegist = ({ artistId, type }: Props) => {
       queryClient.invalidateQueries({ queryKey: [APIS.ARTIST_LIST.queryKey] });
       queryClient.invalidateQueries({
         queryKey: [APIS.ARTIST_DETAIL.queryKey],
+      });
+      queryClient.invalidateQueries({
+        queryKey: [APIS.ARTIST_SEARCH.queryKey],
+      });
+      queryClient.invalidateQueries({
+        queryKey: [APIS.DIGITALCARD_DETAIL.queryKey],
       });
       router.back();
     },
@@ -103,7 +113,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
     },
   });
 
-  const { handleSubmit, control, reset } = methods;
+  const { handleSubmit, control, reset, setError } = methods;
 
   useEffect(() => {
     if (!detailData) return;
@@ -122,6 +132,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
       artistPhoto: detailData.artistPhoto,
       youtubeUrl: parseJSONString(detailData.youtubeUrl) || [],
       education: parseJSONString(detailData.education) || [],
+      careerSummary: parseJSONString(detailData.careerSummary) || [],
       awards: parseJSONString(detailData.awards) || [],
       collection: detailData.collection || "",
       literature: parseJSONString(detailData.literature) || [],
@@ -134,7 +145,42 @@ const ArtistRegist = ({ artistId, type }: Props) => {
     reset(setData);
   }, [type, detailData]);
 
+  const validateRegex = (data: ArtistFormType) => {
+    let errMsg = "";
+    if (data.nameEn && !REGEX.ONLY_EN.test(data.nameEn)) {
+      errMsg = "영문 작품명은 영어,숫자,특수문자만 가능합니다";
+      setError(
+        "nameEn",
+        {
+          type: "pattern",
+          message: errMsg,
+        },
+        {
+          shouldFocus: true,
+        }
+      );
+      Toast({ title: errMsg });
+    }
+    if (data.nameEtc && !REGEX.ONLY_CJK.test(data.nameEtc)) {
+      errMsg = "한자 작품명은 한자만 가능합니다";
+      setError(
+        "nameEtc",
+        {
+          type: "pattern",
+          message: errMsg,
+        },
+        {
+          shouldFocus: true,
+        }
+      );
+      Toast({ title: errMsg });
+    }
+
+    return !errMsg;
+  };
+
   const onSubmit: SubmitHandler<ArtistFormType> = (data) => {
+    if (!validateRegex(data)) return;
     Modal.confirm({
       title: "아티스트 등록",
       content: "등록하시겠습니까?",
@@ -153,6 +199,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
             // snsAdress: data.snsAdress || null,
             youtubeUrl: setJSONString(data.youtubeUrl),
             education: setJSONString(data.education),
+            careerSummary: setJSONString(data.careerSummary),
             awards: setJSONString(data.awards),
             collection: data.collection || null,
             literature: setJSONString(data.literature),
@@ -180,6 +227,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
   };
   const onModify: SubmitHandler<ArtistFormType> = async (data) => {
     if (!artistId) return;
+    if (!validateRegex(data)) return;
 
     try {
       const newData: CreateArtistParamsType = {
@@ -193,6 +241,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
         // snsAdress: data.snsAdress || null,
         youtubeUrl: setJSONString(data.youtubeUrl),
         education: setJSONString(data.education),
+        careerSummary: setJSONString(data.careerSummary),
         awards: setJSONString(data.awards),
         collection: data.collection || null,
         literature: setJSONString(data.literature),
@@ -225,6 +274,12 @@ const ArtistRegist = ({ artistId, type }: Props) => {
     <FormProvider {...methods}>
       <form
         className={S["form"]}
+        onKeyDown={(e) => {
+          const target = e.target as HTMLElement;
+          if (e.key === "Enter" && target.tagName === "INPUT") {
+            e.preventDefault();
+          }
+        }}
         onSubmit={handleSubmit(type === "CREATE" ? onSubmit : onModify)}
       >
         <div className={S["form-wrap"]}>
@@ -253,12 +308,32 @@ const ArtistRegist = ({ artistId, type }: Props) => {
               <Controller
                 name="nameEn"
                 control={control}
-                render={({ field }) =>
+                render={({ field, fieldState }) =>
                   isDetail && !field.value ? (
                     <EmptyText text="등록된 영문명이 없습니다" />
                   ) : (
                     <TextInput
                       {...field}
+                      onChange={(v) => {
+                        if (!REGEX.ONLY_EN.test(v)) {
+                          const errMsg =
+                            "영문명은 영어,숫자,특수문자만 가능합니다";
+                          setError(
+                            "nameEn",
+                            {
+                              type: "pattern",
+                              message: errMsg,
+                            },
+                            {
+                              shouldFocus: true,
+                            }
+                          );
+                          Toast({ title: errMsg });
+                        } else {
+                          field.onChange(v);
+                        }
+                      }}
+                      error={fieldState.error?.message}
                       placeholder={
                         isDetail ? "" : "아티스트 영문명을 입력해 주세요(선택)"
                       }
@@ -270,12 +345,31 @@ const ArtistRegist = ({ artistId, type }: Props) => {
               <Controller
                 name="nameEtc"
                 control={control}
-                render={({ field }) =>
+                render={({ field, fieldState }) =>
                   isDetail && !field.value ? (
                     <EmptyText text="등록된 한문명이 없습니다" />
                   ) : (
                     <TextInput
                       {...field}
+                      onChange={(v) => {
+                        if (!REGEX.ONLY_CJK.test(v)) {
+                          const errMsg = "한문명은 한자만 가능합니다";
+                          setError(
+                            "nameEtc",
+                            {
+                              type: "pattern",
+                              message: errMsg,
+                            },
+                            {
+                              shouldFocus: true,
+                            }
+                          );
+                          Toast({ title: errMsg });
+                        } else {
+                          field.onChange(v);
+                        }
+                      }}
+                      error={fieldState.error?.message}
                       placeholder={
                         isDetail ? "" : "아티스트 한문명을 입력해 주세요(선택)"
                       }
@@ -498,9 +592,9 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                       ({ startYear, endYear, title }, index) => (
                         <div key={`${title}-${index}`} className={S["content"]}>
                           <div className={S["content-item"]}>
-                            <span>
-                              {startYear} ~ {endYear}
-                            </span>
+                            <p className={S["year"]}>
+                              <span>{startYear}</span>~<span>{endYear}</span>
+                            </p>
                             <p>{title}</p>
                           </div>
                           <button
@@ -518,6 +612,51 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                     )}
                     {!isDetail && (
                       <AddRangeTitleList
+                        placeholder={{ title: "학력사항을 입력해 주세요" }}
+                        setValue={(v) => field.onChange([...contentList, v])}
+                      />
+                    )}
+                  </>
+                );
+              }}
+            />
+          </LabelWrap>
+          <LabelWrap dir="column" label="Professional Experience" full>
+            <Controller
+              name="careerSummary"
+              render={({ field }) => {
+                const contentList: ArtistFormType["careerSummary"] =
+                  field.value;
+
+                return isDetail && !contentList.length ? (
+                  <EmptyText />
+                ) : (
+                  <>
+                    {contentList?.map(
+                      ({ startYear, endYear, title }, index) => (
+                        <div key={`${title}-${index}`} className={S["content"]}>
+                          <div className={S["content-item"]}>
+                            <p className={S["year"]}>
+                              <span>{startYear}</span>~<span>{endYear}</span>
+                            </p>
+                            <p>{title}</p>
+                          </div>
+                          <button
+                            onClick={(e) => {
+                              e.preventDefault();
+                              field.onChange(
+                                contentList.filter((_, i) => index !== i)
+                              );
+                            }}
+                          >
+                            {!isDetail && <CloseIcon width={18} height={18} />}
+                          </button>
+                        </div>
+                      )
+                    )}
+                    {!isDetail && (
+                      <AddRangeTitleList
+                        placeholder={{ title: "경력사항을 입력해 주세요" }}
                         setValue={(v) => field.onChange([...contentList, v])}
                       />
                     )}
@@ -602,7 +741,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
               }}
             />
           </LabelWrap>
-          <LabelWrap dir="column" label="Awards" full>
+          <LabelWrap dir="column" label="Awards, Grants & Fellowship" full>
             <Controller
               name="awards"
               render={({ field }) => {
@@ -652,9 +791,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                     value={field.value}
                     onChange={(v) => field.onChange(v)}
                     error={fieldState.error?.message}
-                    placeholder={
-                      isDetail ? "" : "작가의 주요 소장처를 입력해 주세요"
-                    }
+                    placeholder={isDetail ? "" : "주요 소장처를 입력해 주세요"}
                     readOnly={isDetail}
                   />
                 )
@@ -693,6 +830,7 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                     ))}
                     {!isDetail && (
                       <AddYearTitleLinkList
+                        placeholder={{ title: "출판물을 입력해 주세요" }}
                         setValue={(v) => field.onChange([...contentList, v])}
                       />
                     )}
@@ -733,6 +871,9 @@ const ArtistRegist = ({ artistId, type }: Props) => {
                     ))}
                     {!isDetail && (
                       <AddYearTitleLinkList
+                        placeholder={{
+                          title: "작가 관련 영상물을 입력해 주세요",
+                        }}
                         setValue={(v) => field.onChange([...contentList, v])}
                       />
                     )}

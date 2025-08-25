@@ -42,6 +42,14 @@
         width: 100%;
         @include flex($justify: flex-start, $gap: 10px);
 
+        .year {
+          @include flex($justify: flex-start, $gap: 4px);
+          > span {
+            display: inline-block;
+            width: 40px;
+          }
+        }
+
         > span {
           flex-shrink: 0;
           width: 90px;
@@ -63,6 +71,8 @@
         }
 
         .linkIcon {
+          width: 20px;
+          height: 20px;
           margin-right: 4px;
           color: $--gray-300;
         }

@@ -1,3 +1,47 @@
+.handler {
+  position: relative;
+  @include flex($justify: flex-end, $gap: 10px);
+
+  .divider {
+    width: 1px;
+    height: 19px;
+    background-color: $--border-500;
+  }
+
+  > button {
+    @include flex($gap: 4px);
+    padding: 10px;
+    @include B_2_M;
+    cursor: pointer;
+
+    > svg {
+      width: 24px;
+      height: 24px;
+      color: $--gray-600;
+    }
+
+    &.active,
+    &:hover,
+    &:active {
+      color: $--primary-800;
+      > svg {
+        color: inherit;
+      }
+    }
+  }
+
+  .share-hint {
+    position: absolute;
+    bottom: -24px;
+    right: 0;
+    padding: 4px 10px;
+    background-color: $--primary-100;
+    border: 1px solid $--primary-200;
+    color: $--primary-700;
+    border-radius: 4px;
+  }
+}
+
 .container {
   flex: 1;
   @include flex($justify: stretch, $align: stretch, $gap: 32px);
@@ -50,7 +94,7 @@
     flex: 1;
     overflow: auto;
     border: 1px solid $--border-500;
-    border-radius: 0 4px 4px 4px;
+    border-radius: 0 0 4px 4px;
     padding: 34px 43px;
   }
 }

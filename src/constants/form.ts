@@ -43,6 +43,7 @@ export const ARTIST_FORM_DEFAULT_VALUE = {
   artistPhoto: null,
   youtubeUrl: [],
   education: [],
+  careerSummary: [],
   awards: [],
   collection: "",
   literature: [],

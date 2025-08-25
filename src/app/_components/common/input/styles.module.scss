@@ -181,3 +181,10 @@
     box-shadow: none;
   }
 }
+
+.length {
+  @include B_3_M;
+  text-align: right;
+
+  color: $--gray-300;
+}

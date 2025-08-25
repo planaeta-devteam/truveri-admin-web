@@ -1,4 +1,4 @@
-import { QueryClient } from "@tanstack/react-query";
+import { DefaultOptions, QueryClient } from "@tanstack/react-query";
 
 export const STALE_TIME = 60 * 1000;
 
@@ -10,7 +10,7 @@ const getQueryClient = () => {
         retry: 1,
         refetchOnWindowFocus: true,
       },
-    },
+    } as DefaultOptions,
   });
 };
 
