@@ -1,0 +1,19 @@
+.container {
+  margin-top: 30px;
+  padding: 36px 30px;
+  border: 1px solid $--border;
+  border-radius: 4px;
+
+  .wrap {
+    @include flex($direction: column, $align: stretch, $gap: 10px);
+    margin-bottom: 30px;
+  }
+
+  .handler {
+    @include flex($gap: 10px);
+  }
+}
+
+.addBtn {
+  margin-top: 30px;
+}

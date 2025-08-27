@@ -10,10 +10,19 @@
       padding: 0px 10px 0px 20px;
       cursor: text;
 
+      &.disabled {
+        background-color: $--border-300;
+        cursor: auto;
+      }
+
       > input {
         border: none;
         @include flex($justify: stretch, $gap: 10px);
         width: 100%;
+
+        &:disabled {
+          background-color: inherit;
+        }
       }
     }
   }

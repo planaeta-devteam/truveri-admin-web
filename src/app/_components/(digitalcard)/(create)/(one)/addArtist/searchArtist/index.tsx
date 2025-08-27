@@ -4,15 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import APIS from "@/utils/apis";
 import { GetSearchArtistType, getSearchArtist } from "@/service/artist";
-import AddArtist from "../addArtist";
+import CreateArtist from "../createArtist";
 import { debounce } from "@/utils/handler";
-import { Controller, useFormContext } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
 
 interface Props {
+  disabled: boolean;
   selectedIds: number[];
   onSelected: (selected: GetSearchArtistType) => void;
 }
-const SearchArtist = ({ selectedIds, onSelected }: Props) => {
+const SearchArtist = ({ disabled, selectedIds, onSelected }: Props) => {
   const {
     formState: { errors },
   } = useFormContext();
@@ -48,11 +49,12 @@ const SearchArtist = ({ selectedIds, onSelected }: Props) => {
   return (
     <div className={S["container"]}>
       <div className={S["wrap"]}>
-        <label className={S["searchBar"]}>
+        <label className={`${S["searchBar"]} ${disabled ? S["disabled"] : ""}`}>
           <input
             ref={inputRef}
             type="text"
             placeholder="작가명을 검색해 주세요"
+            disabled={disabled}
             onKeyDown={(e) => {
               if (e.key === "Enter") {
                 e.preventDefault();
@@ -114,7 +116,7 @@ const SearchArtist = ({ selectedIds, onSelected }: Props) => {
               <p className={S["noData-desc"]}>New Artist를 생성해주세요</p>
             </div>
           )}
-          <AddArtist onAdd={handleSelected} />
+          <CreateArtist onAdd={handleSelected} disabled={disabled} />
         </>
       )}
     </div>

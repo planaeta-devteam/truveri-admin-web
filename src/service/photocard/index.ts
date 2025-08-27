@@ -81,6 +81,7 @@ interface GetDigitalCardDetailAllType {
   title: string;
   titleEn: string;
   titleEtc: string;
+  artistYn: boolean;
   artistName: string[];
   artistNameEn: string[];
   artistNameEtc: string[];
