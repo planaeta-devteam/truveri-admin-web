@@ -95,7 +95,10 @@ export const buildDigitalCardPayload = (
   } = separateFile(data.artistCertificateImageList);
 
   const commonData = {
-    artistIds: data.artistList.map((artist) => artist.id),
+    artistYn: data.artistYn,
+    artistIds: data.artistYn
+      ? [99]
+      : data.artistList.map((artist) => artist.id),
     title: data.title,
     titleEn: data.titleEn || "",
     titleEtc: data.titleEtc || "",

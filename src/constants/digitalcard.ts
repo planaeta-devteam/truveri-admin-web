@@ -113,6 +113,7 @@ export const DIGITALCARD_FORM_DEFAULT_VALUE = {
   title: "",
   titleEn: "",
   titleEtc: "",
+  artistYn: false,
   artistList: [],
   artType: null,
   sizeType: "WH" as DigitalCardFormType["sizeType"],
@@ -144,6 +145,7 @@ export const DIGITALCARD_FORM_DEFAULT_VALUE = {
   },
   remarkText: "",
   remarkImageFile: [],
+  noteText: "",
 };
 
 export const SHARE_CHECK_DEFAULT_VALUE = {
