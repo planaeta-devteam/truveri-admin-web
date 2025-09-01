@@ -21,8 +21,7 @@ import {
   useForm,
 } from "react-hook-form";
 import S from "./styles.module.scss";
-import { CloseIcon, DeleteIcon, LinkIcon } from "@icons/index";
-import SearchArtist from "../../searchArtist";
+import { CloseIcon, LinkIcon } from "@icons/index";
 import SelectSize from "../../selectSize";
 import {
   CreateDigitalCardDataType,
@@ -49,6 +48,8 @@ import AddInvoice from "../../addInvoice";
 import REGEX from "@/utils/regex";
 import AddRemarkImage from "../../addRemarkImage";
 import AddArtistProof from "../../addArtistProof";
+import SearchArtist from "../../addArtist/searchArtist";
+import AddArtist from "../../addArtist";
 
 interface Props {
   digitalCardId?: number;
@@ -157,7 +158,8 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
       title: detail.title || "",
       titleEn: detail.titleEn || "",
       titleEtc: detail.titleEtc || "",
-      artistList,
+      artistYn: detail.artistYn,
+      artistList: detail.artistYn ? [] : artistList,
       artType: detail.echoName,
       sizeType,
       size,
@@ -186,7 +188,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
       },
       remarkText: extra.remarkText || "",
       remarkImageFile,
-      noteText: extra.noteText,
+      noteText: extra.noteText || "",
     };
     reset(setData);
   }, [type, detailData]);
@@ -397,77 +399,7 @@ const OneRegist = ({ digitalCardId, type }: Props) => {
         </div>
         <div className={S["form-wrap"]}>
           <LabelWrap label="Artist" dir="column" required>
-            <Controller
-              name="artistList"
-              control={control}
-              rules={{
-                validate: (value) => {
-                  if (!value.length) {
-                    return "작가는 1명 이상 필수입니다";
-                  }
-                  return true;
-                },
-              }}
-              render={({ field, fieldState }) => {
-                const value = field.value;
-
-                return (
-                  <>
-                    <div className={S["artist"]}>
-                      <div
-                        className={`${S["artist-list"]} ${
-                          fieldState.error?.message ? S["error"] : ""
-                        }`}
-                      >
-                        {!!value.length ? (
-                          value.map(({ name, birthDate, deathDate }, index) => (
-                            <div
-                              key={`${name}-${index}`}
-                              className={S["artist-item"]}
-                            >
-                              <p>
-                                <span className={S["name"]}>{name}</span>
-                                <span className={S["birth"]}>
-                                  B.{birthDate} ~ {deathDate}
-                                </span>
-                              </p>
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.preventDefault();
-                                  Modal.confirm({
-                                    title: "작가 삭제",
-                                    content: `${name} 를 삭제하시겠습니까?`,
-                                    onConfirm: () => {
-                                      const filterValue = value.filter(
-                                        (artist) => name !== artist.name
-                                      );
-                                      field.onChange(filterValue);
-                                    },
-                                  });
-                                }}
-                              >
-                                <DeleteIcon />
-                              </button>
-                            </div>
-                          ))
-                        ) : (
-                          <div className={S["empty"]}>
-                            {"선택한 작가가 없습니다"}
-                          </div>
-                        )}
-                      </div>
-                      <SearchArtist
-                        selectedIds={value.map((v) => v.id)}
-                        onSelected={(selected) =>
-                          field.onChange([...value, selected])
-                        }
-                      />
-                    </div>
-                  </>
-                );
-              }}
-            />
+            <AddArtist />
           </LabelWrap>
         </div>
         <div className={S["form-wrap"]}>

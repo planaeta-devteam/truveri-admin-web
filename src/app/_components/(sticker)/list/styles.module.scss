@@ -1,19 +1,97 @@
-.list {
-  @include flex($justify: flex-start, $gap: 20px);
+.container {
+  width: max-content;
+  border: 1px solid $--border;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: $--base-white;
 
-  > li {
-    .size {
-      margin-bottom: 10px;
+  .content {
+    padding: 34px 42px;
+
+    .title {
+      @include B_1_M;
+      text-align: center;
     }
+  }
 
-    .handler {
-      @include flex();
+  .list {
+    margin-top: 20px;
+    @include flex($justify: flex-start, $gap: 20px);
 
-      > button {
-        height: 30px;
-        width: 100%;
-        border: 1px solid $--border;
-        cursor: pointer;
+    > li {
+      border: 1px solid $--border;
+      border-radius: 4px;
+
+      .logo {
+        width: 180px;
+        height: 180px;
+        @include flex;
+
+        &-preview {
+          position: relative;
+          width: 4cm;
+          height: 4cm;
+          // border: 1px solid $--border;
+          background-color: $--base-white;
+          @include flex;
+          overflow: hidden;
+        }
+      }
+
+      .size {
+        @include flex($gap: 10px);
+        padding: 6px;
+        background-color: $--gray-50;
+
+        .checkbox {
+          width: 18px;
+          height: 18px;
+          border: 1px solid $--primary-600;
+          border-radius: 4px;
+          color: $--primary-600;
+          cursor: pointer;
+
+          &.disabled {
+            cursor: default;
+          }
+        }
+      }
+    }
+  }
+  .handler {
+    @include flex();
+
+    > button {
+      width: 100%;
+      padding: 15px;
+      @include btn_2_B;
+      cursor: pointer;
+
+      &.cancel,
+      &.confirm {
+      }
+
+      &.cancel {
+        color: $--gray-300;
+        border-top: 1px solid $--border;
+      }
+
+      &.confirm {
+        color: $--base-white;
+        border-left: 1px solid $--border;
+        border-top: 1px solid $--border;
+        background-color: $--primary-600;
+      }
+
+      &.modify {
+        color: $--base-white;
+        background-color: $--primary-600;
+
+        &:disabled {
+          color: $--primary-500;
+          background-color: $--primary-100;
+          cursor: default;
+        }
       }
     }
   }

@@ -6,7 +6,7 @@ import getQueryClient from "@/utils/queryClient";
 import APIS from "@/utils/apis";
 import CheckBox from "@/app/_components/common/checkBox";
 import { CreateArtistParamsType, createArtist } from "@/service/artist";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Button,
   LabelWrap,

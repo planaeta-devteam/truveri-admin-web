@@ -43,6 +43,7 @@ export type DigitalCardFormType = {
   title: string;
   titleEn: string;
   titleEtc: string;
+  artistYn: boolean;
   artistList: GetSearchArtistType[];
   artType: keyof typeof ECHO_NAME | null;
   sizeType: "WH" | "WHD" | "ETC";
