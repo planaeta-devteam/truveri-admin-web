@@ -5,12 +5,6 @@
   border-radius: 4px;
   background-color: $--base-white;
 
-  .wrap {
-    width: 100%;
-    @include flex($gap: 80px);
-    border: 1px solid red;
-  }
-
   .row {
     width: 100%;
     @include flex($justify: stretch, $gap: 80px);
