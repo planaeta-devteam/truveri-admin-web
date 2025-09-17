@@ -187,7 +187,7 @@ const CardInfo = ({ id }: Props) => {
             <CheckBox
               isActive={checkedStatus?.note}
               handleChecked={() => handleChecked("note")}
-              disabled={!noteText.length}
+              disabled={!noteText?.length}
             />
           )}
           {DIGITALCARD_LABEL.noteText}
