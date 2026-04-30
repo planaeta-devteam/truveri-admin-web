@@ -26,10 +26,11 @@ export const updateLogo = async (id: number, file: File) => {
 
 export const downLoadLogoByDigitalCard = async (
   id: number,
-  size: string
+  size: string,
+  embedSize: number
 ): Promise<{ embeddedUrls: string[] }> => {
   const response = await authPost(
-    APIS.EMBEDDED_STICKER.endpoint(id) + `?size=${size}`
+    APIS.EMBEDDED_STICKER.endpoint(id) + `?size=${size}&embedSize=${embedSize}`
   );
 
   return response.data;

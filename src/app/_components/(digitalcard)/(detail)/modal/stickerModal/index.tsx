@@ -10,13 +10,23 @@ import {
   getLogoDetail,
 } from "@/service/logo";
 import { fileDownload } from "@/utils/handler";
-import { Toast } from "@/app/_components/common";
+import { SelectBox, Toast } from "@/app/_components/common";
 import ModalWrap from "..";
 import Image from "next/image";
+
+const DPI_OPTIONS = [
+  { id: "required", name: "설정 필요" },
+  { id: "300", name: "300 DPI" },
+  { id: "600", name: "600 DPI" },
+  { id: "900", name: "900 DPI" },
+  { id: "1200", name: "1200 DPI" },
+  { id: "2400", name: "2400 DPI" },
+];
 
 const StickerModal = () => {
   const digitalcardId = Number(useParams().id as string);
   const [selectSticker, setSelectSticker] = useState<LogoItemType | null>(null);
+  const [selectedDpi, setSelectedDpi] = useState(DPI_OPTIONS[0]);
   const modalClose = useShareSelectStore().modalClose;
 
   const { data } = useQuery({
@@ -24,11 +34,20 @@ const StickerModal = () => {
     queryFn: () => getLogoDetail(),
   });
 
+  const isDpiRequired = selectedDpi.id === "required";
+
   const handleStickerEmbedding = async (selectSticker: LogoItemType) => {
     try {
+      const dpi = parseInt(selectedDpi.id, 10);
+      let embedSize = 2;
+      if (dpi > 600) {
+        embedSize = (dpi / 300) * 2;
+      }
+
       const { embeddedUrls } = await downLoadLogoByDigitalCard(
         digitalcardId,
-        selectSticker.size
+        selectSticker.size,
+        embedSize
       );
 
       const fileUrl = embeddedUrls[0];
@@ -80,6 +99,15 @@ const StickerModal = () => {
             );
           })}
         </ul>
+        <div className={S["sticker-dpi"]}>
+          <p className={S["sticker-dpi-title"]}>스티커 DPI 선택</p>
+          <SelectBox
+            options={DPI_OPTIONS}
+            selected={selectedDpi}
+            onChange={setSelectedDpi}
+            width="100%"
+          />
+        </div>
       </div>
       <div className={S["handler"]}>
         <button className={S["close"]} onClick={() => modalClose()}>
@@ -88,10 +116,10 @@ const StickerModal = () => {
         <button
           className={S["download"]}
           onClick={() => {
-            if (!selectSticker) return;
+            if (!selectSticker || isDpiRequired) return;
             handleStickerEmbedding(selectSticker);
           }}
-          disabled={!selectSticker}
+          disabled={!selectSticker || isDpiRequired}
         >
           다운로드
         </button>
