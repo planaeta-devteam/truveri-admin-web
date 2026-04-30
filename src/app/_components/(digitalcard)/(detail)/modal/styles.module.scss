@@ -9,7 +9,7 @@
     background-color: #fff;
     @include flex($direction: column, $align: stretch);
     border-radius: 8px;
-    overflow: hidden;
+    overflow: visible;
 
     .content {
       padding: 30px 20px;
@@ -145,6 +145,16 @@
           }
         }
       }
+
+      &-dpi {
+        margin-top: 18px;
+
+        &-title {
+          margin-bottom: 8px;
+          @include popup_2_R;
+          color: $--gray-900;
+        }
+      }
     }
 
     .handler {
@@ -162,6 +172,13 @@
         &.download {
           order: 2;
           color: $--primary-600;
+          border-bottom-right-radius: 8px;
+
+          &:disabled {
+            color: $--primary-300;
+            background-color: $--primary-100;
+            cursor: default;
+          }
 
           &:not(:disabled) {
             &:focus {
@@ -171,6 +188,7 @@
             &:hover {
               color: $--base-white;
               background-color: $--primary-800;
+              border-bottom-right-radius: 8px;
             }
           }
         }
@@ -179,6 +197,7 @@
           order: 1;
           color: $--gray-300;
           border-right: 1px solid $--border;
+          border-bottom-left-radius: 8px;
 
           &:focus {
             box-shadow: none;
@@ -187,6 +206,7 @@
           &:hover {
             color: $--base-white;
             background-color: $--gray-300;
+            border-bottom-left-radius: 8px;
           }
         }
 
